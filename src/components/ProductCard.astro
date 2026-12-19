@@ -1,0 +1,32 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+export interface Props {
+  product: CollectionEntry<'products'>;
+}
+
+const { product } = Astro.props;
+const { data } = product;
+---
+
+<article class="card">
+  <div class="meta-row">
+    {data.status === 'test' && <span class="badge badge-test">TEST FIXTURE</span>}
+    <span class="badge">{data.category}</span>
+    <span>ID: {data.id}</span>
+  </div>
+
+  <h3>
+    <a href={`/products/${data.slug}/`}>{data.title}</a>
+  </h3>
+
+  <p style="margin: 0; color: var(--text-muted); font-size: 0.94rem;">
+    {data.description}
+  </p>
+
+  <div class="meta-row" style="margin-top: auto; padding-top: 0.5rem;">
+    <span>{data.variants.length} variant fixture(s)</span>
+    <span>·</span>
+    <a href={`/products/${data.slug}/`}>View product record →</a>
+  </div>
+</article>

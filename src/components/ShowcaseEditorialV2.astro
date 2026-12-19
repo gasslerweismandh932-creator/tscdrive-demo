@@ -1,0 +1,2150 @@
+---
+import siteData from '../data/site.json';
+import { withBase } from '../lib/url';
+
+const products = [
+  {
+    id: 'independent-control-kit',
+    badge: 'MODEL-D · INDEPENDENT CONTROL',
+    title: 'Independent Control Smart Film Kit',
+    subtitle: 'Per-window control boxes + 10-key multi-channel remote',
+    image: withBase('/images/demo-v2/prod-01-indep.jpg'),
+    imageAlt: 'TSCDRIVE MODEL-D independent control automotive smart film kit with 4 individual controllers and 10-key remote',
+    specs: ['50 × 100 cm / sheet (2-Door or 4-Door)', 'Individual DC 12V box per window', 'Sync or single-window switching'],
+    audience: 'Best for luxury customization shops, VIP MPVs & executive builds',
+    href: '#configurator',
+    presetKit: 'Independent Control Kit (MODEL-D)',
+  },
+  {
+    id: 'synchronous-control-kit',
+    badge: 'SYNC CONTROL · 1-TO-4 BOX',
+    title: 'Synchronous Control Smart Film Kit',
+    subtitle: 'Centralized 1-to-4 power supply + 3-key remote',
+    image: withBase('/images/demo-v2/prod-03-sync.jpg'),
+    imageAlt: 'TSCDRIVE synchronous control smart film kit with centralized 1-to-4 power supply and 3-key remote',
+    specs: ['50 × 100 cm / sheet (2-Door or 4-Door)', '1 centralized DC 12V→AC 60V box', 'Streamlined wiring & faster bay time'],
+    audience: 'Best for volume tint shops, fleets & streamlined 2/4-window upgrades',
+    href: '#configurator',
+    presetKit: 'Synchronous Control Kit (1-to-4)',
+  },
+  {
+    id: 'large-format-rear-roof-kit',
+    badge: '75 × 150 CM · LARGE FORMAT',
+    title: 'Large-Format Rear & Roof Smart Film',
+    subtitle: 'Single oversized sheet for panoramic roofs, rear glass & partitions',
+    image: withBase('/images/demo-v2/prod-02-rear.jpg'),
+    imageAlt: 'TSCDRIVE 75 by 150 cm large format rear windshield and panoramic roof smart film kit',
+    specs: ['75 × 150 cm (29.53 × 59.06 in)', 'Dedicated single-zone power box', 'Zero mechanical blinds or rattles'],
+    audience: 'Best for panoramic sunroofs, rear windshields & Sprinter/RV partitions',
+    href: '#configurator',
+    presetKit: 'Large-Format Rear & Roof Kit (75×150 cm)',
+  },
+];
+
+const realGallery = [
+  {
+    img: withBase('/images/demo-v2/real-handheld.jpg'),
+    tag: 'UNMOUNTED FILM TEST',
+    title: 'Power OFF vs. Power ON — Raw Film',
+    caption: 'Handheld large-format film demonstrating instant scattering-to-clear transition before glass mounting.',
+  },
+  {
+    img: withBase('/images/demo-v2/real-cabin.jpg'),
+    tag: 'INTERIOR PERSPECTIVE',
+    title: 'Cabin View — Clear to Frosted',
+    caption: 'Same interior seating position showing daytime outward visibility when powered on and frosted privacy when powered off.',
+  },
+  {
+    img: withBase('/images/demo-v2/real-garage.jpg'),
+    tag: 'LOW-LIGHT REMOTE DEMO',
+    title: 'Garage Remote Switching Check',
+    caption: 'Wireless remote activation toggling a dark-tone side glass panel between clear interior view and private frosted state.',
+  },
+  {
+    img: withBase('/images/demo-v2/real-busbar.jpg'),
+    tag: 'CRAFT & ELECTRODE DETAIL',
+    title: 'Copper Busbar & Lead Assembly',
+    caption: 'Close-up of the conductive copper busbar strip and pre-soldered power leads prepared for concealed trim routing.',
+  },
+];
+
+const applications = [
+  {
+    badge: 'P0 · PRIMARY COMPLIANCE ZONE',
+    title: 'Panoramic Roofs & Sunroofs',
+    desc: 'Fixed overhead glazing with zero movable track wear. Instant glare relief without mechanical sunshades.',
+    defaultState: 'frosted',
+    img: withBase('/images/demo-v2/hero-car.jpg'),
+  },
+  {
+    badge: 'P1 · HIGH-TICKET B2B',
+    title: 'Luxury Vans, Sprinters & RVs',
+    desc: 'Switchable executive cabin partitions and camper living-zone privacy without rattling blinds or curtains.',
+    defaultState: 'clear',
+    img: withBase('/images/demo-v2/real-showroom.jpg'),
+  },
+  {
+    badge: 'P1 · PARKED & REAR PRIVACY',
+    title: 'Rear Cabin Privacy Zones',
+    desc: 'On-demand rear passenger and parked-vehicle privacy, evaluated strictly against local glazing regulations.',
+    defaultState: 'frosted',
+    img: withBase('/images/demo-v2/hero-privacy.jpg'),
+  },
+  {
+    badge: 'STUDIO & SHOWROOM',
+    title: 'Tint Shop Demos & Show Cars',
+    desc: '12V tabletop demo glass and show-vehicle builds that convert walk-in ceramic tint and PPF customers.',
+    defaultState: 'clear',
+    img: withBase('/images/demo-v2/real-garage.jpg'),
+  },
+];
+
+const layers = [
+  {
+    num: '01',
+    name: 'Outer PET Protective Layer',
+    detail: 'Durable polyester outer skin protecting the active film stack during interior cabin care.',
+    active: false,
+  },
+  {
+    num: '02',
+    name: 'Transparent ITO Conductive Layer',
+    detail: 'Indium Tin Oxide conductive coating distributing uniform electrical field across the film.',
+    active: false,
+  },
+  {
+    num: '03',
+    name: 'Active PDLC Liquid Crystal Core',
+    detail: 'Disordered when unpowered (frosted privacy); aligned under controlled AC drive (transparent view).',
+    active: true,
+  },
+  {
+    num: '04',
+    name: 'Second ITO + Copper Busbar',
+    detail: 'Paired conductive electrode with edge busbar connected to the dedicated DC 12V→AC 60V controller.',
+    active: false,
+  },
+  {
+    num: '05',
+    name: 'Self-Adhesive Dry-Fit Backing (0.45 mm Total)',
+    detail: 'Dry-application adhesive layer installed without soapy slip water to protect electrical edges.',
+    active: false,
+  },
+];
+
+const faqs = [
+  {
+    q: 'What is the real hardware difference between the Independent Control Kit and Synchronous Control Kit?',
+    a: 'The Independent Control Kit (MODEL-D) includes an individual DC 12V control box for each window (2 boxes for 2-door, 4 boxes for 4-door) plus a 10-key multi-channel remote, allowing each glass pane to switch independently or together. The Synchronous Control Kit uses one centralized 1-to-4 power supply with a 3-key remote so all connected windows switch together with simpler wiring.',
+  },
+  {
+    q: 'What happens when the vehicle is turned off or loses 12V power?',
+    a: 'Standard automotive PDLC film defaults to its unpowered frosted (opaque) state when power is cut, and becomes clear when powered on. Exact fail-safe behavior and optical measurements are verified on physical samples prior to commercial claims.',
+  },
+  {
+    q: 'Is automotive smart film legal on front windshields or front side windows?',
+    a: 'Vehicle glazing laws vary strictly by state and country. TSCDRIVE does not make global legality claims and does not recommend installation on forward driving-visibility glass. Always prioritize panoramic roofs, sunroofs, rear partitions, and jurisdiction-verified rear glazing.',
+  },
+  {
+    q: 'Does installation use standard wet window-tint slip solution?',
+    a: 'No. Self-adhesive PDLC film is dry-applied onto thoroughly cleaned, dry glass with a 2–3 mm perimeter gap and neutral-cure edge sealing. Using soapy water near the conductive busbar can cause delamination or electrical shorts.',
+  },
+  {
+    q: 'Why is the CR2032 remote battery not included in international shipments?',
+    a: 'Due to international air-freight aviation safety regulations, the wireless remote controller ships without its CR2032 3V lithium coin cell. Installers and buyers should source a standard CR2032 battery locally before testing.',
+  },
+];
+---
+
+<div class="v2-root" data-v2-root>
+  <!-- Top Demo Switcher Bar -->
+  <div class="v2-demo-bar" role="region" aria-label="Demo version switcher">
+    <div class="v2-container v2-demo-bar-inner">
+      <span>
+        <strong>TSCDRIVE V2 PREVIEW</strong> · Option B (Phase Glass Editorial) + Real Clean Media + 25-Hub Architecture
+      </span>
+      <div class="v2-demo-pills">
+        <a href={withBase('/demo/v2/')} class="v2-pill v2-pill-active" aria-current="page">V2 Redesign (Active)</a>
+        <a href={withBase('/demo/editorial/')} class="v2-pill">Old Option B</a>
+        <a href={withBase('/demo/dark/')} class="v2-pill">Option A (Dark)</a>
+        <a href={withBase('/')} class="v2-pill v2-pill-ghost">Phase 1 Baseline</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Frosted Navigation (Aligned with 25-Hub Final SEO Architecture) -->
+  <header class="v2-header">
+    <div class="v2-container v2-header-inner">
+      <a href={withBase('/demo/v2/')} class="v2-brand">
+        <span class="v2-brand-icon" aria-hidden="true"></span>
+        <span class="v2-brand-name">{siteData.brandName}</span>
+        <span class="v2-brand-sub">AUTOMOTIVE SMART FILM</span>
+      </a>
+
+      <nav class="v2-nav" aria-label="Primary navigation">
+        <a href="#products">Products</a>
+        <a href="#proof">Real Demos</a>
+        <a href="#applications">Applications</a>
+        <a href="#technology">Technology</a>
+        <a href="#installation">Installation</a>
+        <a href="#configurator" class="v2-nav-b2b">For Business</a>
+      </nav>
+
+      <div class="v2-header-cta">
+        <a href="#inquiry" class="v2-btn v2-btn-primary v2-btn-sm">Request Sample</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. FULL-BLEED PHOTO HERO WITH INTERACTIVE ROCKER SWITCH -->
+    <section class="v2-hero" data-hero-root data-state="clear" data-tone="light-black">
+      <div class="v2-hero-media" aria-hidden="true">
+        <img
+          src={withBase('/images/demo-v2/hero-car.jpg')}
+          alt=""
+          class="v2-hero-img v2-hero-img-clear"
+        />
+        <img
+          src={withBase('/images/demo-v2/hero-privacy.jpg')}
+          alt=""
+          class="v2-hero-img v2-hero-img-frosted"
+        />
+        <div class="v2-hero-scrim"></div>
+      </div>
+
+      <div class="v2-container v2-hero-grid">
+        <div class="v2-hero-copy">
+          <span class="v2-eyebrow v2-eyebrow-light">SMART TINT FOR CARS · AFTERMARKET PDLC</span>
+          <h1>Switchable Smart Tint for Cars, Built for Modern Auto Shops.</h1>
+          <p class="v2-hero-lead">
+            Instant clear-to-frosted privacy for panoramic roofs, rear windshields, and luxury van
+            partitions. Engineered around 0.45 mm self-adhesive PDLC kits for window tint shops,
+            detailing studios, and vehicle upfitters.
+          </p>
+
+          <div class="v2-hero-actions">
+            <a href="#inquiry" class="v2-btn v2-btn-primary">Request Installer Sample Kit</a>
+            <a href="#products" class="v2-btn v2-btn-glass">Compare the 3 Kits</a>
+          </div>
+
+          <div class="v2-hero-trust">
+            <span>3 Dedicated Kit Architectures</span>
+            <span>·</span>
+            <span>DC 12V to AC 60V Drive</span>
+            <span>·</span>
+            <span>B2B &amp; Shop Support</span>
+          </div>
+
+          <div class="v2-status-strip" aria-live="polite">
+            <div class="v2-stat">
+              <strong data-hero-state>POWER ON · CLEAR</strong>
+              <span>FILM STATE</span>
+            </div>
+            <div class="v2-stat-sep"></div>
+            <div class="v2-stat">
+              <strong data-hero-tone>LIGHT BLACK</strong>
+              <span>CANDIDATE TONE</span>
+            </div>
+            <div class="v2-stat-sep"></div>
+            <div class="v2-stat">
+              <strong data-hero-privacy>OPEN VIEW</strong>
+              <span>CABIN PRIVACY</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Physical Rocker Switch Card -->
+        <div class="v2-switch-col">
+          <div class="v2-switch-card">
+            <div class="v2-switch-badge">
+              <span class="v2-live-dot"></span>
+              <span>LIVE DEMO · TRY THE SWITCH</span>
+            </div>
+
+            <button
+              type="button"
+              class="v2-rocker"
+              data-hero-toggle
+              aria-pressed="false"
+              aria-label="Toggle hero smart tint between clear and frosted privacy state"
+            >
+              <span class="v2-rocker-label v2-rocker-top">ON · CLEAR</span>
+              <span class="v2-rocker-mid">TSCDRIVE</span>
+              <span class="v2-rocker-label v2-rocker-bot">OFF · PRIVATE</span>
+            </button>
+
+            <div class="v2-tone-bar" role="group" aria-label="Select candidate film tone">
+              <button type="button" class="v2-tone-btn" data-set-tone="white">White</button>
+              <button type="button" class="v2-tone-btn is-active" data-set-tone="light-black">Light Black</button>
+              <button type="button" class="v2-tone-btn" data-set-tone="deep-black">Deep Black</button>
+            </div>
+
+            <p class="v2-switch-note">
+              Visual switching preview · Optical VLT &amp; haze readings confirmed via sample testing
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. THREE DEDICATED PRODUCT KITS (CRISP WHITE ENGINEERING SECTION) -->
+    <section class="v2-section v2-bg-white" id="products">
+      <div class="v2-container">
+        <div class="v2-head-split">
+          <div>
+            <span class="v2-eyebrow">THREE ZERO-OVERLAP PRODUCT ARCHITECTURES</span>
+            <h2>Choose the right kit for the glass zone and control style.</h2>
+            <p class="v2-sub">
+              Every TSCDRIVE kit is separated by real hardware architecture—so installers never
+              confuse independent per-window control boxes with centralized 1-to-4 kits or
+              oversized roof/rear sheets.
+            </p>
+          </div>
+          <a href="#configurator" class="v2-link-arrow">Not sure which kit? Use the Kit Selector →</a>
+        </div>
+
+        <div class="v2-product-grid">
+          {products.map((p) => (
+            <article class="v2-product-card">
+              <div class="v2-product-img-wrap">
+                <span class="v2-product-badge">{p.badge}</span>
+                <img src={p.image} alt={p.imageAlt} loading="lazy" />
+              </div>
+              <div class="v2-product-body">
+                <h3>{p.title}</h3>
+                <p class="v2-product-sub">{p.subtitle}</p>
+                <ul class="v2-check-list">
+                  {p.specs.map((s) => (
+                    <li>{s}</li>
+                  ))}
+                </ul>
+                <p class="v2-product-audience">{p.audience}</p>
+                <div class="v2-product-foot">
+                  <button
+                    type="button"
+                    class="v2-btn v2-btn-outline v2-btn-full"
+                    data-pick-kit={p.presetKit}
+                  >
+                    Select for Sample Inquiry →
+                  </button>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. REAL PHOTO DRAG COMPARISON + 4-CARD UNWATERMARKED PROOF GALLERY (COOL GRAY SECTION) -->
+    <section class="v2-section v2-bg-gray" id="proof">
+      <div class="v2-container">
+        <div class="v2-head-split">
+          <div>
+            <span class="v2-eyebrow">ONE GLASS · TWO STATES</span>
+            <h2>See the clear-to-frosted transition in real automotive environments.</h2>
+            <p class="v2-sub">
+              Drag the divider to compare transparent vs. frosted privacy, then inspect unedited
+              bench, cabin, and low-light remote switching photographs below.
+            </p>
+          </div>
+        </div>
+
+        <!-- Photo Drag Split Slider -->
+        <div class="v2-split-box" data-split-box style="--pos: 50%;">
+          <div class="v2-split-pane">
+            <img src={withBase('/images/demo-v2/hero-car.jpg')} alt="Clear state smart tint preview" />
+            <span class="v2-split-tag v2-split-tag-l">POWER ON · CLEAR</span>
+          </div>
+          <div class="v2-split-pane v2-split-clip">
+            <img src={withBase('/images/demo-v2/hero-privacy.jpg')} alt="Frosted private state smart tint preview" />
+            <span class="v2-split-tag v2-split-tag-r">POWER OFF · PRIVACY</span>
+          </div>
+          <div class="v2-split-bar" aria-hidden="true">
+            <div class="v2-split-line"></div>
+            <div class="v2-split-knob">◂ ▸</div>
+          </div>
+          <input
+            type="range"
+            min="8"
+            max="92"
+            value="50"
+            class="v2-split-input"
+            data-split-input
+            aria-label="Drag to compare clear and frosted smart tint states"
+          />
+        </div>
+
+        <!-- 4 Real Unwatermarked Photos -->
+        <div class="v2-proof-grid">
+          {realGallery.map((item) => (
+            <figure class="v2-proof-card">
+              <button type="button" class="v2-proof-thumb" data-lightbox-src={item.img} data-lightbox-title={item.title}>
+                <img src={item.img} alt={item.title} loading="lazy" />
+                <span class="v2-zoom-chip">Inspect ↗</span>
+              </button>
+              <figcaption>
+                <span class="v2-proof-tag">{item.tag}</span>
+                <h3>{item.title}</h3>
+                <p>{item.caption}</p>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. INTERACTIVE APPLICATION CARDS (CRISP WHITE SECTION) -->
+    <section class="v2-section v2-bg-white" id="applications">
+      <div class="v2-container">
+        <div class="v2-head-split">
+          <div>
+            <span class="v2-eyebrow">TAP ANY CARD TO TOGGLE PRIVACY</span>
+            <h2>Prioritized around compliant, high-demand vehicle glass zones.</h2>
+            <p class="v2-sub">
+              Click any card below to toggle its glass state. TSCDRIVE evaluates panoramic roofs,
+              interior partitions, and rear glazing separately—never making blanket driving-window
+              promises.
+            </p>
+          </div>
+        </div>
+
+        <div class="v2-app-grid">
+          {applications.map((app) => (
+            <button
+              type="button"
+              class="v2-app-card"
+              data-app-toggle
+              data-state={app.defaultState}
+              aria-pressed={app.defaultState === 'frosted' ? 'true' : 'false'}
+            >
+              <img src={app.img} alt="" class="v2-app-img" loading="lazy" />
+              <div class="v2-app-frost"></div>
+              <div class="v2-app-top">
+                <span class="v2-app-badge">{app.badge}</span>
+                <span class="v2-app-pill" data-app-label>
+                  {app.defaultState === 'frosted' ? 'PRIVATE' : 'CLEAR'}
+                </span>
+              </div>
+              <div class="v2-app-bottom">
+                <h3>{app.title}</h3>
+                <p>{app.desc}</p>
+                <span class="v2-app-hint">Tap card to switch →</span>
+              </div>
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FIVE LAYERS & REAL HARDWARE / INSTALLATION TRANSPARENCY (COOL GRAY SECTION) -->
+    <section class="v2-section v2-bg-gray" id="technology">
+      <div class="v2-container">
+        <div class="v2-head-split">
+          <div>
+            <span class="v2-eyebrow">ENGINEERING &amp; INSTALLATION TRANSPARENCY</span>
+            <h2>Five layers. 0.45 mm profile. Built for dry-fit 12V integration.</h2>
+            <p class="v2-sub">
+              Hover or tap any layer to inspect the PDLC stack. Below, inspect the real flat-lay
+              hardware kit and essential shop electrical notes.
+            </p>
+          </div>
+        </div>
+
+        <div class="v2-tech-grid" data-layers-root>
+          <div class="v2-layer-list">
+            {layers.map((layer, idx) => (
+              <button
+                type="button"
+                class:list={['v2-layer-btn', layer.active && 'is-active']}
+                data-layer-idx={idx}
+              >
+                <span class="v2-layer-num">{layer.num}</span>
+                <div>
+                  <strong>{layer.name}</strong>
+                  <p>{layer.detail}</p>
+                </div>
+              </button>
+            ))}
+          </div>
+
+          <div class="v2-tech-visuals">
+            <div class="v2-iso-card">
+              <div class="v2-iso-stack">
+                {layers.map((layer, idx) => (
+                  <div class:list={['v2-iso-plate', layer.active && 'is-active']} data-plate-idx={idx}>
+                    {layer.num} · {layer.name}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div class="v2-hardware-card" id="installation">
+              <img
+                src={withBase('/images/demo-v2/kit-flatlay.jpg')}
+                alt="Complete 0.45 mm automotive PDLC smart film kit flat-lay with controller, wiring harnesses, copper busbars, and remote"
+                loading="lazy"
+              />
+              <div class="v2-hardware-meta">
+                <strong>Complete Kit Hardware Reference</strong>
+                <span>50 × 100 cm sheet · 0.45 mm thickness · Dry-fit install (no soapy water)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Honest Shop & Shipping Callouts -->
+        <div class="v2-callout-grid">
+          <div class="v2-callout">
+            <span class="v2-callout-num">ELECTRICAL</span>
+            <h3>DC 12V Input → AC 60V Output</h3>
+            <p>
+              Controllers convert vehicle 12V DC to dedicated AC drive voltage for the PDLC film.
+              Always route wires clear of window tracks and verify continuity before final trim.
+            </p>
+          </div>
+          <div class="v2-callout">
+            <span class="v2-callout-num">INSTALLATION</span>
+            <h3>Dry-Fit Only · 2–3 mm Edge Gap</h3>
+            <p>
+              Apply onto clean, dry glass at 10°C–35°C without wet slip solution. Protect the
+              conductive copper busbar and seal exposed edges with neutral-cure silicone.
+            </p>
+          </div>
+          <div class="v2-callout v2-callout-media">
+            <div>
+              <span class="v2-callout-num">SHIPPING NOTICE</span>
+              <h3>CR2032 Battery Not Included</h3>
+              <p>
+                Per international air-freight safety rules, remotes ship without the CR2032 3V coin
+                cell. Install a local CR2032 battery prior to pairing.
+              </p>
+            </div>
+            <img
+              src={withBase('/images/demo-v2/remote-cr2032.jpg')}
+              alt="Wireless remote CR2032 battery compartment notice"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. B2B KIT CONFIGURATOR (CRISP WHITE SECTION) -->
+    <section class="v2-section v2-bg-white" id="configurator">
+      <div class="v2-container">
+        <div class="v2-head-split">
+          <div>
+            <span class="v2-eyebrow">FOR TINT SHOPS, DETAILERS &amp; DISTRIBUTORS</span>
+            <h2>Configure your evaluation kit in 30 seconds.</h2>
+            <p class="v2-sub">
+              Select the exact hardware kit, candidate tone, and business profile below. Your
+              selections load directly into the sample inquiry form.
+            </p>
+          </div>
+        </div>
+
+        <div class="v2-cfg-grid" data-cfg-root>
+          <div class="v2-cfg-left">
+            <div class="v2-cfg-block">
+              <span class="v2-cfg-label">01 · Hardware Kit Architecture</span>
+              <div class="v2-cfg-pills" data-cfg-key="kit">
+                <button type="button" class="v2-cfg-pill is-active" data-val="Independent Control Kit (MODEL-D)">
+                  Independent Control (MODEL-D)
+                </button>
+                <button type="button" class="v2-cfg-pill" data-val="Synchronous Control Kit (1-to-4)">
+                  Synchronous Control (1-to-4)
+                </button>
+                <button type="button" class="v2-cfg-pill" data-val="Large-Format Rear & Roof Kit (75×150 cm)">
+                  Large-Format Rear &amp; Roof (75×150 cm)
+                </button>
+              </div>
+            </div>
+
+            <div class="v2-cfg-block">
+              <span class="v2-cfg-label">02 · Coverage / Door Set</span>
+              <div class="v2-cfg-pills" data-cfg-key="size">
+                <button type="button" class="v2-cfg-pill" data-val="2-Door Set (2 × 50×100 cm)">2-Door Set</button>
+                <button type="button" class="v2-cfg-pill is-active" data-val="4-Door Set (4 × 50×100 cm)">4-Door Set</button>
+                <button type="button" class="v2-cfg-pill" data-val="Single Large Sheet (75×150 cm)">Rear / Roof (75×150 cm)</button>
+                <button type="button" class="v2-cfg-pill" data-val="Shop Demo Sample Pack">Shop Demo Pack</button>
+              </div>
+            </div>
+
+            <div class="v2-cfg-block">
+              <span class="v2-cfg-label">03 · Candidate Film Tone</span>
+              <div class="v2-cfg-pills" data-cfg-key="tone">
+                <button type="button" class="v2-cfg-pill" data-val="White">White</button>
+                <button type="button" class="v2-cfg-pill is-active" data-val="Light Black (Grey)">Light Black / Grey</button>
+                <button type="button" class="v2-cfg-pill" data-val="Deep Black">Deep Black</button>
+              </div>
+            </div>
+
+            <div class="v2-cfg-block">
+              <span class="v2-cfg-label">04 · Business Channel</span>
+              <div class="v2-cfg-pills" data-cfg-key="channel">
+                <button type="button" class="v2-cfg-pill is-active" data-val="Window Tint / Detailing Shop">Tint / Detailing Shop</button>
+                <button type="button" class="v2-cfg-pill" data-val="Van / RV Upfitter">Van / RV Upfitter</button>
+                <button type="button" class="v2-cfg-pill" data-val="Regional Distributor">Regional Distributor</button>
+                <button type="button" class="v2-cfg-pill" data-val="Vehicle Owner">Vehicle Owner</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="v2-cfg-summary">
+            <span class="v2-eyebrow">YOUR EVALUATION PROFILE</span>
+            <h3 data-out="kit">Independent Control Kit (MODEL-D)</h3>
+            <p class="v2-cfg-note">
+              Commercial wholesale tiers, sample lead times, and verified optical test sheets are
+              provided during B2B onboarding.
+            </p>
+            <dl class="v2-cfg-dl">
+              <div><dt>Coverage</dt><dd data-out="size">4-Door Set (4 × 50×100 cm)</dd></div>
+              <div><dt>Film Tone</dt><dd data-out="tone">Light Black (Grey)</dd></div>
+              <div><dt>Channel</dt><dd data-out="channel">Window Tint / Detailing Shop</dd></div>
+            </dl>
+            <button type="button" class="v2-btn v2-btn-primary v2-btn-full" data-apply-cfg>
+              Load into Sample Inquiry Form ↓
+            </button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. THREE-STEP PROCESS + TRANSPARENT FAQ (COOL GRAY SECTION) -->
+    <section class="v2-section v2-bg-gray" id="faq">
+      <div class="v2-container">
+        <div class="v2-head-split">
+          <div>
+            <span class="v2-eyebrow">SIMPLE B2B ONBOARDING</span>
+            <h2>From sample evaluation to shop rollout, in three steps.</h2>
+          </div>
+        </div>
+
+        <div class="v2-steps-grid">
+          <div class="v2-step">
+            <span>01</span>
+            <h3>Share Glass Zone &amp; Market</h3>
+            <p>Tell us your target vehicle glass zones, preferred tone, and country/state compliance context.</p>
+          </div>
+          <div class="v2-step">
+            <span>02</span>
+            <h3>Bench-Test a Physical Sample</h3>
+            <p>Verify clear-state optical clarity, frosted privacy, 12V→60V switching, and dry-fit handling in your bay.</p>
+          </div>
+          <div class="v2-step">
+            <span>03</span>
+            <h3>Launch &amp; Restock</h3>
+            <p>Offer switchable roof, partition, or rear privacy upgrades with predictable kit packaging and spare remotes.</p>
+          </div>
+        </div>
+
+        <div class="v2-faq-block">
+          <span class="v2-eyebrow">HONEST ANSWERS</span>
+          <h2>Frequently Asked Questions</h2>
+          <div class="v2-faq-list">
+            {faqs.map((f) => (
+              <details class="v2-faq-item">
+                <summary>
+                  <span>{f.q}</span>
+                  <span class="v2-faq-plus" aria-hidden="true">+</span>
+                </summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. FULL-BLEED DARK PHOTO + CENTERED FROSTED-WHITE INQUIRY CARD -->
+    <section class="v2-inquiry-wrap" id="inquiry">
+      <div class="v2-inquiry-bg" aria-hidden="true">
+        <img src={withBase('/images/demo-v2/hero-privacy.jpg')} alt="" />
+        <div class="v2-inquiry-scrim"></div>
+      </div>
+
+      <div class="v2-container v2-inquiry-inner">
+        <div class="v2-inquiry-card">
+          <span class="v2-eyebrow">LOCAL DESIGN PREVIEW · NO EXTERNAL SUBMISSION</span>
+          <h2>Request a TSCDRIVE Sample or Wholesale Quote</h2>
+          <p class="v2-inquiry-sub">
+            Built for window tint shops, detailing studios, van upfitters, and regional
+            distributors. Submissions here are intercepted locally for preview only.
+          </p>
+
+          <form class="v2-form" data-v2-form novalidate>
+            <div class="v2-form-2">
+              <div class="v2-field">
+                <label for="v2-name">Full Name</label>
+                <input id="v2-name" type="text" placeholder="Jordan Miller" />
+              </div>
+              <div class="v2-field">
+                <label for="v2-company">Shop / Company Name</label>
+                <input id="v2-company" type="text" placeholder="Apex Tint &amp; PPF Studio" />
+              </div>
+            </div>
+
+            <div class="v2-form-2">
+              <div class="v2-field">
+                <label for="v2-email">Business Email</label>
+                <input id="v2-email" type="email" placeholder="inquiries@example.invalid" />
+              </div>
+              <div class="v2-field">
+                <label for="v2-region">Country / State</label>
+                <input id="v2-region" type="text" placeholder="California, USA / Dubai, UAE" />
+              </div>
+            </div>
+
+            <div class="v2-field">
+              <label for="v2-notes">Selected Kit &amp; Project Notes</label>
+              <textarea
+                id="v2-notes"
+                rows="3"
+                data-v2-notes
+                placeholder="Kit: Independent Control Kit (MODEL-D) | 4-Door Set | Light Black"
+              ></textarea>
+            </div>
+
+            <button type="submit" class="v2-btn v2-btn-primary v2-btn-full">
+              Preview Sample Inquiry Submission (Local Demo)
+            </button>
+            <div class="v2-form-status" data-v2-status role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="v2-footer">
+    <div class="v2-container v2-footer-grid">
+      <div>
+        <div class="v2-footer-brand">{siteData.brandName}</div>
+        <p class="v2-footer-desc">
+          Aftermarket automotive PDLC smart film kits and technical documentation for professional
+          installers, upfitters, and regional distributors.
+        </p>
+      </div>
+      <div>
+        <h4>Products &amp; Solutions</h4>
+        <ul>
+          <li><a href="#products">Independent Control Kit (MODEL-D)</a></li>
+          <li><a href="#products">Synchronous Control Kit</a></li>
+          <li><a href="#products">Large-Format Rear &amp; Roof Kit</a></li>
+          <li><a href="#applications">Panoramic Roofs &amp; Vans</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Resources &amp; Preview</h4>
+        <ul>
+          <li><a href="#technology">5-Layer PDLC Architecture</a></li>
+          <li><a href="#installation">Dry-Fit Installation &amp; Safety</a></li>
+          <li><a href={withBase('/demo/editorial/')}>Compare Old Option B</a></li>
+          <li><a href={withBase('/')}>Phase 1 Baseline Home</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="v2-container v2-footer-bottom">
+      <span>TSCDRIVE · Option B V2 Design Preview (Local Test Mode Only)</span>
+      <span>No unverified optical claims · Regional glazing laws apply</span>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal for Real Proof Photos -->
+  <div class="v2-lightbox" data-lightbox hidden>
+    <div class="v2-lightbox-backdrop" data-lightbox-close></div>
+    <div class="v2-lightbox-dialog" role="dialog" aria-modal="true" aria-label="Image preview">
+      <button type="button" class="v2-lightbox-close" data-lightbox-close aria-label="Close preview">✕</button>
+      <img src="" alt="" data-lightbox-img />
+      <p data-lightbox-caption></p>
+    </div>
+  </div>
+</div>
+
+<style>
+  .v2-root {
+    --accent: #2189f5;
+    --accent-dark: #156fd1;
+    --ink: #0f172a;
+    --ink-soft: #475569;
+    --line: rgba(15, 23, 42, 0.1);
+    --white: #ffffff;
+    --gray: #f4f7fb;
+    --dark: #070c14;
+    --max: 1180px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--white);
+    line-height: 1.6;
+  }
+
+  .v2-root *,
+  .v2-root *::before,
+  .v2-root *::after {
+    box-sizing: border-box;
+  }
+
+  .v2-container {
+    width: 100%;
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 1.25rem;
+  }
+
+  /* Demo Bar */
+  .v2-demo-bar {
+    background: #060a12;
+    color: #cbd5e1;
+    font-size: 0.8rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+  }
+  .v2-demo-bar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+  .v2-demo-pills {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+  .v2-pill {
+    color: #cbd5e1;
+    text-decoration: none;
+    padding: 0.22rem 0.7rem;
+    border-radius: 999px;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    font-weight: 600;
+  }
+  .v2-pill-active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+  .v2-pill-ghost {
+    border-style: dashed;
+  }
+
+  /* Sticky Header */
+  .v2-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--line);
+  }
+  .v2-header-inner {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding: 0.5rem 0;
+  }
+  .v2-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .v2-brand-icon {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    background: linear-gradient(135deg, #2189f5, #60a5fa);
+  }
+  .v2-brand-name {
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    font-size: 1.06rem;
+  }
+  .v2-brand-sub {
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    color: var(--ink-soft);
+    border-left: 1px solid var(--line);
+    padding-left: 0.55rem;
+    font-weight: 600;
+  }
+  .v2-nav {
+    display: flex;
+    align-items: center;
+    gap: 1.35rem;
+    flex-wrap: wrap;
+  }
+  .v2-nav a {
+    text-decoration: none;
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+  .v2-nav a:hover {
+    color: var(--ink);
+  }
+  .v2-nav .v2-nav-b2b {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* Buttons & Headings */
+  .v2-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.82rem 1.5rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.93rem;
+    text-decoration: none;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  .v2-btn:hover {
+    transform: translateY(-1px);
+  }
+  .v2-btn-sm {
+    padding: 0.54rem 1.15rem;
+    font-size: 0.85rem;
+  }
+  .v2-btn-full {
+    width: 100%;
+  }
+  .v2-btn-primary {
+    background: var(--accent);
+    color: #ffffff;
+  }
+  .v2-btn-primary:hover {
+    background: var(--accent-dark);
+  }
+  .v2-btn-glass {
+    background: rgba(15, 23, 42, 0.55);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.32);
+    backdrop-filter: blur(10px);
+  }
+  .v2-btn-glass:hover {
+    background: rgba(15, 23, 42, 0.8);
+  }
+  .v2-btn-outline {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--line);
+  }
+  .v2-btn-outline:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .v2-eyebrow {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.7rem;
+  }
+  .v2-eyebrow-light {
+    color: #7cc0ff;
+  }
+
+  .v2-section {
+    padding: 5.5rem 0;
+  }
+  .v2-bg-white {
+    background: var(--white);
+  }
+  .v2-bg-gray {
+    background: var(--gray);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .v2-head-split {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+  }
+  .v2-head-split h2 {
+    margin: 0 0 0.7rem;
+    font-size: clamp(1.75rem, 3.2vw, 2.6rem);
+    letter-spacing: -0.025em;
+    line-height: 1.14;
+    max-width: 24ch;
+  }
+  .v2-sub {
+    margin: 0;
+    max-width: 62ch;
+    color: var(--ink-soft);
+    font-size: 1.02rem;
+  }
+  .v2-link-arrow {
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 0.94rem;
+    text-decoration: none;
+  }
+
+  /* 1. HERO */
+  .v2-hero {
+    position: relative;
+    min-height: 670px;
+    display: flex;
+    align-items: center;
+    padding: 4.5rem 0;
+    overflow: hidden;
+    background: var(--dark);
+    color: #ffffff;
+  }
+  .v2-hero-media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+  .v2-hero-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: opacity 0.45s ease, filter 0.35s ease;
+  }
+  .v2-hero-img-frosted {
+    opacity: 0;
+  }
+  .v2-hero[data-state="frosted"] .v2-hero-img-frosted {
+    opacity: 1;
+  }
+  .v2-hero[data-tone="white"] .v2-hero-img {
+    filter: brightness(1.06) saturate(0.85);
+  }
+  .v2-hero[data-tone="deep-black"] .v2-hero-img {
+    filter: brightness(0.76) contrast(1.12);
+  }
+  .v2-hero-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      95deg,
+      rgba(6, 10, 18, 0.9) 0%,
+      rgba(6, 10, 18, 0.72) 48%,
+      rgba(6, 10, 18, 0.38) 100%
+    );
+  }
+  .v2-hero-grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(290px, 0.75fr);
+    gap: 2.5rem;
+    align-items: center;
+  }
+  .v2-hero-copy h1 {
+    margin: 0 0 1rem;
+    font-size: clamp(2.2rem, 4.7vw, 3.65rem);
+    line-height: 1.07;
+    letter-spacing: -0.03em;
+  }
+  .v2-hero-lead {
+    margin: 0 0 1.75rem;
+    color: #cbd5e1;
+    font-size: 1.08rem;
+    max-width: 55ch;
+  }
+  .v2-hero-actions {
+    display: flex;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.15rem;
+  }
+  .v2-hero-trust {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    font-size: 0.82rem;
+    color: #94a3b8;
+    margin-bottom: 1.85rem;
+  }
+  .v2-status-strip {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 0.85rem 1.3rem;
+    border-radius: 14px;
+    background: rgba(7, 12, 20, 0.74);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(12px);
+    flex-wrap: wrap;
+  }
+  .v2-stat strong {
+    display: block;
+    font-size: 0.92rem;
+    letter-spacing: 0.04em;
+  }
+  .v2-stat span {
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    color: #94a3b8;
+  }
+  .v2-stat-sep {
+    width: 1px;
+    height: 28px;
+    background: rgba(255, 255, 255, 0.18);
+  }
+
+  /* Rocker Switch Card */
+  .v2-switch-col {
+    display: flex;
+    justify-content: flex-end;
+  }
+  .v2-switch-card {
+    width: 100%;
+    max-width: 310px;
+    background: rgba(255, 255, 255, 0.95);
+    color: var(--ink);
+    border-radius: 22px;
+    padding: 1.4rem;
+    box-shadow: 0 28px 65px rgba(0, 0, 0, 0.48);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+  .v2-switch-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #334155;
+  }
+  .v2-live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 8px rgba(33, 137, 245, 0.8);
+  }
+  .v2-rocker {
+    width: 152px;
+    height: 196px;
+    border-radius: 16px;
+    border: 2px solid #cbd5e1;
+    background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
+    box-shadow: inset 0 6px 12px rgba(255, 255, 255, 0.95), 0 12px 24px rgba(15, 23, 42, 0.16);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.1rem 0.7rem;
+    transition: all 0.2s ease;
+  }
+  .v2-rocker[aria-pressed="true"] {
+    background: linear-gradient(180deg, #cbd5e1 0%, #ffffff 100%);
+    border-color: var(--accent);
+    box-shadow: inset 0 -6px 12px rgba(255, 255, 255, 0.95), 0 10px 22px rgba(33, 137, 245, 0.25);
+  }
+  .v2-rocker-label {
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: #64748b;
+  }
+  .v2-rocker[aria-pressed="false"] .v2-rocker-top,
+  .v2-rocker[aria-pressed="true"] .v2-rocker-bot {
+    color: var(--accent);
+  }
+  .v2-rocker-mid {
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    padding: 0.35rem 0.65rem;
+    border-top: 1px solid rgba(15, 23, 42, 0.12);
+    border-bottom: 1px solid rgba(15, 23, 42, 0.12);
+  }
+  .v2-tone-bar {
+    display: flex;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .v2-tone-btn {
+    border: 1px solid #cbd5e1;
+    background: #f1f5f9;
+    color: #334155;
+    padding: 0.3rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .v2-tone-btn.is-active {
+    background: var(--ink);
+    color: #ffffff;
+    border-color: var(--ink);
+  }
+  .v2-switch-note {
+    margin: 0;
+    font-size: 0.72rem;
+    color: #64748b;
+    text-align: center;
+    line-height: 1.4;
+  }
+
+  /* 2. PRODUCTS */
+  .v2-product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 1.5rem;
+  }
+  .v2-product-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 14px 36px rgba(15, 23, 42, 0.06);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .v2-product-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 22px 48px rgba(15, 23, 42, 0.1);
+  }
+  .v2-product-img-wrap {
+    position: relative;
+    background: #ffffff;
+    padding: 2.2rem 1.25rem 1.25rem;
+    border-bottom: 1px solid var(--line);
+    height: 270px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .v2-product-img-wrap img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+  .v2-product-badge {
+    position: absolute;
+    top: 0.9rem;
+    left: 1rem;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    background: rgba(33, 137, 245, 0.1);
+    color: var(--accent-dark);
+  }
+  .v2-product-body {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    flex: 1;
+  }
+  .v2-product-body h3 {
+    margin: 0;
+    font-size: 1.24rem;
+    line-height: 1.25;
+  }
+  .v2-product-sub {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+  }
+  .v2-check-list {
+    margin: 0.35rem 0;
+    padding-left: 1.15rem;
+    font-size: 0.88rem;
+    color: #334155;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .v2-product-audience {
+    margin: 0.25rem 0 0;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+  }
+  .v2-product-foot {
+    margin-top: auto;
+    padding-top: 0.75rem;
+  }
+
+  /* 3. SPLIT SLIDER & REAL PROOF GALLERY */
+  .v2-split-box {
+    position: relative;
+    height: 430px;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    box-shadow: 0 22px 50px rgba(15, 23, 42, 0.12);
+    margin-bottom: 2rem;
+    user-select: none;
+  }
+  .v2-split-pane {
+    position: absolute;
+    inset: 0;
+  }
+  .v2-split-pane img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .v2-split-clip {
+    clip-path: inset(0 0 0 var(--pos));
+  }
+  .v2-split-tag {
+    position: absolute;
+    top: 1.2rem;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    background: rgba(7, 12, 20, 0.82);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+  }
+  .v2-split-tag-l { left: 1.2rem; }
+  .v2-split-tag-r { right: 1.2rem; }
+  .v2-split-bar {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--pos);
+    transform: translateX(-50%);
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3;
+  }
+  .v2-split-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #ffffff;
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.55);
+  }
+  .v2-split-knob {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: #ffffff;
+    color: var(--ink);
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  }
+  .v2-split-input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: ew-resize;
+    z-index: 4;
+    margin: 0;
+  }
+
+  .v2-proof-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.25rem;
+  }
+  .v2-proof-card {
+    margin: 0;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .v2-proof-thumb {
+    position: relative;
+    border: none;
+    padding: 0;
+    height: 205px;
+    width: 100%;
+    overflow: hidden;
+    cursor: zoom-in;
+    background: #0b1220;
+  }
+  .v2-proof-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.25s ease;
+  }
+  .v2-proof-thumb:hover img {
+    transform: scale(1.04);
+  }
+  .v2-zoom-chip {
+    position: absolute;
+    bottom: 0.7rem;
+    right: 0.7rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    background: rgba(7, 12, 20, 0.78);
+    color: #ffffff;
+    padding: 0.24rem 0.6rem;
+    border-radius: 999px;
+  }
+  .v2-proof-card figcaption {
+    padding: 1.15rem;
+  }
+  .v2-proof-tag {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+  }
+  .v2-proof-card h3 {
+    margin: 0.25rem 0 0.35rem;
+    font-size: 1.02rem;
+  }
+  .v2-proof-card p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+
+  /* 4. APPLICATIONS */
+  .v2-app-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.25rem;
+  }
+  .v2-app-card {
+    position: relative;
+    min-height: 280px;
+    border-radius: 18px;
+    border: 1px solid var(--line);
+    overflow: hidden;
+    padding: 1.35rem;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: #ffffff;
+    background: #0b1220;
+  }
+  .v2-app-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+  .v2-app-card:hover .v2-app-img {
+    transform: scale(1.04);
+  }
+  .v2-app-frost {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(7, 12, 20, 0.45) 0%, rgba(7, 12, 20, 0.85) 100%);
+    transition: all 0.32s ease;
+  }
+  .v2-app-card[data-state="frosted"] .v2-app-frost {
+    background: linear-gradient(180deg, rgba(148, 163, 184, 0.32) 0%, rgba(15, 23, 42, 0.9) 100%);
+    backdrop-filter: blur(10px);
+  }
+  .v2-app-top,
+  .v2-app-bottom {
+    position: relative;
+    z-index: 2;
+  }
+  .v2-app-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .v2-app-badge {
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #e2e8f0;
+  }
+  .v2-app-pill {
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    background: rgba(7, 12, 20, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+  }
+  .v2-app-card[data-state="frosted"] .v2-app-pill {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .v2-app-bottom h3 {
+    margin: 0 0 0.35rem;
+    font-size: 1.18rem;
+  }
+  .v2-app-bottom p {
+    margin: 0 0 0.55rem;
+    font-size: 0.86rem;
+    color: #e2e8f0;
+  }
+  .v2-app-hint {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #7cc0ff;
+  }
+
+  /* 5. TECH & HARDWARE */
+  .v2-tech-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 2rem;
+    align-items: start;
+    margin-bottom: 2rem;
+  }
+  .v2-layer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+  .v2-layer-btn {
+    text-align: left;
+    display: flex;
+    gap: 1rem;
+    padding: 1rem 1.15rem;
+    border-radius: 14px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    cursor: pointer;
+    color: var(--ink);
+  }
+  .v2-layer-btn.is-active,
+  .v2-layer-btn:hover {
+    border-color: var(--accent);
+    box-shadow: 0 8px 20px rgba(33, 137, 245, 0.1);
+  }
+  .v2-layer-num {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-weight: 800;
+    color: var(--accent);
+  }
+  .v2-layer-btn strong {
+    display: block;
+    font-size: 0.96rem;
+    margin-bottom: 0.15rem;
+  }
+  .v2-layer-btn p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+
+  .v2-tech-visuals {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  .v2-iso-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 1.5rem;
+  }
+  .v2-iso-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+  .v2-iso-plate {
+    padding: 0.65rem 0.95rem;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--gray);
+    color: var(--ink-soft);
+    font-size: 0.8rem;
+    font-weight: 600;
+    transform: perspective(600px) rotateX(14deg);
+    transition: all 0.2s ease;
+  }
+  .v2-iso-plate.is-active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+    transform: perspective(600px) rotateX(14deg) translateX(8px);
+  }
+  .v2-hardware-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .v2-hardware-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+  }
+  .v2-hardware-meta {
+    padding: 0.9rem 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+  .v2-hardware-meta span {
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+  }
+
+  .v2-callout-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.25rem;
+  }
+  .v2-callout {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 1.35rem;
+  }
+  .v2-callout-num {
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+  }
+  .v2-callout h3 {
+    margin: 0.3rem 0 0.45rem;
+    font-size: 1.05rem;
+  }
+  .v2-callout p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+  }
+  .v2-callout-media {
+    display: grid;
+    grid-template-columns: 1fr 96px;
+    gap: 0.85rem;
+    align-items: center;
+  }
+  .v2-callout-media img {
+    width: 96px;
+    height: 96px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+  }
+
+  /* 6. CONFIGURATOR */
+  .v2-cfg-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.75fr);
+    gap: 2rem;
+    align-items: start;
+  }
+  .v2-cfg-left {
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+  }
+  .v2-cfg-label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 0.6rem;
+  }
+  .v2-cfg-pills {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .v2-cfg-pill {
+    padding: 0.58rem 1rem;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--white);
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 0.86rem;
+    cursor: pointer;
+  }
+  .v2-cfg-pill.is-active {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+  }
+  .v2-cfg-summary {
+    background: var(--gray);
+    border: 1px solid rgba(33, 137, 245, 0.35);
+    border-radius: 18px;
+    padding: 1.75rem;
+  }
+  .v2-cfg-summary h3 {
+    margin: 0 0 0.45rem;
+    font-size: 1.28rem;
+  }
+  .v2-cfg-note {
+    margin: 0 0 1.25rem;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+  .v2-cfg-dl {
+    margin: 0 0 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+  .v2-cfg-dl > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.55rem;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.88rem;
+  }
+  .v2-cfg-dl dt { color: var(--ink-soft); }
+  .v2-cfg-dl dd { margin: 0; font-weight: 600; text-align: right; }
+
+  /* 7. STEPS & FAQ */
+  .v2-steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.25rem;
+  }
+  .v2-step {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 1.5rem;
+  }
+  .v2-step span {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-weight: 800;
+    color: var(--accent);
+  }
+  .v2-step h3 {
+    margin: 0.45rem 0 0.4rem;
+    font-size: 1.08rem;
+  }
+  .v2-step p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+  }
+
+  .v2-faq-block {
+    margin-top: 3.5rem;
+    max-width: 840px;
+  }
+  .v2-faq-block h2 {
+    margin: 0 0 1.25rem;
+    font-size: clamp(1.6rem, 2.8vw, 2.15rem);
+  }
+  .v2-faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .v2-faq-item {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+  }
+  .v2-faq-item summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    font-weight: 600;
+  }
+  .v2-faq-item summary::-webkit-details-marker { display: none; }
+  .v2-faq-plus { color: var(--accent); font-weight: 800; font-size: 1.2rem; }
+  .v2-faq-item p {
+    margin: 0.75rem 0 0;
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+  }
+
+  /* 8. FULL-BLEED PHOTO INQUIRY */
+  .v2-inquiry-wrap {
+    position: relative;
+    padding: 5.5rem 0;
+    overflow: hidden;
+    background: var(--dark);
+  }
+  .v2-inquiry-bg {
+    position: absolute;
+    inset: 0;
+  }
+  .v2-inquiry-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .v2-inquiry-scrim {
+    position: absolute;
+    inset: 0;
+    background: rgba(6, 10, 18, 0.72);
+  }
+  .v2-inquiry-inner {
+    position: relative;
+    z-index: 2;
+  }
+  .v2-inquiry-card {
+    max-width: 720px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.96);
+    border-radius: 22px;
+    padding: 2.35rem;
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
+  }
+  .v2-inquiry-card h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.85rem;
+  }
+  .v2-inquiry-sub {
+    margin: 0 0 1.5rem;
+    font-size: 0.94rem;
+    color: var(--ink-soft);
+  }
+  .v2-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .v2-form-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+  .v2-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  .v2-field label {
+    font-size: 0.84rem;
+    font-weight: 600;
+  }
+  .v2-field input,
+  .v2-field textarea {
+    padding: 0.72rem 0.85rem;
+    border-radius: 10px;
+    border: 1px solid rgba(15, 23, 42, 0.2);
+    background: #f8fafc;
+    font: inherit;
+    color: var(--ink);
+  }
+  .v2-form-status {
+    font-size: 0.88rem;
+    color: var(--accent-dark);
+    min-height: 1.25rem;
+  }
+
+  /* FOOTER */
+  .v2-footer {
+    background: #060a12;
+    color: #94a3b8;
+    padding: 3.25rem 0 2rem;
+    font-size: 0.88rem;
+  }
+  .v2-footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+  }
+  .v2-footer-brand {
+    color: #ffffff;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.6rem;
+  }
+  .v2-footer-desc {
+    margin: 0;
+    max-width: 38ch;
+  }
+  .v2-footer h4 {
+    margin: 0 0 0.75rem;
+    color: #ffffff;
+    font-size: 0.92rem;
+  }
+  .v2-footer ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+  .v2-footer a {
+    color: #94a3b8;
+    text-decoration: none;
+  }
+  .v2-footer a:hover {
+    color: #ffffff;
+  }
+  .v2-footer-bottom {
+    padding-top: 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    font-size: 0.8rem;
+  }
+
+  /* LIGHTBOX */
+  .v2-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+  }
+  .v2-lightbox[hidden] {
+    display: none;
+  }
+  .v2-lightbox-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(6, 10, 18, 0.86);
+    backdrop-filter: blur(6px);
+  }
+  .v2-lightbox-dialog {
+    position: relative;
+    z-index: 2;
+    max-width: 920px;
+    width: 100%;
+    background: #0f172a;
+    border-radius: 16px;
+    padding: 1rem;
+    color: #ffffff;
+    text-align: center;
+  }
+  .v2-lightbox-dialog img {
+    max-width: 100%;
+    max-height: 76vh;
+    object-fit: contain;
+    border-radius: 10px;
+  }
+  .v2-lightbox-dialog p {
+    margin: 0.75rem 0 0.25rem;
+    font-size: 0.92rem;
+    color: #cbd5e1;
+  }
+  .v2-lightbox-close {
+    position: absolute;
+    top: 0.7rem;
+    right: 0.7rem;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(15, 23, 42, 0.85);
+    color: #ffffff;
+    cursor: pointer;
+    font-size: 0.95rem;
+  }
+
+  @media (max-width: 920px) {
+    .v2-hero-grid,
+    .v2-tech-grid,
+    .v2-cfg-grid,
+    .v2-footer-grid {
+      grid-template-columns: 1fr;
+    }
+    .v2-switch-col {
+      justify-content: flex-start;
+    }
+    .v2-form-2 {
+      grid-template-columns: 1fr;
+    }
+    .v2-split-box {
+      height: 310px;
+    }
+  }
+</style>
+
+<script>
+  const root = document.querySelector('[data-v2-root]');
+  if (root) {
+    // 1. Hero Rocker Switch + Tone
+    const hero = root.querySelector('[data-hero-root]');
+    const toggle = root.querySelector('[data-hero-toggle]');
+    const toneBtns = root.querySelectorAll('[data-set-tone]');
+    const outState = root.querySelector('[data-hero-state]');
+    const outTone = root.querySelector('[data-hero-tone]');
+    const outPrivacy = root.querySelector('[data-hero-privacy]');
+
+    const syncHero = () => {
+      if (!hero) return;
+      const isFrosted = hero.getAttribute('data-state') === 'frosted';
+      const tone = hero.getAttribute('data-tone') || 'light-black';
+      toggle?.setAttribute('aria-pressed', String(isFrosted));
+      if (outState) outState.textContent = isFrosted ? 'POWER OFF · FROSTED' : 'POWER ON · CLEAR';
+      if (outTone) outTone.textContent = tone.replace('-', ' ').toUpperCase();
+      if (outPrivacy) outPrivacy.textContent = isFrosted ? 'PRIVATE' : 'OPEN VIEW';
+    };
+
+    toggle?.addEventListener('click', () => {
+      if (!hero) return;
+      hero.setAttribute('data-state', hero.getAttribute('data-state') === 'frosted' ? 'clear' : 'frosted');
+      syncHero();
+    });
+
+    toneBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        hero?.setAttribute('data-tone', btn.getAttribute('data-set-tone') || 'light-black');
+        toneBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+        syncHero();
+      });
+    });
+    syncHero();
+
+    // 2. Photo Drag Split Comparison
+    const splitBox = root.querySelector('[data-split-box]') as HTMLElement | null;
+    const splitInput = root.querySelector('[data-split-input]') as HTMLInputElement | null;
+    splitInput?.addEventListener('input', () => {
+      if (splitBox && splitInput) {
+        splitBox.style.setProperty('--pos', `${splitInput.value}%`);
+      }
+    });
+
+    // 3. Application Cards Per-Card Toggle
+    root.querySelectorAll('[data-app-toggle]').forEach((card) => {
+      card.addEventListener('click', () => {
+        const next = card.getAttribute('data-state') === 'frosted' ? 'clear' : 'frosted';
+        card.setAttribute('data-state', next);
+        card.setAttribute('aria-pressed', String(next === 'frosted'));
+        const lbl = card.querySelector('[data-app-label]');
+        if (lbl) lbl.textContent = next === 'frosted' ? 'PRIVATE' : 'CLEAR';
+      });
+    });
+
+    // 4. Five Layers Interactive Stack
+    const layerBtns = root.querySelectorAll('[data-layer-idx]');
+    const plates = root.querySelectorAll('[data-plate-idx]');
+    const setLayer = (idx: string) => {
+      layerBtns.forEach((b) => b.classList.toggle('is-active', b.getAttribute('data-layer-idx') === idx));
+      plates.forEach((p) => p.classList.toggle('is-active', p.getAttribute('data-plate-idx') === idx));
+    };
+    layerBtns.forEach((btn) => {
+      const idx = btn.getAttribute('data-layer-idx') || '2';
+      btn.addEventListener('click', () => setLayer(idx));
+      btn.addEventListener('mouseenter', () => setLayer(idx));
+    });
+
+    // 5. Configurator + Product Card Quick Select
+    const cfg: Record<string, string> = {
+      kit: 'Independent Control Kit (MODEL-D)',
+      size: '4-Door Set (4 × 50×100 cm)',
+      tone: 'Light Black (Grey)',
+      channel: 'Window Tint / Detailing Shop',
+    };
+
+    const syncCfg = () => {
+      for (const [k, v] of Object.entries(cfg)) {
+        const el = root.querySelector(`[data-out="${k}"]`);
+        if (el) el.textContent = v;
+      }
+    };
+
+    root.querySelectorAll('[data-cfg-key]').forEach((group) => {
+      const key = group.getAttribute('data-cfg-key') || '';
+      const btns = group.querySelectorAll('.v2-cfg-pill');
+      btns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          cfg[key] = btn.getAttribute('data-val') || '';
+          btns.forEach((b) => b.classList.toggle('is-active', b === btn));
+          syncCfg();
+        });
+      });
+    });
+
+    root.querySelectorAll('[data-pick-kit]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const kitVal = btn.getAttribute('data-pick-kit') || '';
+        cfg.kit = kitVal;
+        const kitGroup = root.querySelector('[data-cfg-key="kit"]');
+        kitGroup?.querySelectorAll('.v2-cfg-pill').forEach((p) => {
+          p.classList.toggle('is-active', p.getAttribute('data-val') === kitVal);
+        });
+        syncCfg();
+        document.getElementById('configurator')?.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    const notes = root.querySelector('[data-v2-notes]') as HTMLTextAreaElement | null;
+    root.querySelector('[data-apply-cfg]')?.addEventListener('click', () => {
+      if (notes) {
+        notes.value = `Kit: ${cfg.kit}\nCoverage: ${cfg.size}\nCandidate Tone: ${cfg.tone}\nChannel: ${cfg.channel}`;
+      }
+      document.getElementById('inquiry')?.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // 6. Local Demo Form
+    const form = root.querySelector('[data-v2-form]');
+    const status = root.querySelector('[data-v2-status]');
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (status) {
+        status.textContent =
+          'Local design preview intercepted: no external request was sent. Real Cloudflare Worker + Turnstile submission will be wired in Batch 3.';
+      }
+    });
+
+    // 7. Lightbox for Real Proof Photos
+    const lb = root.querySelector('[data-lightbox]') as HTMLElement | null;
+    const lbImg = root.querySelector('[data-lightbox-img]') as HTMLImageElement | null;
+    const lbCap = root.querySelector('[data-lightbox-caption]');
+
+    root.querySelectorAll('[data-lightbox-src]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (!lb || !lbImg) return;
+        lbImg.src = btn.getAttribute('data-lightbox-src') || '';
+        lbImg.alt = btn.getAttribute('data-lightbox-title') || '';
+        if (lbCap) lbCap.textContent = btn.getAttribute('data-lightbox-title') || '';
+        lb.hidden = false;
+      });
+    });
+
+    root.querySelectorAll('[data-lightbox-close]').forEach((el) => {
+      el.addEventListener('click', () => {
+        if (lb) lb.hidden = true;
+      });
+    });
+  }
+</script>

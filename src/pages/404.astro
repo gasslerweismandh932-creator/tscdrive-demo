@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import siteData from '../data/site.json';
+---
+
+<BaseLayout
+  title={`404 — Page Not Found | ${siteData.brandName}`}
+  description="The requested TSCDRIVE page could not be found."
+  pathname="/404.html"
+  indexable={false}
+>
+  <section class="section">
+    <div class="container">
+      <span class="badge badge-test">HTTP 404</span>
+      <h1 style="margin-top: 0.75rem;">Page Not Found</h1>
+      <p class="lead">
+        The URL you requested does not match an active static page in this TSCDRIVE build.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="/">Return Home</a>
+        <a class="btn btn-secondary" href="/products/">View Products</a>
+        <a class="btn btn-secondary" href="/blog/">View Blog</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

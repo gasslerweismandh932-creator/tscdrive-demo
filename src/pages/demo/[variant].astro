@@ -1,0 +1,76 @@
+---
+import SEO from '../../components/SEO.astro';
+import ShowcaseDemo from '../../components/ShowcaseDemo.astro';
+import ShowcaseEditorialV2 from '../../components/ShowcaseEditorialV2.astro';
+import siteData from '../../data/site.json';
+import { isProductionBuild } from '../../lib/content';
+
+export function getStaticPaths() {
+  if (isProductionBuild()) {
+    return [];
+  }
+  return [
+    {
+      params: { variant: 'dark' },
+      props: {
+        variant: 'dark' as const,
+        title: `Option A: Dark Automotive Tech Demo | ${siteData.brandName}`,
+        description:
+          'Local visual design demo for TSCDRIVE using a full dark automotive tech palette with interactive smart film switching controls.',
+      },
+    },
+    {
+      params: { variant: 'editorial' },
+      props: {
+        variant: 'editorial' as const,
+        title: `Option B: Phase Glass Editorial Style Demo | ${siteData.brandName}`,
+        description:
+          'Local visual design demo for TSCDRIVE inspired by Phase Glass with alternating dark full-bleed hero and crisp light engineering sections.',
+      },
+    },
+    {
+      params: { variant: 'v2' },
+      props: {
+        variant: 'v2' as const,
+        title: `Option B V2: Real Media Homepage Redesign | ${siteData.brandName}`,
+        description:
+          'TSCDRIVE Option B V2 homepage redesign featuring unwatermarked product photography, 3 zero-overlap smart film kits, and interactive switching demos.',
+      },
+    },
+  ];
+}
+
+interface Props {
+  variant: 'dark' | 'editorial' | 'v2';
+  title: string;
+  description: string;
+}
+
+const { variant, title, description } = Astro.props;
+const pathname = `/demo/${variant}/`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content={variant === 'dark' ? '#070b12' : '#ffffff'} />
+    <SEO
+      title={title}
+      description={description}
+      pathname={pathname}
+      indexable={false}
+    />
+    <style is:global>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+    </style>
+  </head>
+  <body>
+    {variant === 'v2' ? <ShowcaseEditorialV2 /> : <ShowcaseDemo variant={variant} />}
+  </body>
+</html>

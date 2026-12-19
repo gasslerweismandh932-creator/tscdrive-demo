@@ -1,0 +1,51 @@
+---
+import siteData from '../data/site.json';
+import navigation from '../data/navigation.json';
+import { getBuildMode } from '../lib/content';
+
+export interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+const buildMode = getBuildMode();
+---
+
+{buildMode !== 'production' && (
+  <div class="test-banner" role="status">
+    <div class="container">
+      <strong>TEST MODE:</strong> {siteData.phaseNotice}
+    </div>
+  </div>
+)}
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand-mark" href="/">
+      <span>{siteData.brandName}</span>
+      <span class="brand-sub">{siteData.tagline}</span>
+    </a>
+
+    <nav aria-label="Primary navigation">
+      <ul class="nav-list">
+        {navigation.primary.map((item) => {
+          const isActive =
+            item.href === '/'
+              ? currentPath === '/'
+              : currentPath.startsWith(item.href);
+          return (
+            <li>
+              <a
+                class="nav-link"
+                href={item.href}
+                aria-current={isActive ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  </div>
+</header>

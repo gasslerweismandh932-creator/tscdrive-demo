@@ -1,0 +1,27 @@
+{
+  "name": "tscdrive",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1",
+    "build": "astro build",
+    "build:prod": "node scripts/run-build.mjs --mode=production",
+    "build:test": "node scripts/run-build.mjs --mode=test",
+    "preview": "astro preview --host 127.0.0.1",
+    "check": "astro check",
+    "validate:content": "node scripts/validate-content.mjs",
+    "check:site": "node scripts/check-built-site.mjs",
+    "seo:diff": "node scripts/seo-diff.mjs",
+    "fixtures:generate": "node scripts/manage-fixtures.mjs generate",
+    "fixtures:clean": "node scripts/manage-fixtures.mjs clean",
+    "benchmark": "node scripts/benchmark.mjs"
+  },
+  "dependencies": {
+    "astro": "^7.5.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.6",
+    "typescript": "^5.8.3"
+  }
+}

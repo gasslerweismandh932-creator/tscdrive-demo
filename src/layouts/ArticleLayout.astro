@@ -1,0 +1,97 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from './BaseLayout.astro';
+import siteData from '../data/site.json';
+import { isIndexableInCurrentMode, isProductionBuild } from '../lib/content';
+import { buildCanonicalUrl } from '../lib/seo';
+
+export interface Props {
+  post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+const { data } = post;
+const pathname = `/blog/${data.slug}/`;
+const indexable = isIndexableInCurrentMode(data);
+const canonicalUrl = buildCanonicalUrl(pathname, data.canonical);
+
+const jsonLd =
+  isProductionBuild() && data.status === 'published'
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline: data.title,
+        description: data.description,
+        inLanguage: data.language,
+        mainEntityOfPage: canonicalUrl,
+        ...(data.publishedAt ? { datePublished: data.publishedAt } : {}),
+        ...(data.updatedAt ? { dateModified: data.updatedAt } : {}),
+        ...(data.author ? { author: { '@type': 'Organization', name: data.author } } : {}),
+        publisher: {
+          '@type': 'Organization',
+          name: siteData.brandName,
+        },
+      }
+    : null;
+---
+
+<BaseLayout
+  title={`${data.title} | ${siteData.brandName}`}
+  description={data.description}
+  pathname={pathname}
+  canonical={data.canonical}
+  indexable={indexable}
+  type="article"
+  publishedAt={data.publishedAt}
+  updatedAt={data.updatedAt}
+  jsonLd={jsonLd}
+  lang={data.language}
+>
+  <article class="section">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span>/</span>
+        <a href="/blog/">Blog</a>
+        <span>/</span>
+        <span aria-current="page">{data.title}</span>
+      </nav>
+
+      <div class="meta-row" style="margin-bottom: 0.75rem;">
+        {data.status === 'test' && <span class="badge badge-test">TEST FIXTURE</span>}
+        <span class="badge">{data.category}</span>
+        <span>ID: <code>{data.id}</code></span>
+        {data.publishedAt && <span>Published: {data.publishedAt}</span>}
+        {data.updatedAt && <span>Updated: {data.updatedAt}</span>}
+        {data.author && <span>Author: {data.author}</span>}
+      </div>
+
+      <h1>{data.title}</h1>
+      <p class="lead">{data.description}</p>
+
+      {data.status === 'test' && (
+        <div class="notice-box" style="margin-bottom: 1.75rem;">
+          <strong>Local Test Content:</strong> This article is a Phase 1 verification fixture
+          and does not represent published product claims or legal guidance.
+        </div>
+      )}
+
+      <div class="prose">
+        <slot />
+      </div>
+
+      {data.tags.length > 0 && (
+        <div class="meta-row" style="margin-top: 2rem;">
+          <span>Tags:</span>
+          {data.tags.map((tag) => (
+            <span class="badge">{tag}</span>
+          ))}
+        </div>
+      )}
+
+      <div style="margin-top: 2rem;">
+        <a class="btn btn-secondary" href="/blog/">← Back to Blog</a>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

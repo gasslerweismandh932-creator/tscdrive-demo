@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import siteData from '../data/site.json';
+import { isProductionBuild } from '../lib/content';
+---
+
+<BaseLayout
+  title={`Contact | ${siteData.brandName}`}
+  description="Local inquiry form placeholder for TSCDRIVE Phase 1 verification. No external network submission is performed."
+  pathname="/contact/"
+  indexable={isProductionBuild()}
+>
+  <section class="section">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span>/</span>
+        <span aria-current="page">Contact</span>
+      </nav>
+
+      <h1>Contact &amp; Inquiry Placeholder</h1>
+      <p class="lead">
+        Reserved inquiry layout for installers, distributors, and commercial partners. In Phase 1,
+        this form runs strictly in local demonstration mode and does not transmit data externally.
+      </p>
+
+      <div class="notice-box" style="margin-bottom: 1.5rem; max-width: 620px;">
+        <strong>No External Submission:</strong> Submitting this form does not send an email,
+        call a remote API, or store personal data. Server-side validation and anti-spam controls
+        will be added in Phase 2 via a dedicated Cloudflare Worker endpoint.
+      </div>
+
+      <form class="form-grid" id="local-inquiry-demo" novalidate>
+        <div class="field">
+          <label for="contact-name">Name</label>
+          <input id="contact-name" name="name" type="text" placeholder="Alex Rivera" autocomplete="off" />
+        </div>
+
+        <div class="field">
+          <label for="contact-role">Business Type</label>
+          <select id="contact-role" name="role">
+            <option value="tint-shop">Window Tint Shop</option>
+            <option value="detailing">Auto Detailing Shop</option>
+            <option value="customization">Car Customization Shop</option>
+            <option value="distributor">Automotive Accessories Distributor</option>
+            <option value="individual">Individual Inquiry</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="contact-email">Email</label>
+          <input
+            id="contact-email"
+            name="email"
+            type="email"
+            placeholder={siteData.contact.placeholderEmail}
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="field">
+          <label for="contact-message">Inquiry Details</label>
+          <textarea
+            id="contact-message"
+            name="message"
+            rows="4"
+            placeholder="Describe glass application, target market, or sample evaluation needs..."
+          ></textarea>
+        </div>
+
+        <div>
+          <button type="submit" class="btn btn-primary">Preview Local Form Behavior</button>
+        </div>
+
+        <div
+          id="demo-form-status"
+          role="status"
+          aria-live="polite"
+          style="color: var(--text-muted); font-size: 0.9rem; min-height: 1.5rem;"
+        ></div>
+      </form>
+    </div>
+  </section>
+
+  <script>
+    const form = document.getElementById('local-inquiry-demo');
+    const statusEl = document.getElementById('demo-form-status');
+    if (form && statusEl) {
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        statusEl.textContent =
+          'Local demo intercepted: no request was sent and no inquiry was recorded. Real submission will be enabled in Phase 2.';
+      });
+    }
+  </script>
+</BaseLayout>

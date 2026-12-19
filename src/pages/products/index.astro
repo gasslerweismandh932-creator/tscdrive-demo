@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import siteData from '../../data/site.json';
+import { getVisibleProducts, isProductionBuild } from '../../lib/content';
+
+const products = await getVisibleProducts();
+---
+
+<BaseLayout
+  title={`Products | ${siteData.brandName}`}
+  description="TSCDRIVE automotive smart film product records generated from structured Markdown content collections."
+  pathname="/products/"
+  indexable={isProductionBuild()}
+>
+  <section class="section">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span>/</span>
+        <span aria-current="page">Products</span>
+      </nav>
+
+      <h1>Products</h1>
+      <p class="lead">
+        Data-driven product directory. Each card and detail URL is automatically generated from
+        validated records in <code>src/content/products/</code>.
+      </p>
+
+      {products.length > 0 ? (
+        <div class="grid grid-3">
+          {products.map((product) => (
+            <ProductCard product={product} />
+          ))}
+        </div>
+      ) : (
+        <div class="notice-box">
+          No published product records are enabled in this build mode.
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>

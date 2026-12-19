@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+
+# Astro build and generated types
+dist/
+.astro/
+
+# Temporary benchmark, diff & fixture outputs
+.benchmark-tmp/
+.seo-snapshots/
+src/content/blog/_benchmark/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Local raw media assets (preserve locally, exclude from Git)
+防窥膜/
+product-assets/
+
+# Local planning spreadsheets, Office lock files & scratch notes
+*.xlsx
+~$*.xlsx
+参考网址.txt
+
+# Logs
+npm-debug.log*
+*.log

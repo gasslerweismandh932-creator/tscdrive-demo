@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import siteData from '../data/site.json';
+import { isProductionBuild } from '../lib/content';
+---
+
+<BaseLayout
+  title={`About | ${siteData.brandName}`}
+  description="About the TSCDRIVE automotive smart film brand direction and Phase 1 local Astro verification scope."
+  pathname="/about/"
+  indexable={isProductionBuild()}
+>
+  <section class="section">
+    <div class="container prose">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span>/</span>
+        <span aria-current="page">About</span>
+      </nav>
+
+      <h1>About TSCDRIVE</h1>
+      <p class="lead">
+        TSCDRIVE is an upcoming automotive smart film brand focused on aftermarket electrically
+        switchable film solutions (initially evaluating PDLC technology).
+      </p>
+
+      <div class="notice-box" style="margin-bottom: 1.5rem;">
+        <strong>Phase 1 Notice:</strong> This is a local technical verification build. Company
+        entity details, sample measurements, supply terms, and regional compliance guidance are
+        intentionally omitted until verified in Phase 2.
+      </div>
+
+      <h2>Verification Scope</h2>
+      <ul>
+        <li>Pure static HTML output generated with Astro (SSG) and TypeScript Strict.</li>
+        <li>Structured Markdown content collections with Zod schema validation.</li>
+        <li>Strict separation between local test fixtures and production-publishable records.</li>
+        <li>Deterministic SEO metadata, canonical URL calculation, and clean sitemap output.</li>
+      </ul>
+
+      <h2>Planned Phase 2 Inputs</h2>
+      <p>
+        Before public deployment, TSCDRIVE will incorporate verified sample optical data, real
+        photography and same-angle switching videos, confirmed commercial policies, and target
+        market compliance references.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,40 @@
+---
+import siteData from '../data/site.json';
+import navigation from '../data/navigation.json';
+import { getBuildMode } from '../lib/content';
+
+const buildMode = getBuildMode();
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="brand-mark" style="margin-bottom: 0.6rem;">
+          <span>{siteData.brandName}</span>
+        </div>
+        <p style="margin: 0; color: var(--text-muted); font-size: 0.9rem; max-width: 34ch;">
+          {siteData.tagline} — Static Astro architecture verification build.
+        </p>
+      </div>
+
+      {navigation.footer.map((group) => (
+        <div>
+          <h3 style="font-size: 0.95rem; margin-bottom: 0.65rem;">{group.group}</h3>
+          <ul class="footer-links">
+            {group.links.map((link) => (
+              <li>
+                <a href={link.href}>{link.label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <div class="footer-bottom">
+      <span>{siteData.brandName} · Phase 1 Local Technical Verification</span>
+      <span>Build mode: <code>{buildMode}</code></span>
+    </div>
+  </div>
+</footer>

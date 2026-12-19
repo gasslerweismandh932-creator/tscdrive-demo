@@ -1,0 +1,148 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from './BaseLayout.astro';
+import siteData from '../data/site.json';
+import { isIndexableInCurrentMode } from '../lib/content';
+
+export interface Props {
+  product: CollectionEntry<'products'>;
+}
+
+const { product } = Astro.props;
+const { data } = product;
+const pathname = `/products/${data.slug}/`;
+const indexable = isIndexableInCurrentMode(data);
+---
+
+<BaseLayout
+  title={`${data.title} | ${siteData.brandName}`}
+  description={data.description}
+  pathname={pathname}
+  canonical={data.canonical}
+  indexable={indexable}
+  publishedAt={data.publishedAt}
+  updatedAt={data.updatedAt}
+  lang={data.language}
+>
+  <article class="section">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span>/</span>
+        <a href="/products/">Products</a>
+        <span>/</span>
+        <span aria-current="page">{data.title}</span>
+      </nav>
+
+      <div class="meta-row" style="margin-bottom: 0.75rem;">
+        {data.status === 'test' && <span class="badge badge-test">TEST RECORD</span>}
+        <span class="badge">{data.category}</span>
+        <span>Record ID: <code>{data.id}</code></span>
+        <span>Status: <code>{data.status}</code></span>
+      </div>
+
+      <h1>{data.title}</h1>
+      <p class="lead">{data.description}</p>
+
+      {data.status === 'test' && (
+        <div class="notice-box" style="margin-bottom: 2rem;">
+          <strong>Local Test Fixture:</strong> This page validates Astro data-driven product
+          routing and layout rendering. Optical specs, pricing, certifications, and vehicle
+          fitment remain unverified until Phase 2 sample testing.
+        </div>
+      )}
+
+      <section class="section-tight">
+        <h2>Configuration Variants</h2>
+        {data.variants.length > 0 ? (
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Variant ID</th>
+                  <th>Film Color</th>
+                  <th>Control Mode</th>
+                  <th>SKU</th>
+                  <th>Public Price</th>
+                </tr>
+              </thead>
+              <tbody>
+                {data.variants.map((variant) => (
+                  <tr>
+                    <td><code>{variant.id}</code></td>
+                    <td>{variant.color}</td>
+                    <td>{variant.control}</td>
+                    <td>{variant.sku ?? 'Pending confirmation'}</td>
+                    <td>
+                      {variant.price !== null && variant.currency
+                        ? `${variant.currency} ${variant.price}`
+                        : 'Not published'}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : (
+          <p style="color: var(--text-muted);">No variants recorded.</p>
+        )}
+      </section>
+
+      <section class="section-tight">
+        <h2>Technical Specifications</h2>
+        {data.specifications.length > 0 ? (
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Parameter</th>
+                  <th>Value</th>
+                  <th>Verification</th>
+                  <th>Notes</th>
+                </tr>
+              </thead>
+              <tbody>
+                {data.specifications.map((spec) => (
+                  <tr>
+                    <td>{spec.label}</td>
+                    <td>
+                      {spec.value !== null
+                        ? `${spec.value}${spec.unit ? ` ${spec.unit}` : ''}`
+                        : 'Pending measurement'}
+                    </td>
+                    <td>{spec.verified ? 'Verified' : 'Unverified'}</td>
+                    <td>{spec.note ?? '—'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : (
+          <p style="color: var(--text-muted);">
+            Specifications intentionally left blank until laboratory or sample verification is complete.
+          </p>
+        )}
+      </section>
+
+      {data.applications.length > 0 && (
+        <section class="section-tight">
+          <h2>Candidate Applications Under Evaluation</h2>
+          <ul>
+            {data.applications.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <section class="section-tight prose">
+        <h2>Record Notes</h2>
+        <slot />
+      </section>
+
+      <div style="margin-top: 2rem;">
+        <a class="btn btn-secondary" href="/products/">← Back to Products</a>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

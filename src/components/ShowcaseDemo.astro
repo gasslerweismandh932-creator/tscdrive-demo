@@ -1,0 +1,2201 @@
+---
+import siteData from '../data/site.json';
+import { withBase } from '../lib/url';
+
+export interface Props {
+  variant: 'dark' | 'editorial';
+}
+
+const { variant } = Astro.props;
+const isDark = variant === 'dark';
+
+const applications = [
+  {
+    id: 'panoramic-roof',
+    badge: 'PRIMARY CANDIDATE',
+    title: 'Panoramic Glass Roofs',
+    desc: 'Fixed overhead glazing with instant overhead glare and cabin privacy switching on demand.',
+    defaultState: 'frosted',
+    accent: 'roof',
+  },
+  {
+    id: 'sunroof',
+    badge: 'OVERHEAD GLAZING',
+    title: 'Automotive Sunroofs',
+    desc: 'Compact switchable film zone evaluated for single-pane and dual-pane sunroof glass.',
+    defaultState: 'clear',
+    accent: 'sunroof',
+  },
+  {
+    id: 'van-partition',
+    badge: 'COMMERCIAL / VIP',
+    title: 'Luxury Van Partitions',
+    desc: 'Instant visual separation between driver cockpit and executive rear passenger cabin.',
+    defaultState: 'frosted',
+    accent: 'van',
+  },
+  {
+    id: 'rv-camper',
+    badge: 'MOBILE LIVING',
+    title: 'RV & Camper Cabins',
+    desc: 'Clean switchable privacy without bulky curtains or mechanical blinds in living areas.',
+    defaultState: 'clear',
+    accent: 'rv',
+  },
+  {
+    id: 'rear-cabin',
+    badge: 'REGIONAL REVIEW',
+    title: 'Rear Cabin Privacy Zones',
+    desc: 'Non-driving visibility rear glazing areas subject to target jurisdiction glazing rules.',
+    defaultState: 'frosted',
+    accent: 'rear',
+  },
+  {
+    id: 'show-car',
+    badge: 'CUSTOMIZATION',
+    title: 'Show Cars & Studio Builds',
+    desc: 'High-impact demonstration builds for detailing studios, wrap shops, and auto exhibitions.',
+    defaultState: 'clear',
+    accent: 'show',
+  },
+];
+
+const layers = [
+  {
+    num: '01',
+    name: 'Existing Automotive Glass',
+    detail: 'Vehicle glazing surface cleaned and inspected for curvature and edge clearance prior to retrofit.',
+    active: false,
+  },
+  {
+    num: '02',
+    name: 'Optical Adhesive / Mounting Layer',
+    detail: 'Bonding interface evaluated for clarity, bubble-free wet/dry application, and thermal stability.',
+    active: false,
+  },
+  {
+    num: '03',
+    name: 'PDLC Active Switching Layer',
+    detail: 'Polymer Dispersed Liquid Crystal droplets align under controlled voltage to shift light scattering.',
+    active: true,
+  },
+  {
+    num: '04',
+    name: 'ITO Conductive & Busbar Interface',
+    detail: 'Transparent conductive coating with sealed busbar lead connecting to the 12V vehicle controller.',
+    active: false,
+  },
+  {
+    num: '05',
+    name: 'Protective Hard-Coat Surface',
+    detail: 'Outer protective layer designed to guard the film stack during routine interior cabin care.',
+    active: false,
+  },
+];
+
+const faqs = [
+  {
+    q: 'What happens when the vehicle power is turned off?',
+    a: 'Typical PDLC smart film defaults to its unpowered scattering (frosted) state when power is removed. Exact power-off and controller fail-safe behavior for TSCDRIVE kits will be documented from physical sample testing before commercial launch.',
+  },
+  {
+    q: 'Can this be installed on front windshields or front side windows?',
+    a: 'No universal driving-visibility claim is made. TSCDRIVE prioritizes fixed panoramic roofs, sunroofs, and interior cabin partitions. Any visibility-critical glass requires verified combined VLT/haze measurements and strict local regulatory compliance.',
+  },
+  {
+    q: 'What is the difference between White, Light Black, and Deep Black editions?',
+    a: 'These are the three candidate film tones under evaluation. Each tone alters both the clear-state tint feel and frosted-state appearance. Exact optical VLT and haze readings will be published only after physical meter testing.',
+  },
+  {
+    q: 'How is the film controlled inside a vehicle?',
+    a: 'Candidate kit configurations include a dedicated wireless Remote Control version and a Voice + Remote version, both engineered around a 12V automotive controller architecture.',
+  },
+  {
+    q: 'Can window tint and detailing shops request evaluation samples?',
+    a: 'Yes — Phase 2 commercial onboarding is designed primarily around window tint shops, auto detailing studios, and customization installers. Use the configurator and inquiry form below to preview the B2B onboarding workflow.',
+  },
+];
+---
+
+<div class:list={['showcase-root', isDark ? 'theme-dark' : 'theme-editorial']} data-showcase-root>
+  <!-- Top Demo Switcher Bar -->
+  <div class="demo-switcher-bar" role="region" aria-label="Visual direction switcher">
+    <div class="sc-container switcher-inner">
+      <span class="switcher-label">
+        <strong>DESIGN DEMO</strong> · {isDark ? 'Option A: Dark Automotive Tech' : 'Option B: Phase Glass Editorial (Light + Dark)'}
+      </span>
+      <div class="switcher-links">
+        <a href={withBase('/demo/v2/')} class="sw-pill">
+          V2 Redesign (Recommended)
+        </a>
+        <a
+          href={withBase('/demo/dark/')}
+          class:list={['sw-pill', isDark && 'sw-pill-active']}
+          aria-current={isDark ? 'page' : undefined}
+        >
+          Option A: Dark Tech
+        </a>
+        <a
+          href={withBase('/demo/editorial/')}
+          class:list={['sw-pill', !isDark && 'sw-pill-active']}
+          aria-current={!isDark ? 'page' : undefined}
+        >
+          Option B: Phase Glass Style
+        </a>
+        <a href={withBase('/')} class="sw-pill sw-pill-ghost">← Phase 1 Baseline</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Glassmorphic Navigation -->
+  <header class="sc-header">
+    <div class="sc-container sc-header-inner">
+      <a href={withBase(isDark ? '/demo/dark/' : '/demo/editorial/')} class="sc-brand">
+        <span class="sc-brand-mark"></span>
+        <span>{siteData.brandName}</span>
+        <span class="sc-brand-tag">SMART FILM</span>
+      </a>
+
+      <nav class="sc-nav" aria-label="Demo navigation">
+        <a href="#compare">Compare</a>
+        <a href="#applications">Applications</a>
+        <a href="#technology">Technology</a>
+        <a href="#configurator">Kit Selector</a>
+        <a href="#faq">FAQ</a>
+        <a href="#inquiry" class="sc-nav-accent">For Installers</a>
+      </nav>
+
+      <div class="sc-header-actions">
+        <a href="#inquiry" class="sc-btn sc-btn-primary sc-btn-sm">Request Sample / Quote</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO SECTION WITH INTERACTIVE SWITCH -->
+    <section class="sc-hero">
+      <div class="sc-hero-backdrop" aria-hidden="true">
+        <div class="hero-cabin-scene" data-hero-scene data-state="clear" data-tone="light-black">
+          <div class="scene-skyline"></div>
+          <div class="scene-sun-glow"></div>
+          <div class="scene-road-lines"></div>
+          <div class="scene-roof-frame">
+            <div class="scene-glass-pane">
+              <div class="scene-glass-film" data-hero-film></div>
+              <div class="scene-glass-glint"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sc-container sc-hero-grid">
+        <div class="sc-hero-copy">
+          <span class="sc-eyebrow">AFTERMARKET AUTOMOTIVE PDLC · CONCEPT DEMO</span>
+          <h1>Switchable Smart Film for Modern Automotive Glass</h1>
+          <p class="sc-hero-lead">
+            Instant clear-to-frosted cabin privacy for panoramic roofs, sunroofs, and luxury van
+            partitions. Built for professional window tint shops, detailing studios, and vehicle
+            customization specialists.
+          </p>
+
+          <div class="sc-hero-ctas">
+            <a href="#inquiry" class="sc-btn sc-btn-primary">Request Installer Sample</a>
+            <a href="#configurator" class="sc-btn sc-btn-glass">Configure Your Kit</a>
+          </div>
+
+          <p class="sc-trust-line">
+            12V Aftermarket Architecture · 3 Candidate Tones · Remote &amp; Voice Options · Design Concept Preview
+          </p>
+
+          <!-- Live Status Strip (No fabricated numeric metrics) -->
+          <div class="sc-metrics-strip" aria-live="polite">
+            <div class="metric-cell">
+              <span class="metric-val" data-hero-state-text>CLEAR</span>
+              <span class="metric-key">GLASS STATE</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric-cell">
+              <span class="metric-val" data-hero-tone-text>LIGHT BLACK</span>
+              <span class="metric-key">CANDIDATE TONE</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric-cell">
+              <span class="metric-val" data-hero-privacy-text>OPEN VIEW</span>
+              <span class="metric-key">CABIN PRIVACY</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Phase Glass Inspired Physical Rocker Switch Module -->
+        <div class="sc-hero-switch-wrap">
+          <div class="switch-housing">
+            <div class="switch-top-meta">
+              <span class="switch-dot"></span>
+              <span>LIVE DEMO · TRY THE SWITCH</span>
+            </div>
+
+            <button
+              type="button"
+              class="rocker-switch"
+              data-hero-toggle
+              aria-pressed="false"
+              aria-label="Toggle smart film between clear and frosted state"
+            >
+              <span class="rocker-face rocker-top">CLEAR</span>
+              <span class="rocker-brand">TSCDRIVE</span>
+              <span class="rocker-face rocker-bottom">PRIVATE</span>
+            </button>
+
+            <div class="switch-tone-row" role="group" aria-label="Select film tone">
+              <button type="button" class="tone-chip" data-hero-tone="white">White</button>
+              <button type="button" class="tone-chip is-active" data-hero-tone="light-black">Light Black</button>
+              <button type="button" class="tone-chip" data-hero-tone="deep-black">Deep Black</button>
+            </div>
+
+            <div class="switch-footnote">
+              Synthetic visual simulation · Real optical VLT pending sample testing
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. VALUE STRIP / TWO-CHANNEL POSITIONING -->
+    <section class="sc-section sc-surface-main">
+      <div class="sc-container">
+        <div class="sc-section-head">
+          <span class="sc-eyebrow">BUILT FOR TWO REAL WORKFLOWS</span>
+          <h2>Two ways TSCDRIVE fits the automotive aftermarket.</h2>
+        </div>
+
+        <div class="sc-dual-cards">
+          <article class="sc-feature-card">
+            <div class="fc-visual fc-visual-shop">
+              <span class="fc-tag">FOR SHOPS &amp; INSTALLERS</span>
+            </div>
+            <div class="fc-body">
+              <h3>Window Tint, Detailing &amp; Customization Studios</h3>
+              <p>
+                Add high-margin switchable glazing upgrades alongside PPF and traditional ceramic
+                tint. Structured around 12V aftermarket kits, clear installation documentation, and
+                sample evaluation before stocking.
+              </p>
+              <div class="fc-stats">
+                <div><strong>12V</strong><span>Vehicle architecture</span></div>
+                <div><strong>3 Tones</strong><span>White / Light / Deep</span></div>
+                <div><strong>2 Controls</strong><span>Remote / Voice+Remote</span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="sc-feature-card">
+            <div class="fc-visual fc-visual-van">
+              <span class="fc-tag">FOR COMMERCIAL &amp; VIP BUILDS</span>
+            </div>
+            <div class="fc-body">
+              <h3>Luxury Vans, RVs &amp; Executive Partitions</h3>
+              <p>
+                Deliver instant visual separation for rear passenger cabins and panoramic glass
+                roofs without mechanical curtains, rattles, or permanent blackout limitations.
+              </p>
+              <div class="fc-stats">
+                <div><strong>On-Demand</strong><span>Clear to frosted</span></div>
+                <div><strong>Zero Blinds</strong><span>Clean OEM-style look</span></div>
+                <div><strong>Custom Cut</strong><span>Project evaluation</span></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. DRAG SPLIT COMPARISON (Phase Glass Signature Demo) -->
+    <section class="sc-section sc-surface-alt" id="compare">
+      <div class="sc-container">
+        <div class="sc-section-head sc-head-row">
+          <div>
+            <span class="sc-eyebrow">INTERACTIVE COMPARISON</span>
+            <h2>One glass. Two experiences.</h2>
+            <p class="sc-sub">
+              Drag the divider left and right to compare clear vs. frosted states, and switch
+              between the three candidate film tones below.
+            </p>
+          </div>
+          <div class="compare-tones" role="group" aria-label="Comparison tone selector">
+            <button type="button" class="tone-pill" data-compare-tone="white">White</button>
+            <button type="button" class="tone-pill is-active" data-compare-tone="light-black">Light Black</button>
+            <button type="button" class="tone-pill" data-compare-tone="deep-black">Deep Black</button>
+          </div>
+        </div>
+
+        <div class="split-stage" data-split-stage data-tone="light-black" style="--split: 50%;">
+          <!-- Base layer: CLEAR -->
+          <div class="split-layer split-clear">
+            <div class="split-car-interior">
+              <div class="split-sky"></div>
+              <div class="split-horizon-mountains"></div>
+              <div class="split-roof-beams"></div>
+              <div class="split-dashboard">
+                <div class="dash-wheel"></div>
+                <div class="dash-screen"></div>
+              </div>
+            </div>
+            <span class="split-badge split-badge-left">CLEAR STATE (CONCEPT)</span>
+          </div>
+
+          <!-- Top clipped layer: FROSTED -->
+          <div class="split-layer split-frosted">
+            <div class="split-car-interior">
+              <div class="split-sky"></div>
+              <div class="split-horizon-mountains"></div>
+              <div class="split-roof-beams"></div>
+              <div class="split-dashboard">
+                <div class="dash-wheel"></div>
+                <div class="dash-screen"></div>
+              </div>
+            </div>
+            <div class="split-frost-overlay"></div>
+            <span class="split-badge split-badge-right">FROSTED PRIVACY (CONCEPT)</span>
+          </div>
+
+          <div class="split-handle" aria-hidden="true">
+            <div class="split-line"></div>
+            <div class="split-knob">◂ ▸</div>
+          </div>
+
+          <input
+            type="range"
+            min="5"
+            max="95"
+            value="50"
+            class="split-range"
+            data-split-range
+            aria-label="Drag to compare clear and frosted smart film states"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. INTERACTIVE APPLICATION CARDS (Click Each Card to Toggle) -->
+    <section class="sc-section sc-surface-main" id="applications">
+      <div class="sc-container">
+        <div class="sc-section-head">
+          <span class="sc-eyebrow">TAP ANY CARD TO SWITCH ITS GLASS</span>
+          <h2>Designed for verified automotive glazing zones.</h2>
+          <p class="sc-sub">
+            Click any application card below to toggle its individual privacy state. TSCDRIVE
+            evaluates each glass position separately rather than assuming universal window fitment.
+          </p>
+        </div>
+
+        <div class="sc-app-grid">
+          {applications.map((app) => (
+            <button
+              type="button"
+              class="app-card"
+              data-app-card
+              data-state={app.defaultState}
+              data-accent={app.accent}
+              aria-pressed={app.defaultState === 'frosted' ? 'true' : 'false'}
+            >
+              <div class="app-card-bg">
+                <div class="app-scene-shapes"></div>
+                <div class="app-frost-layer"></div>
+              </div>
+              <div class="app-card-top">
+                <span class="app-badge">{app.badge}</span>
+                <span class="app-state-pill" data-app-pill>
+                  {app.defaultState === 'frosted' ? 'PRIVATE' : 'CLEAR'}
+                </span>
+              </div>
+              <div class="app-card-bottom">
+                <h3>{app.title}</h3>
+                <p>{app.desc}</p>
+                <span class="app-tap-hint">Tap to toggle state →</span>
+              </div>
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FIVE LAYERS ARCHITECTURE (Interactive Stack) -->
+    <section class="sc-section sc-surface-alt" id="technology">
+      <div class="sc-container">
+        <div class="sc-section-head">
+          <span class="sc-eyebrow">ENGINEERING STRUCTURE</span>
+          <h2>Five layers. One 12V switch.</h2>
+          <p class="sc-sub">
+            Hover or tap any layer to inspect how aftermarket PDLC smart film integrates onto
+            existing automotive glass without replacing the factory glazing assembly.
+          </p>
+        </div>
+
+        <div class="layers-grid" data-layers-widget>
+          <div class="layers-list">
+            {layers.map((layer, idx) => (
+              <button
+                type="button"
+                class:list={['layer-item', layer.active && 'is-active']}
+                data-layer-btn={idx}
+              >
+                <span class="layer-num">{layer.num}</span>
+                <div>
+                  <strong>{layer.name}</strong>
+                  <p>{layer.detail}</p>
+                </div>
+              </button>
+            ))}
+          </div>
+
+          <div class="layers-diagram" aria-hidden="true">
+            <div class="iso-stack">
+              {layers.map((layer, idx) => (
+                <div
+                  class:list={['iso-plate', layer.active && 'is-active', `iso-plate-${idx}`]}
+                  data-layer-plate={idx}
+                >
+                  <span>{layer.num} · {layer.name}</span>
+                </div>
+              ))}
+            </div>
+            <div class="diagram-caption">
+              Conceptual cross-section · Exact thickness and electrical specs published after lab verification
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KIT CONFIGURATOR (Replaces Phase Glass Energy Calculator) -->
+    <section class="sc-section sc-surface-main" id="configurator">
+      <div class="sc-container">
+        <div class="sc-section-head">
+          <span class="sc-eyebrow">INTERACTIVE KIT SELECTOR</span>
+          <h2>Configure your evaluation kit.</h2>
+          <p class="sc-sub">
+            Select your target glass zone, candidate tone, and control version. Your selections
+            carry directly into the inquiry form below.
+          </p>
+        </div>
+
+        <div class="config-grid" data-configurator>
+          <div class="config-controls">
+            <div class="cfg-group">
+              <span class="cfg-label">01 · Primary Glazing Zone</span>
+              <div class="cfg-options" data-cfg-group="zone">
+                <button type="button" class="cfg-btn is-active" data-val="Panoramic Glass Roof">Panoramic Roof</button>
+                <button type="button" class="cfg-btn" data-val="Luxury Van / RV Partition">Van / RV Partition</button>
+                <button type="button" class="cfg-btn" data-val="Sunroof Evaluation">Sunroof</button>
+                <button type="button" class="cfg-btn" data-val="Multi-Zone Shop Sample Kit">Shop Sample Kit</button>
+              </div>
+            </div>
+
+            <div class="cfg-group">
+              <span class="cfg-label">02 · Candidate Film Tone</span>
+              <div class="cfg-options" data-cfg-group="tone">
+                <button type="button" class="cfg-btn" data-val="White">White</button>
+                <button type="button" class="cfg-btn is-active" data-val="Light Black">Light Black</button>
+                <button type="button" class="cfg-btn" data-val="Deep Black">Deep Black</button>
+              </div>
+            </div>
+
+            <div class="cfg-group">
+              <span class="cfg-label">03 · Control System</span>
+              <div class="cfg-options" data-cfg-group="control">
+                <button type="button" class="cfg-btn is-active" data-val="Remote Control">Remote Control</button>
+                <button type="button" class="cfg-btn" data-val="Voice + Remote Control">Voice + Remote</button>
+              </div>
+            </div>
+
+            <div class="cfg-group">
+              <span class="cfg-label">04 · Business Profile</span>
+              <div class="cfg-options" data-cfg-group="profile">
+                <button type="button" class="cfg-btn is-active" data-val="Window Tint / Detailing Shop">Tint / Detailing Shop</button>
+                <button type="button" class="cfg-btn" data-val="Automotive Distributor">Distributor</button>
+                <button type="button" class="cfg-btn" data-val="Van / RV Converter">Van / RV Converter</button>
+                <button type="button" class="cfg-btn" data-val="Individual Vehicle Owner">Vehicle Owner</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="config-summary">
+            <span class="sc-eyebrow">SELECTED EVALUATION PROFILE</span>
+            <h3 data-cfg-out="title">Light Black · Remote Control</h3>
+            <p class="cfg-summary-note">
+              Configuration preview for sample evaluation and technical review. Commercial pricing,
+              MOQ, and optical test sheets are confirmed during onboarding.
+            </p>
+
+            <dl class="cfg-spec-list">
+              <div>
+                <dt>Target Zone</dt>
+                <dd data-cfg-out="zone">Panoramic Glass Roof</dd>
+              </div>
+              <div>
+                <dt>Candidate Tone</dt>
+                <dd data-cfg-out="tone">Light Black</dd>
+              </div>
+              <div>
+                <dt>Control Version</dt>
+                <dd data-cfg-out="control">Remote Control</dd>
+              </div>
+              <div>
+                <dt>Inquiry Channel</dt>
+                <dd data-cfg-out="profile">Window Tint / Detailing Shop</dd>
+              </div>
+            </dl>
+
+            <button type="button" class="sc-btn sc-btn-primary sc-btn-full" data-cfg-apply>
+              Load Configuration into Inquiry Form ↓
+            </button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. THREE-STEP PROCESS + FAQ -->
+    <section class="sc-section sc-surface-alt" id="faq">
+      <div class="sc-container">
+        <div class="sc-section-head">
+          <span class="sc-eyebrow">HOW ONBOARDING WORKS</span>
+          <h2>From sample evaluation to installation, in three steps.</h2>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">01</span>
+            <h3>Confirm Application &amp; Tone</h3>
+            <p>Share target glass zones, regional compliance context, and preferred film tone.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">02</span>
+            <h3>Evaluate Physical Sample</h3>
+            <p>Inspect optical clarity, frosted privacy, 12V controller switching, and edge sealing firsthand.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">03</span>
+            <h3>Install &amp; Scale</h3>
+            <p>Move from test installation to repeatable shop service or regional distribution terms.</p>
+          </div>
+        </div>
+
+        <div class="faq-wrap">
+          <div class="sc-section-head" style="margin-top: 3.5rem;">
+            <span class="sc-eyebrow">TRANSPARENCY &amp; SAFETY</span>
+            <h2>Still wondering?</h2>
+          </div>
+
+          <div class="faq-list">
+            {faqs.map((item) => (
+              <details class="faq-item">
+                <summary>
+                  <span>{item.q}</span>
+                  <span class="faq-icon" aria-hidden="true">+</span>
+                </summary>
+                <p>{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. FULL-BLEED GLASSMORPHIC INQUIRY SECTION -->
+    <section class="sc-inquiry-section" id="inquiry">
+      <div class="sc-container">
+        <div class="inquiry-card">
+          <div class="inquiry-head">
+            <span class="sc-eyebrow">DESIGN DEMO FORM · NO EXTERNAL SUBMISSION</span>
+            <h2>Experience switchable automotive glass.</h2>
+            <p>
+              Preview of the Phase 2 B2B &amp; installer inquiry experience. Submissions in this
+              demo are intercepted locally and never sent over the network.
+            </p>
+          </div>
+
+          <form class="inquiry-form" data-demo-inquiry novalidate>
+            <div class="form-row-2">
+              <div class="sc-field">
+                <label for="inq-name">Full Name</label>
+                <input id="inq-name" type="text" placeholder="Jordan Miller" />
+              </div>
+              <div class="sc-field">
+                <label for="inq-company">Shop / Company (Optional)</label>
+                <input id="inq-company" type="text" placeholder="Apex Tint &amp; Detailing" />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="sc-field">
+                <label for="inq-email">Work Email</label>
+                <input id="inq-email" type="email" placeholder="inquiries@example.invalid" />
+              </div>
+              <div class="sc-field">
+                <label for="inq-region">Target Country / State</label>
+                <input id="inq-region" type="text" placeholder="California, USA / Dubai, UAE" />
+              </div>
+            </div>
+
+            <div class="sc-field">
+              <label for="inq-summary">Selected Configuration &amp; Notes</label>
+              <textarea
+                id="inq-summary"
+                rows="3"
+                data-inquiry-notes
+                placeholder="Zone: Panoramic Glass Roof | Tone: Light Black | Control: Remote Control"
+              ></textarea>
+            </div>
+
+            <button type="submit" class="sc-btn sc-btn-primary sc-btn-full">
+              Preview Inquiry Submission (Local Demo Only)
+            </button>
+
+            <div class="inquiry-status" data-inquiry-status role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sc-footer">
+    <div class="sc-container sc-footer-inner">
+      <div>
+        <strong>{siteData.brandName}</strong> · Automotive Smart Film Design Demo (
+        {isDark ? 'Option A: Dark Automotive Tech' : 'Option B: Phase Glass Editorial Style'})
+      </div>
+      <div class="sc-footer-links">
+        <a href={withBase('/demo/v2/')}>V2 Redesign</a>
+        <a href={withBase('/demo/dark/')}>Option A (Dark)</a>
+        <a href={withBase('/demo/editorial/')}>Option B (Editorial)</a>
+        <a href={withBase('/')}>Phase 1 Baseline</a>
+        <a href={withBase('/products/')}>Product Fixtures</a>
+        <a href={withBase('/blog/')}>Blog Fixtures</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<style>
+  /* ===================== DESIGN TOKENS ===================== */
+  .showcase-root {
+    --sc-accent: #2189f5;
+    --sc-accent-hover: #1773d6;
+    --sc-accent-soft: rgba(33, 137, 245, 0.14);
+    --sc-radius: 16px;
+    --sc-pill: 999px;
+    --sc-max: 1180px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6;
+  }
+
+  /* OPTION A: Dark Automotive Tech */
+  .theme-dark {
+    --sc-bg: #070b12;
+    --sc-bg-alt: #0c1320;
+    --sc-card: #111b2c;
+    --sc-card-hover: #152238;
+    --sc-border: rgba(148, 163, 184, 0.16);
+    --sc-border-strong: rgba(33, 137, 245, 0.45);
+    --sc-text: #f8fafc;
+    --sc-muted: #94a3b8;
+    --sc-header-bg: rgba(7, 11, 18, 0.82);
+    --sc-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    --sc-input-bg: #0a101b;
+    background: var(--sc-bg);
+    color: var(--sc-text);
+  }
+
+  /* OPTION B: Phase Glass Editorial (Light + Dark Full-Bleed Contrast) */
+  .theme-editorial {
+    --sc-bg: #ffffff;
+    --sc-bg-alt: #f4f7fb;
+    --sc-card: #ffffff;
+    --sc-card-hover: #f8fafc;
+    --sc-border: rgba(15, 23, 42, 0.1);
+    --sc-border-strong: rgba(33, 137, 245, 0.45);
+    --sc-text: #0f172a;
+    --sc-muted: #475569;
+    --sc-header-bg: rgba(255, 255, 255, 0.86);
+    --sc-shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+    --sc-input-bg: #f8fafc;
+    background: var(--sc-bg);
+    color: var(--sc-text);
+  }
+
+  .showcase-root *,
+  .showcase-root *::before,
+  .showcase-root *::after {
+    box-sizing: border-box;
+  }
+
+  .sc-container {
+    width: 100%;
+    max-width: var(--sc-max);
+    margin: 0 auto;
+    padding: 0 1.25rem;
+  }
+
+  /* ===================== TOP SWITCHER BAR ===================== */
+  .demo-switcher-bar {
+    background: #05080f;
+    color: #e2e8f0;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    font-size: 0.82rem;
+    padding: 0.55rem 0;
+  }
+
+  .switcher-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .switcher-links {
+    display: flex;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+  }
+
+  .sw-pill {
+    color: #cbd5e1;
+    text-decoration: none;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    font-weight: 600;
+    transition: all 0.15s ease;
+  }
+
+  .sw-pill:hover {
+    color: #ffffff;
+    border-color: var(--sc-accent);
+  }
+
+  .sw-pill-active {
+    background: var(--sc-accent);
+    border-color: var(--sc-accent);
+    color: #ffffff;
+  }
+
+  .sw-pill-ghost {
+    border-style: dashed;
+  }
+
+  /* ===================== STICKY HEADER ===================== */
+  .sc-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--sc-header-bg);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--sc-border);
+  }
+
+  .sc-header-inner {
+    min-height: 74px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding: 0.5rem 0;
+  }
+
+  .sc-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: var(--sc-text);
+    text-decoration: none;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    font-size: 1.08rem;
+  }
+
+  .sc-brand-mark {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    background: linear-gradient(135deg, #2189f5, #60a5fa);
+    box-shadow: 0 0 12px rgba(33, 137, 245, 0.55);
+  }
+
+  .sc-brand-tag {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--sc-muted);
+    border-left: 1px solid var(--sc-border);
+    padding-left: 0.55rem;
+  }
+
+  .sc-nav {
+    display: flex;
+    align-items: center;
+    gap: 1.35rem;
+    flex-wrap: wrap;
+  }
+
+  .sc-nav a {
+    color: var(--sc-muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  .sc-nav a:hover {
+    color: var(--sc-text);
+  }
+
+  .sc-nav .sc-nav-accent {
+    color: var(--sc-accent);
+    font-weight: 600;
+  }
+
+  /* ===================== BUTTONS & TYPOGRAPHY ===================== */
+  .sc-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.78rem 1.45rem;
+    border-radius: var(--sc-pill);
+    font-weight: 600;
+    font-size: 0.93rem;
+    text-decoration: none;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+  }
+
+  .sc-btn:hover {
+    transform: translateY(-1px);
+  }
+
+  .sc-btn-sm {
+    padding: 0.52rem 1.1rem;
+    font-size: 0.85rem;
+  }
+
+  .sc-btn-full {
+    width: 100%;
+  }
+
+  .sc-btn-primary {
+    background: var(--sc-accent);
+    color: #ffffff;
+  }
+
+  .sc-btn-primary:hover {
+    background: var(--sc-accent-hover);
+    color: #ffffff;
+  }
+
+  .sc-btn-glass {
+    background: rgba(15, 23, 42, 0.55);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.28);
+    backdrop-filter: blur(10px);
+  }
+
+  .sc-btn-glass:hover {
+    background: rgba(30, 41, 59, 0.75);
+    border-color: rgba(255, 255, 255, 0.5);
+  }
+
+  .sc-eyebrow {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--sc-accent);
+    margin-bottom: 0.75rem;
+  }
+
+  .sc-section {
+    padding: 5.25rem 0;
+  }
+
+  .sc-surface-main {
+    background: var(--sc-bg);
+  }
+
+  .sc-surface-alt {
+    background: var(--sc-bg-alt);
+    border-top: 1px solid var(--sc-border);
+    border-bottom: 1px solid var(--sc-border);
+  }
+
+  .sc-section-head {
+    margin-bottom: 2.5rem;
+  }
+
+  .sc-section-head h2 {
+    margin: 0 0 0.75rem;
+    font-size: clamp(1.7rem, 3.2vw, 2.55rem);
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    color: var(--sc-text);
+  }
+
+  .sc-sub {
+    margin: 0;
+    max-width: 62ch;
+    color: var(--sc-muted);
+    font-size: 1.02rem;
+  }
+
+  .sc-head-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  /* ===================== 1. HERO (Always Dark Full-Bleed like Phase Glass) ===================== */
+  .sc-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 4.5rem 0 4rem;
+    color: #f8fafc;
+    background: #060a12;
+    min-height: 620px;
+    display: flex;
+    align-items: center;
+  }
+
+  .sc-hero-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .hero-cabin-scene {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 72% 24%, rgba(56, 189, 248, 0.25), transparent 46%),
+      linear-gradient(135deg, #071120 0%, #0e1e36 52%, #050911 100%);
+  }
+
+  .scene-skyline {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(14, 165, 233, 0.14) 0%, transparent 45%),
+      repeating-linear-gradient(
+        90deg,
+        transparent 0 70px,
+        rgba(148, 163, 184, 0.05) 70px 72px
+      );
+  }
+
+  .scene-sun-glow {
+    position: absolute;
+    top: -10%;
+    right: 14%;
+    width: 460px;
+    height: 460px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.35), rgba(33, 137, 245, 0.06) 55%, transparent 72%);
+  }
+
+  .scene-roof-frame {
+    position: absolute;
+    top: 8%;
+    right: 4%;
+    bottom: 8%;
+    width: 52%;
+    border-radius: 28px;
+    border: 2px solid rgba(255, 255, 255, 0.16);
+    overflow: hidden;
+    box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.55);
+  }
+
+  .scene-glass-pane {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background:
+      linear-gradient(175deg, rgba(125, 211, 252, 0.35) 0%, rgba(14, 116, 144, 0.18) 38%, rgba(15, 23, 42, 0.72) 100%),
+      repeating-linear-gradient(
+        -25deg,
+        rgba(255, 255, 255, 0.05) 0 18px,
+        transparent 18px 54px
+      );
+  }
+
+  .scene-glass-film {
+    position: absolute;
+    inset: 0;
+    transition: background-color 0.38s ease, backdrop-filter 0.38s ease, opacity 0.38s ease;
+    background-color: rgba(15, 23, 42, 0.18);
+    backdrop-filter: blur(0px);
+  }
+
+  .hero-cabin-scene[data-tone="white"][data-state="clear"] .scene-glass-film {
+    background-color: rgba(241, 245, 249, 0.08);
+    backdrop-filter: blur(0px);
+  }
+  .hero-cabin-scene[data-tone="white"][data-state="frosted"] .scene-glass-film {
+    background-color: rgba(226, 232, 240, 0.82);
+    backdrop-filter: blur(22px);
+  }
+  .hero-cabin-scene[data-tone="light-black"][data-state="clear"] .scene-glass-film {
+    background-color: rgba(15, 23, 42, 0.25);
+    backdrop-filter: blur(0px);
+  }
+  .hero-cabin-scene[data-tone="light-black"][data-state="frosted"] .scene-glass-film {
+    background-color: rgba(30, 41, 59, 0.88);
+    backdrop-filter: blur(22px);
+  }
+  .hero-cabin-scene[data-tone="deep-black"][data-state="clear"] .scene-glass-film {
+    background-color: rgba(2, 6, 23, 0.48);
+    backdrop-filter: blur(0px);
+  }
+  .hero-cabin-scene[data-tone="deep-black"][data-state="frosted"] .scene-glass-film {
+    background-color: rgba(2, 6, 23, 0.94);
+    backdrop-filter: blur(24px);
+  }
+
+  .sc-hero-grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.8fr);
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  .sc-hero-copy h1 {
+    margin: 0 0 1rem;
+    font-size: clamp(2.15rem, 4.6vw, 3.6rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: #ffffff;
+  }
+
+  .sc-hero-lead {
+    margin: 0 0 1.75rem;
+    font-size: 1.08rem;
+    color: #cbd5e1;
+    max-width: 56ch;
+  }
+
+  .sc-hero-ctas {
+    display: flex;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.25rem;
+  }
+
+  .sc-trust-line {
+    margin: 0 0 1.75rem;
+    font-size: 0.82rem;
+    color: #94a3b8;
+    letter-spacing: 0.02em;
+  }
+
+  .sc-metrics-strip {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.2rem;
+    padding: 0.85rem 1.25rem;
+    border-radius: 14px;
+    background: rgba(8, 13, 21, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(12px);
+    flex-wrap: wrap;
+  }
+
+  .metric-cell {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .metric-val {
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #ffffff;
+  }
+
+  .metric-key {
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    color: #94a3b8;
+  }
+
+  .metric-divider {
+    width: 1px;
+    height: 28px;
+    background: rgba(255, 255, 255, 0.16);
+  }
+
+  /* Rocker Switch Widget */
+  .sc-hero-switch-wrap {
+    display: flex;
+    justify-content: center;
+  }
+
+  .switch-housing {
+    width: 100%;
+    max-width: 310px;
+    background: rgba(255, 255, 255, 0.94);
+    color: #0f172a;
+    border-radius: 22px;
+    padding: 1.35rem;
+    box-shadow: 0 28px 65px rgba(0, 0, 0, 0.55);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .switch-top-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #334155;
+  }
+
+  .switch-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--sc-accent);
+    box-shadow: 0 0 8px rgba(33, 137, 245, 0.8);
+  }
+
+  .rocker-switch {
+    width: 150px;
+    height: 196px;
+    border-radius: 16px;
+    border: 2px solid #cbd5e1;
+    background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
+    box-shadow: inset 0 6px 12px rgba(255, 255, 255, 0.9), 0 12px 24px rgba(15, 23, 42, 0.16);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.1rem 0.75rem;
+    transition: transform 0.2s ease, background 0.25s ease, border-color 0.2s ease;
+  }
+
+  .rocker-switch:hover {
+    border-color: var(--sc-accent);
+  }
+
+  .rocker-switch[aria-pressed="true"] {
+    background: linear-gradient(180deg, #cbd5e1 0%, #ffffff 100%);
+    box-shadow: inset 0 -6px 12px rgba(255, 255, 255, 0.9), 0 8px 18px rgba(33, 137, 245, 0.24);
+    border-color: var(--sc-accent);
+  }
+
+  .rocker-face {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    color: #64748b;
+  }
+
+  .rocker-switch[aria-pressed="false"] .rocker-top,
+  .rocker-switch[aria-pressed="true"] .rocker-bottom {
+    color: var(--sc-accent);
+  }
+
+  .rocker-brand {
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    color: #0f172a;
+    padding: 0.35rem 0.6rem;
+    border-top: 1px solid rgba(15, 23, 42, 0.12);
+    border-bottom: 1px solid rgba(15, 23, 42, 0.12);
+  }
+
+  .switch-tone-row {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .tone-chip {
+    border: 1px solid #cbd5e1;
+    background: #f1f5f9;
+    color: #334155;
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 0.32rem 0.65rem;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  .tone-chip.is-active {
+    background: #0f172a;
+    color: #ffffff;
+    border-color: #0f172a;
+  }
+
+  .switch-footnote {
+    font-size: 0.72rem;
+    color: #64748b;
+    text-align: center;
+    line-height: 1.4;
+  }
+
+  /* ===================== 2. DUAL FEATURE CARDS ===================== */
+  .sc-dual-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .sc-feature-card {
+    background: var(--sc-card);
+    border: 1px solid var(--sc-border);
+    border-radius: var(--sc-radius);
+    overflow: hidden;
+    box-shadow: var(--sc-shadow);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .fc-visual {
+    height: 190px;
+    padding: 1.15rem;
+    display: flex;
+    align-items: flex-end;
+  }
+
+  .fc-visual-shop {
+    background: linear-gradient(135deg, #0b1629 0%, #163259 55%, #0d1f3a 100%);
+  }
+
+  .fc-visual-van {
+    background: linear-gradient(135deg, #111827 0%, #1e293b 55%, #0f172a 100%);
+  }
+
+  .fc-tag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: #e2e8f0;
+    background: rgba(8, 13, 21, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+  }
+
+  .fc-body {
+    padding: 1.65rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    flex: 1;
+  }
+
+  .fc-body h3 {
+    margin: 0;
+    font-size: 1.32rem;
+    color: var(--sc-text);
+  }
+
+  .fc-body p {
+    margin: 0;
+    color: var(--sc-muted);
+    font-size: 0.95rem;
+  }
+
+  .fc-stats {
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid var(--sc-border);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+  }
+
+  .fc-stats strong {
+    display: block;
+    font-size: 1rem;
+    color: var(--sc-accent);
+  }
+
+  .fc-stats span {
+    font-size: 0.76rem;
+    color: var(--sc-muted);
+  }
+
+  /* ===================== 3. DRAG SPLIT COMPARISON ===================== */
+  .compare-tones {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .tone-pill {
+    padding: 0.45rem 0.95rem;
+    border-radius: 999px;
+    border: 1px solid var(--sc-border);
+    background: var(--sc-card);
+    color: var(--sc-muted);
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+
+  .tone-pill.is-active {
+    background: var(--sc-accent);
+    color: #ffffff;
+    border-color: var(--sc-accent);
+  }
+
+  .split-stage {
+    position: relative;
+    height: 390px;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--sc-border);
+    box-shadow: var(--sc-shadow);
+    user-select: none;
+  }
+
+  .split-layer {
+    position: absolute;
+    inset: 0;
+  }
+
+  .split-frosted {
+    clip-path: inset(0 0 0 var(--split));
+  }
+
+  .split-car-interior {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, #1d4ed8 0%, #0ea5e9 34%, #0f172a 70%, #020617 100%);
+  }
+
+  .split-sky {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.35), transparent 40%);
+  }
+
+  .split-horizon-mountains {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 28%;
+    height: 26%;
+    background: linear-gradient(160deg, rgba(15, 23, 42, 0.65) 0%, rgba(30, 41, 59, 0.85) 100%);
+    clip-path: polygon(0 100%, 15% 40%, 34% 72%, 55% 25%, 78% 68%, 100% 35%, 100% 100%);
+  }
+
+  .split-roof-beams {
+    position: absolute;
+    inset: 0;
+    border: 14px solid rgba(2, 6, 23, 0.65);
+    pointer-events: none;
+  }
+
+  .split-dashboard {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 28%;
+    background: linear-gradient(180deg, #0b1220, #04070d);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 0 2rem;
+  }
+
+  .dash-wheel {
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    border: 7px solid #334155;
+  }
+
+  .dash-screen {
+    width: 160px;
+    height: 54px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgba(33, 137, 245, 0.35), rgba(15, 23, 42, 0.9));
+    border: 1px solid rgba(56, 189, 248, 0.4);
+  }
+
+  .split-frost-overlay {
+    position: absolute;
+    inset: 0;
+    transition: background-color 0.25s ease;
+    background-color: rgba(30, 41, 59, 0.84);
+    backdrop-filter: blur(18px);
+  }
+
+  .split-stage[data-tone="white"] .split-frost-overlay {
+    background-color: rgba(226, 232, 240, 0.82);
+  }
+  .split-stage[data-tone="light-black"] .split-frost-overlay {
+    background-color: rgba(30, 41, 59, 0.86);
+  }
+  .split-stage[data-tone="deep-black"] .split-frost-overlay {
+    background-color: rgba(2, 6, 23, 0.93);
+  }
+
+  .split-badge {
+    position: absolute;
+    top: 1.2rem;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding: 0.38rem 0.8rem;
+    border-radius: 999px;
+    background: rgba(6, 10, 18, 0.78);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    z-index: 3;
+  }
+
+  .split-badge-left {
+    left: 1.2rem;
+  }
+  .split-badge-right {
+    right: 1.2rem;
+  }
+
+  .split-handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--split);
+    transform: translateX(-50%);
+    z-index: 4;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .split-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #ffffff;
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.6);
+  }
+
+  .split-knob {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #0f172a;
+    font-weight: 800;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+
+  .split-range {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: ew-resize;
+    z-index: 5;
+    margin: 0;
+  }
+
+  /* ===================== 4. INTERACTIVE APPLICATION CARDS ===================== */
+  .sc-app-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .app-card {
+    position: relative;
+    text-align: left;
+    min-height: 265px;
+    border-radius: var(--sc-radius);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    overflow: hidden;
+    padding: 1.35rem;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: #f8fafc;
+    background: #0b1322;
+    transition: transform 0.18s ease, border-color 0.18s ease;
+  }
+
+  .app-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--sc-accent);
+  }
+
+  .app-card-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: linear-gradient(145deg, #1d4ed8 0%, #0f172a 60%, #020617 100%);
+  }
+
+  .app-card[data-accent="sunroof"] .app-card-bg {
+    background: linear-gradient(145deg, #0284c7 0%, #0f172a 62%, #020617 100%);
+  }
+  .app-card[data-accent="van"] .app-card-bg {
+    background: linear-gradient(145deg, #334155 0%, #0f172a 62%, #020617 100%);
+  }
+  .app-card[data-accent="rv"] .app-card-bg {
+    background: linear-gradient(145deg, #0369a1 0%, #1e293b 62%, #020617 100%);
+  }
+  .app-card[data-accent="rear"] .app-card-bg {
+    background: linear-gradient(145deg, #1e3a8a 0%, #0f172a 62%, #020617 100%);
+  }
+  .app-card[data-accent="show"] .app-card-bg {
+    background: linear-gradient(145deg, #2563eb 0%, #111827 62%, #020617 100%);
+  }
+
+  .app-scene-shapes {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 80% 25%, rgba(125, 211, 252, 0.35), transparent 42%),
+      repeating-linear-gradient(
+        -35deg,
+        rgba(255, 255, 255, 0.06) 0 14px,
+        transparent 14px 44px
+      );
+  }
+
+  .app-frost-layer {
+    position: absolute;
+    inset: 0;
+    transition: background-color 0.32s ease, backdrop-filter 0.32s ease;
+    background-color: rgba(15, 23, 42, 0.2);
+    backdrop-filter: blur(0px);
+  }
+
+  .app-card[data-state="frosted"] .app-frost-layer {
+    background-color: rgba(203, 213, 225, 0.28);
+    backdrop-filter: blur(14px);
+  }
+
+  .app-card-top,
+  .app-card-bottom {
+    position: relative;
+    z-index: 2;
+  }
+
+  .app-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .app-badge {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #cbd5e1;
+  }
+
+  .app-state-pill {
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    background: rgba(8, 13, 21, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+  }
+
+  .app-card[data-state="frosted"] .app-state-pill {
+    background: var(--sc-accent);
+    border-color: var(--sc-accent);
+  }
+
+  .app-card-bottom h3 {
+    margin: 0 0 0.4rem;
+    font-size: 1.2rem;
+    color: #ffffff;
+  }
+
+  .app-card-bottom p {
+    margin: 0 0 0.65rem;
+    font-size: 0.88rem;
+    color: #e2e8f0;
+  }
+
+  .app-tap-hint {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #7cc0ff;
+  }
+
+  /* ===================== 5. FIVE LAYERS STACK ===================== */
+  .layers-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .layers-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .layer-item {
+    text-align: left;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    padding: 1rem 1.15rem;
+    border-radius: 14px;
+    background: var(--sc-card);
+    border: 1px solid var(--sc-border);
+    cursor: pointer;
+    transition: border-color 0.18s ease, background 0.18s ease;
+    color: var(--sc-text);
+  }
+
+  .layer-item:hover,
+  .layer-item.is-active {
+    border-color: var(--sc-accent);
+    background: var(--sc-card-hover);
+  }
+
+  .layer-num {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--sc-accent);
+    padding-top: 0.15rem;
+  }
+
+  .layer-item strong {
+    display: block;
+    font-size: 0.98rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .layer-item p {
+    margin: 0;
+    font-size: 0.86rem;
+    color: var(--sc-muted);
+  }
+
+  .layers-diagram {
+    background: var(--sc-card);
+    border: 1px solid var(--sc-border);
+    border-radius: var(--sc-radius);
+    padding: 2.25rem 1.5rem 1.5rem;
+    box-shadow: var(--sc-shadow);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .iso-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    width: 100%;
+    max-width: 340px;
+  }
+
+  .iso-plate {
+    padding: 0.78rem 1rem;
+    border-radius: 10px;
+    border: 1px solid var(--sc-border);
+    background: var(--sc-bg-alt);
+    color: var(--sc-muted);
+    font-size: 0.82rem;
+    font-weight: 600;
+    transform: perspective(600px) rotateX(18deg);
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+  }
+
+  .iso-plate.is-active {
+    background: var(--sc-accent);
+    border-color: var(--sc-accent);
+    color: #ffffff;
+    transform: perspective(600px) rotateX(18deg) translateX(10px);
+    box-shadow: 0 12px 24px rgba(33, 137, 245, 0.35);
+  }
+
+  .diagram-caption {
+    font-size: 0.76rem;
+    color: var(--sc-muted);
+    text-align: center;
+  }
+
+  /* ===================== 6. CONFIGURATOR ===================== */
+  .config-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(300px, 0.8fr);
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .config-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .cfg-label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--sc-muted);
+    margin-bottom: 0.65rem;
+  }
+
+  .cfg-options {
+    display: flex;
+    gap: 0.55rem;
+    flex-wrap: wrap;
+  }
+
+  .cfg-btn {
+    padding: 0.58rem 1.05rem;
+    border-radius: 10px;
+    border: 1px solid var(--sc-border);
+    background: var(--sc-card);
+    color: var(--sc-text);
+    font-weight: 600;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .cfg-btn:hover {
+    border-color: var(--sc-accent);
+  }
+
+  .cfg-btn.is-active {
+    background: var(--sc-accent);
+    color: #ffffff;
+    border-color: var(--sc-accent);
+  }
+
+  .config-summary {
+    background: var(--sc-card);
+    border: 1px solid var(--sc-border-strong);
+    border-radius: var(--sc-radius);
+    padding: 1.75rem;
+    box-shadow: var(--sc-shadow);
+  }
+
+  .config-summary h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1.35rem;
+    color: var(--sc-text);
+  }
+
+  .cfg-summary-note {
+    margin: 0 0 1.25rem;
+    font-size: 0.86rem;
+    color: var(--sc-muted);
+  }
+
+  .cfg-spec-list {
+    margin: 0 0 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .cfg-spec-list > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.55rem;
+    border-bottom: 1px solid var(--sc-border);
+    font-size: 0.9rem;
+  }
+
+  .cfg-spec-list dt {
+    color: var(--sc-muted);
+  }
+
+  .cfg-spec-list dd {
+    margin: 0;
+    font-weight: 600;
+    color: var(--sc-text);
+    text-align: right;
+  }
+
+  /* ===================== 7. STEPS & FAQ ===================== */
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .step-card {
+    background: var(--sc-card);
+    border: 1px solid var(--sc-border);
+    border-radius: var(--sc-radius);
+    padding: 1.5rem;
+  }
+
+  .step-num {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--sc-accent);
+    margin-bottom: 0.65rem;
+  }
+
+  .step-card h3 {
+    margin: 0 0 0.45rem;
+    font-size: 1.1rem;
+    color: var(--sc-text);
+  }
+
+  .step-card p {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--sc-muted);
+  }
+
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-width: 820px;
+  }
+
+  .faq-item {
+    background: var(--sc-card);
+    border: 1px solid var(--sc-border);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+  }
+
+  .faq-item summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    font-weight: 600;
+    color: var(--sc-text);
+  }
+
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-icon {
+    color: var(--sc-accent);
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  .faq-item p {
+    margin: 0.75rem 0 0;
+    font-size: 0.93rem;
+    color: var(--sc-muted);
+  }
+
+  /* ===================== 8. FULL-BLEED INQUIRY SECTION ===================== */
+  .sc-inquiry-section {
+    padding: 5rem 0;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(33, 137, 245, 0.25), transparent 45%),
+      linear-gradient(135deg, #060b14 0%, #0e1a2e 100%);
+  }
+
+  .inquiry-card {
+    max-width: 720px;
+    margin: 0 auto;
+    border-radius: 22px;
+    padding: 2.25rem;
+    background: rgba(255, 255, 255, 0.96);
+    color: #0f172a;
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
+  }
+
+  .theme-dark .inquiry-card {
+    background: rgba(17, 27, 44, 0.92);
+    color: #f8fafc;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    backdrop-filter: blur(16px);
+  }
+
+  .inquiry-head h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.85rem;
+  }
+
+  .inquiry-head p {
+    margin: 0 0 1.5rem;
+    font-size: 0.94rem;
+    color: #475569;
+  }
+
+  .theme-dark .inquiry-head p {
+    color: #94a3b8;
+  }
+
+  .inquiry-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .form-row-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .sc-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .sc-field label {
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .sc-field input,
+  .sc-field textarea {
+    padding: 0.7rem 0.85rem;
+    border-radius: 10px;
+    border: 1px solid rgba(100, 116, 139, 0.35);
+    background: var(--sc-input-bg);
+    color: inherit;
+    font: inherit;
+  }
+
+  .inquiry-status {
+    font-size: 0.88rem;
+    color: var(--sc-accent);
+    min-height: 1.25rem;
+  }
+
+  /* ===================== FOOTER ===================== */
+  .sc-footer {
+    background: #05080f;
+    color: #94a3b8;
+    padding: 2rem 0;
+    font-size: 0.86rem;
+    border-top: 1px solid rgba(148, 163, 184, 0.16);
+  }
+
+  .sc-footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .sc-footer-links {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .sc-footer-links a {
+    color: #cbd5e1;
+    text-decoration: none;
+  }
+
+  .sc-footer-links a:hover {
+    color: #ffffff;
+  }
+
+  /* ===================== RESPONSIVE ===================== */
+  @media (max-width: 900px) {
+    .sc-hero-grid,
+    .layers-grid,
+    .config-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .scene-roof-frame {
+      width: 92%;
+      right: 4%;
+      opacity: 0.45;
+    }
+
+    .form-row-2 {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  const root = document.querySelector('[data-showcase-root]');
+  if (root) {
+    // 1. Hero Rocker Switch + Tone Controls
+    const heroScene = root.querySelector('[data-hero-scene]');
+    const heroToggle = root.querySelector('[data-hero-toggle]');
+    const heroToneBtns = root.querySelectorAll('[data-hero-tone]');
+    const heroStateText = root.querySelector('[data-hero-state-text]');
+    const heroToneText = root.querySelector('[data-hero-tone-text]');
+    const heroPrivacyText = root.querySelector('[data-hero-privacy-text]');
+
+    const syncHero = () => {
+      if (!heroScene) return;
+      const state = heroScene.getAttribute('data-state') || 'clear';
+      const tone = heroScene.getAttribute('data-tone') || 'light-black';
+      const isFrosted = state === 'frosted';
+      if (heroToggle) heroToggle.setAttribute('aria-pressed', String(isFrosted));
+      if (heroStateText) heroStateText.textContent = isFrosted ? 'FROSTED' : 'CLEAR';
+      if (heroToneText) heroToneText.textContent = tone.replace('-', ' ').toUpperCase();
+      if (heroPrivacyText) heroPrivacyText.textContent = isFrosted ? 'PRIVATE' : 'OPEN VIEW';
+    };
+
+    heroToggle?.addEventListener('click', () => {
+      if (!heroScene) return;
+      const next = heroScene.getAttribute('data-state') === 'frosted' ? 'clear' : 'frosted';
+      heroScene.setAttribute('data-state', next);
+      syncHero();
+    });
+
+    heroToneBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const tone = btn.getAttribute('data-hero-tone') || 'light-black';
+        heroScene?.setAttribute('data-tone', tone);
+        heroToneBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+        syncHero();
+      });
+    });
+
+    syncHero();
+
+    // 2. Drag Split Comparison Slider
+    const splitStage = root.querySelector('[data-split-stage]') as HTMLElement | null;
+    const splitRange = root.querySelector('[data-split-range]') as HTMLInputElement | null;
+    const compareToneBtns = root.querySelectorAll('[data-compare-tone]');
+
+    splitRange?.addEventListener('input', () => {
+      if (splitStage && splitRange) {
+        splitStage.style.setProperty('--split', `${splitRange.value}%`);
+      }
+    });
+
+    compareToneBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const tone = btn.getAttribute('data-compare-tone') || 'light-black';
+        splitStage?.setAttribute('data-tone', tone);
+        compareToneBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+      });
+    });
+
+    // 3. Per-Card Interactive Application Toggles
+    root.querySelectorAll('[data-app-card]').forEach((card) => {
+      card.addEventListener('click', () => {
+        const isFrosted = card.getAttribute('data-state') === 'frosted';
+        const next = isFrosted ? 'clear' : 'frosted';
+        card.setAttribute('data-state', next);
+        card.setAttribute('aria-pressed', String(next === 'frosted'));
+        const pill = card.querySelector('[data-app-pill]');
+        if (pill) pill.textContent = next === 'frosted' ? 'PRIVATE' : 'CLEAR';
+      });
+    });
+
+    // 4. Five Layers Interactive Diagram
+    const layerBtns = root.querySelectorAll('[data-layer-btn]');
+    const layerPlates = root.querySelectorAll('[data-layer-plate]');
+    const setActiveLayer = (idx: string) => {
+      layerBtns.forEach((b) => b.classList.toggle('is-active', b.getAttribute('data-layer-btn') === idx));
+      layerPlates.forEach((p) => p.classList.toggle('is-active', p.getAttribute('data-layer-plate') === idx));
+    };
+    layerBtns.forEach((btn) => {
+      const idx = btn.getAttribute('data-layer-btn') || '2';
+      btn.addEventListener('click', () => setActiveLayer(idx));
+      btn.addEventListener('mouseenter', () => setActiveLayer(idx));
+    });
+
+    // 5. Kit Configurator -> Prefill Inquiry Form
+    const cfgState: Record<string, string> = {
+      zone: 'Panoramic Glass Roof',
+      tone: 'Light Black',
+      control: 'Remote Control',
+      profile: 'Window Tint / Detailing Shop',
+    };
+
+    const syncConfig = () => {
+      const setOut = (key: string, val: string) => {
+        const el = root.querySelector(`[data-cfg-out="${key}"]`);
+        if (el) el.textContent = val;
+      };
+      setOut('title', `${cfgState.tone} · ${cfgState.control}`);
+      setOut('zone', cfgState.zone);
+      setOut('tone', cfgState.tone);
+      setOut('control', cfgState.control);
+      setOut('profile', cfgState.profile);
+    };
+
+    root.querySelectorAll('[data-cfg-group]').forEach((group) => {
+      const key = group.getAttribute('data-cfg-group') || '';
+      const btns = group.querySelectorAll('.cfg-btn');
+      btns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = btn.getAttribute('data-val') || '';
+          if (key) cfgState[key] = val;
+          btns.forEach((b) => b.classList.toggle('is-active', b === btn));
+          syncConfig();
+        });
+      });
+    });
+
+    const applyBtn = root.querySelector('[data-cfg-apply]');
+    const notesArea = root.querySelector('[data-inquiry-notes]') as HTMLTextAreaElement | null;
+    applyBtn?.addEventListener('click', () => {
+      if (notesArea) {
+        notesArea.value = `Zone: ${cfgState.zone}\nCandidate Tone: ${cfgState.tone}\nControl: ${cfgState.control}\nProfile: ${cfgState.profile}`;
+      }
+      document.getElementById('inquiry')?.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // 6. Local Demo Inquiry Form Interception
+    const form = root.querySelector('[data-demo-inquiry]');
+    const statusEl = root.querySelector('[data-inquiry-status]');
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (statusEl) {
+        statusEl.textContent =
+          'Local demo intercepted: no data was transmitted externally. Real Cloudflare Worker + Turnstile submission will be wired in Phase 2.';
+      }
+    });
+  }
+</script>

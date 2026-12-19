@@ -1,0 +1,251 @@
+---
+---
+
+<section class="demo-panel" aria-labelledby="smart-film-demo-heading">
+  <div class="demo-header">
+    <div>
+      <span class="badge badge-test">CONCEPT DEMONSTRATION ONLY</span>
+      <h2 id="smart-film-demo-heading" style="margin-top: 0.6rem;">
+        PDLC Switchable Film State Simulator
+      </h2>
+      <p style="margin: 0; color: var(--text-muted); font-size: 0.92rem; max-width: 64ch;">
+        Lightweight CSS/JS interaction fixture illustrating the concept of switching between
+        relatively clear and frosted states. Visuals are synthetic and do not represent
+        measured optical VLT, haze, or real sample behavior.
+      </p>
+    </div>
+  </div>
+
+  <div class="demo-stage" data-smart-film-demo data-state="clear" data-tint="light-black">
+    <div class="glass-frame" aria-live="polite">
+      <div class="cabin-backdrop">
+        <div class="road-horizon"></div>
+        <div class="cabin-grid">
+          <div class="cabin-seat"></div>
+          <div class="cabin-seat"></div>
+        </div>
+        <div class="cabin-label">INTERIOR / EXTERIOR REFERENCE LAYER</div>
+      </div>
+      <div class="film-overlay" data-film-overlay>
+        <span class="film-state-pill" data-state-label>STATE: CLEAR (CONCEPT)</span>
+      </div>
+    </div>
+
+    <div class="demo-controls">
+      <div class="control-group">
+        <span class="control-title">Switch State</span>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" data-set-state="clear" aria-pressed="true">
+            Clear State
+          </button>
+          <button type="button" class="btn btn-secondary" data-set-state="frosted" aria-pressed="false">
+            Frosted State
+          </button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <span class="control-title">Candidate Film Tone (Fixture)</span>
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" data-set-tint="white" aria-pressed="false">
+            White
+          </button>
+          <button type="button" class="btn btn-primary" data-set-tint="light-black" aria-pressed="true">
+            Light Black
+          </button>
+          <button type="button" class="btn btn-secondary" data-set-tint="deep-black" aria-pressed="false">
+            Deep Black
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .demo-panel {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+  }
+
+  .demo-stage {
+    margin-top: 1.25rem;
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .glass-frame {
+    position: relative;
+    height: 240px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    background: linear-gradient(180deg, #1b365d 0%, #0d1b2a 55%, #070c14 100%);
+  }
+
+  .cabin-backdrop {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1.25rem;
+  }
+
+  .road-horizon {
+    height: 44%;
+    border-radius: 6px;
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.35), rgba(33, 137, 245, 0.14));
+    border: 1px dashed rgba(148, 163, 184, 0.35);
+  }
+
+  .cabin-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    height: 36%;
+  }
+
+  .cabin-seat {
+    border-radius: 8px;
+    background: rgba(148, 163, 184, 0.18);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+  }
+
+  .cabin-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    color: rgba(241, 245, 249, 0.78);
+  }
+
+  .film-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    padding: 0.85rem;
+    transition: background-color 0.35s ease, backdrop-filter 0.35s ease;
+    background-color: rgba(15, 23, 42, 0.16);
+    backdrop-filter: blur(0px);
+  }
+
+  .demo-stage[data-tint="white"][data-state="clear"] .film-overlay {
+    background-color: rgba(241, 245, 249, 0.12);
+    backdrop-filter: blur(0px);
+  }
+
+  .demo-stage[data-tint="white"][data-state="frosted"] .film-overlay {
+    background-color: rgba(226, 232, 240, 0.74);
+    backdrop-filter: blur(14px);
+  }
+
+  .demo-stage[data-tint="light-black"][data-state="clear"] .film-overlay {
+    background-color: rgba(15, 23, 42, 0.24);
+    backdrop-filter: blur(0px);
+  }
+
+  .demo-stage[data-tint="light-black"][data-state="frosted"] .film-overlay {
+    background-color: rgba(30, 41, 59, 0.82);
+    backdrop-filter: blur(14px);
+  }
+
+  .demo-stage[data-tint="deep-black"][data-state="clear"] .film-overlay {
+    background-color: rgba(2, 6, 23, 0.42);
+    backdrop-filter: blur(0px);
+  }
+
+  .demo-stage[data-tint="deep-black"][data-state="frosted"] .film-overlay {
+    background-color: rgba(2, 6, 23, 0.9);
+    backdrop-filter: blur(16px);
+  }
+
+  .film-state-pill {
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 0.3rem 0.65rem;
+    border-radius: 999px;
+    background: rgba(8, 13, 21, 0.84);
+    color: #f8fafc;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+  }
+
+  .demo-controls {
+    display: flex;
+    justify-content: space-between;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+  }
+
+  .control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .control-title {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .btn-row {
+    display: flex;
+    gap: 0.55rem;
+    flex-wrap: wrap;
+  }
+</style>
+
+<script>
+  const demos = document.querySelectorAll('[data-smart-film-demo]');
+  demos.forEach((stage) => {
+    const label = stage.querySelector('[data-state-label]');
+    const stateButtons = stage.querySelectorAll('[data-set-state]');
+    const tintButtons = stage.querySelectorAll('[data-set-tint]');
+
+    const syncLabel = () => {
+      const state = stage.getAttribute('data-state') || 'clear';
+      const tint = stage.getAttribute('data-tint') || 'light-black';
+      const stateText = state === 'frosted' ? 'FROSTED (CONCEPT)' : 'CLEAR (CONCEPT)';
+      const tintText = tint.replace('-', ' ').toUpperCase();
+      if (label) {
+        label.textContent = `STATE: ${stateText} · ${tintText}`;
+      }
+    };
+
+    stateButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextState = btn.getAttribute('data-set-state') || 'clear';
+        stage.setAttribute('data-state', nextState);
+        stateButtons.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute('aria-pressed', String(active));
+          b.classList.toggle('btn-primary', active);
+          b.classList.toggle('btn-secondary', !active);
+        });
+        syncLabel();
+      });
+    });
+
+    tintButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextTint = btn.getAttribute('data-set-tint') || 'light-black';
+        stage.setAttribute('data-tint', nextTint);
+        tintButtons.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute('aria-pressed', String(active));
+          b.classList.toggle('btn-primary', active);
+          b.classList.toggle('btn-secondary', !active);
+        });
+        syncLabel();
+      });
+    });
+
+    syncLabel();
+  });
+</script>

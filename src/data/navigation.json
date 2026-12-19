@@ -1,0 +1,26 @@
+{
+  "primary": [
+    { "label": "Home", "href": "/" },
+    { "label": "Products", "href": "/products/" },
+    { "label": "Blog", "href": "/blog/" },
+    { "label": "About", "href": "/about/" },
+    { "label": "Contact", "href": "/contact/" }
+  ],
+  "footer": [
+    {
+      "group": "Verification Pages",
+      "links": [
+        { "label": "Home", "href": "/" },
+        { "label": "Products", "href": "/products/" },
+        { "label": "Blog", "href": "/blog/" }
+      ]
+    },
+    {
+      "group": "Brand & Contact",
+      "links": [
+        { "label": "About TSCDRIVE", "href": "/about/" },
+        { "label": "Contact Demo", "href": "/contact/" }
+      ]
+    }
+  ]
+}
