@@ -261,15 +261,16 @@ export const HUBS: Record<string, HubPageConfig> = {
     ],
     mediaCards: [
       {
-        title: 'Bench Trimming & Preparation',
-        caption: 'Dry-fit measuring and precision trimming prior to interior glass application.',
-        img: '/images/demo-v2/poster-reel-04.jpg',
-        video: '/videos/demo-v2/reel-04-cutting-install.mp4',
+        title: 'Dry-Fit Squeegee, Trimming & Power Test',
+        caption: 'Unwatermarked English walkthrough: single-direction squeegeeing, sharp-blade edge trimming, and live ON/OFF verification.',
+        img: '/images/demo-v2/poster-install-dryfit.jpg',
+        video: '/videos/demo-v2/install-dryfit-full.mp4',
       },
       {
-        title: 'Copper Busbar & Lead Detail',
-        caption: 'Inspect the conductive electrode strip and concealed trim wire routing.',
-        img: '/images/demo-v2/real-busbar.jpg',
+        title: 'Door Panel Controller & Harness Routing',
+        caption: 'Real shop footage showing film mounting, controller placement inside the door, and harness routing.',
+        img: '/images/demo-v2/poster-install-wiring.jpg',
+        video: '/videos/demo-v2/install-door-wiring.mp4',
       },
     ],
     relatedLinks: [
@@ -972,7 +973,8 @@ export const HUBS: Record<string, HubPageConfig> = {
     eyebrow: 'INSTALLATION & ELECTRICAL · SMART TINT INSTALLATION',
     h1: 'Dry-Fit Automotive Smart Film Installation Guide',
     lead: 'Unlike conventional wet window tint, PDLC smart film is an active electrical component. Follow these verified dry-fit, wiring, and edge-sealing steps to protect the conductive ITO layer.',
-    heroImage: '/images/demo-v2/kit-flatlay.jpg',
+    heroImage: '/images/demo-v2/poster-install-wiring.jpg',
+    heroVideo: '/videos/demo-v2/install-door-wiring.mp4',
     breadcrumbs: [{ label: 'Home', href: '/' }, { label: 'Installation' }],
     primaryCta: { label: 'Request Installer Sample →', href: '/contact/' },
     secondaryCta: { label: 'Installer Partner Program', href: '/for-business/installer-program/' },
@@ -997,15 +999,16 @@ export const HUBS: Record<string, HubPageConfig> = {
     ],
     mediaCards: [
       {
-        title: 'Bench Measuring & Precision Trimming',
-        caption: 'Dry-fit layout and straight-edge trimming before glass application.',
-        img: '/images/demo-v2/poster-reel-04.jpg',
-        video: '/videos/demo-v2/reel-04-cutting-install.mp4',
+        title: 'Dry-Fit Application, Trimming & Power Check',
+        caption: 'Full clean walkthrough: align on dry glass, single-direction bubble removal, sharp-blade trimming, protective liner peel, and live ON/OFF test.',
+        img: '/images/demo-v2/poster-install-dryfit.jpg',
+        video: '/videos/demo-v2/install-dryfit-full.mp4',
       },
       {
-        title: '50 × 100 cm Side Sheet Reference',
-        caption: 'Verify sheet coverage and busbar edge placement before cutting.',
-        img: '/images/demo-v2/size-side-window.jpg',
+        title: 'Door Panel Mounting & 12V Controller Wiring',
+        caption: 'Step-by-step vehicle door mounting, controller placement, and trim reassembly footage.',
+        img: '/images/demo-v2/poster-install-wiring.jpg',
+        video: '/videos/demo-v2/install-door-wiring.mp4',
       },
       {
         title: 'CR2032 Battery & Remote Notice',
@@ -1133,7 +1136,8 @@ export const HUBS: Record<string, HubPageConfig> = {
     eyebrow: 'BLOG TOPIC HUB · HOW TO INSTALL ELECTRIC WINDOW TINT',
     h1: 'Professional Installation, Wiring & Troubleshooting Guides',
     lead: 'Engineering-first shop notes on dry-fit preparation, 12V power routing, neutral silicone sealing, and pre-install continuity checks.',
-    heroImage: '/images/demo-v2/real-busbar.jpg',
+    heroImage: '/images/demo-v2/poster-install-dryfit.jpg',
+    heroVideo: '/videos/demo-v2/install-dryfit-full.mp4',
     breadcrumbs: [
       { label: 'Home', href: '/' },
       { label: 'Blog', href: '/blog/' },
