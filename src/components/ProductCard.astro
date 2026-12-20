@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { withBase } from '../lib/url';
 
 export interface Props {
   product: CollectionEntry<'products'>;
@@ -7,26 +8,42 @@ export interface Props {
 
 const { product } = Astro.props;
 const { data } = product;
+const heroImg = data.images.length > 0 ? withBase(data.images[0]) : null;
 ---
 
-<article class="card">
-  <div class="meta-row">
-    {data.status === 'test' && <span class="badge badge-test">TEST FIXTURE</span>}
-    <span class="badge">{data.category}</span>
-    <span>ID: {data.id}</span>
-  </div>
+<article class="card card-media">
+  {heroImg && (
+    <a href={withBase(`/products/${data.slug}/`)} aria-label={`View ${data.title}`}>
+      <img
+        src={heroImg}
+        alt={data.title}
+        class="card-media-img card-media-contain"
+        loading="lazy"
+      />
+    </a>
+  )}
+  <div class="card-body">
+    <div class="meta-row">
+      {data.status === 'test' && <span class="badge badge-test">TEST FIXTURE</span>}
+      <span class="badge">{data.category}</span>
+      <span>{data.id}</span>
+    </div>
 
-  <h3>
-    <a href={`/products/${data.slug}/`}>{data.title}</a>
-  </h3>
+    <h3>
+      <a href={withBase(`/products/${data.slug}/`)} style="color: inherit; text-decoration: none;">
+        {data.title}
+      </a>
+    </h3>
 
-  <p style="margin: 0; color: var(--text-muted); font-size: 0.94rem;">
-    {data.description}
-  </p>
+    <p style="margin: 0; color: var(--text-muted); font-size: 0.92rem; flex: 1;">
+      {data.description}
+    </p>
 
-  <div class="meta-row" style="margin-top: auto; padding-top: 0.5rem;">
-    <span>{data.variants.length} variant fixture(s)</span>
-    <span>·</span>
-    <a href={`/products/${data.slug}/`}>View product record →</a>
+    <div class="meta-row" style="padding-top: 0.65rem; border-top: 1px solid var(--line); justify-content: space-between;">
+      <span>{data.variants.length} configuration(s)</span>
+      <a href={withBase(`/products/${data.slug}/`)} style="font-weight: 600; text-decoration: none;">
+        View specs →
+      </a>
+    </div>
   </div>
 </article>

@@ -2,95 +2,95 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import siteData from '../data/site.json';
 import { isProductionBuild } from '../lib/content';
+import { withBase } from '../lib/url';
 ---
 
 <BaseLayout
-  title={`Contact | ${siteData.brandName}`}
-  description="Local inquiry form placeholder for TSCDRIVE Phase 1 verification. No external network submission is performed."
+  title={`Contact & Sample Quote | ${siteData.brandName}`}
+  description="Request an automotive PDLC smart film evaluation sample, wholesale pricing, or installer partnership information from TSCDRIVE."
   pathname="/contact/"
   indexable={isProductionBuild()}
 >
-  <section class="section">
-    <div class="container">
+  <section class="hub-hero">
+    <div class="hub-hero-bg" aria-hidden="true">
+      <img src={withBase('/images/demo-v2/hero-privacy.jpg')} alt="" />
+      <div class="hub-hero-scrim"></div>
+    </div>
+    <div class="container hub-hero-inner">
       <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="/">Home</a>
+        <a href={withBase('/')}>Home</a>
         <span>/</span>
         <span aria-current="page">Contact</span>
       </nav>
-
-      <h1>Contact &amp; Inquiry Placeholder</h1>
+      <p class="eyebrow">SAMPLE &amp; WHOLESALE INQUIRY</p>
+      <h1>Request a TSCDRIVE Sample Kit or Quote</h1>
       <p class="lead">
-        Reserved inquiry layout for installers, distributors, and commercial partners. In Phase 1,
-        this form runs strictly in local demonstration mode and does not transmit data externally.
+        Built for window tint shops, detailing studios, van upfitters, and regional distributors.
       </p>
-
-      <div class="notice-box" style="margin-bottom: 1.5rem; max-width: 620px;">
-        <strong>No External Submission:</strong> Submitting this form does not send an email,
-        call a remote API, or store personal data. Server-side validation and anti-spam controls
-        will be added in Phase 2 via a dedicated Cloudflare Worker endpoint.
-      </div>
-
-      <form class="form-grid" id="local-inquiry-demo" novalidate>
-        <div class="field">
-          <label for="contact-name">Name</label>
-          <input id="contact-name" name="name" type="text" placeholder="Alex Rivera" autocomplete="off" />
-        </div>
-
-        <div class="field">
-          <label for="contact-role">Business Type</label>
-          <select id="contact-role" name="role">
-            <option value="tint-shop">Window Tint Shop</option>
-            <option value="detailing">Auto Detailing Shop</option>
-            <option value="customization">Car Customization Shop</option>
-            <option value="distributor">Automotive Accessories Distributor</option>
-            <option value="individual">Individual Inquiry</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label for="contact-email">Email</label>
-          <input
-            id="contact-email"
-            name="email"
-            type="email"
-            placeholder={siteData.contact.placeholderEmail}
-            autocomplete="off"
-          />
-        </div>
-
-        <div class="field">
-          <label for="contact-message">Inquiry Details</label>
-          <textarea
-            id="contact-message"
-            name="message"
-            rows="4"
-            placeholder="Describe glass application, target market, or sample evaluation needs..."
-          ></textarea>
-        </div>
-
-        <div>
-          <button type="submit" class="btn btn-primary">Preview Local Form Behavior</button>
-        </div>
-
-        <div
-          id="demo-form-status"
-          role="status"
-          aria-live="polite"
-          style="color: var(--text-muted); font-size: 0.9rem; min-height: 1.5rem;"
-        ></div>
-      </form>
     </div>
   </section>
 
-  <script>
-    const form = document.getElementById('local-inquiry-demo');
-    const statusEl = document.getElementById('demo-form-status');
-    if (form && statusEl) {
-      form.addEventListener('submit', (event) => {
-        event.preventDefault();
-        statusEl.textContent =
-          'Local demo intercepted: no request was sent and no inquiry was recorded. Real submission will be enabled in Phase 2.';
-      });
-    }
-  </script>
+  <section class="section surface-paper">
+    <div class="container" style="display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 2.5rem; align-items: start;">
+      <div class="card" style="padding: 2rem;">
+        <p class="eyebrow">LOCAL PREVIEW FORM · NO EXTERNAL SUBMISSION</p>
+        <h2>Tell us about your project</h2>
+        <form data-contact-form novalidate style="display: grid; gap: 1rem; margin-top: 1rem;">
+          <label style="display: grid; gap: 0.35rem; font-size: 0.86rem; font-weight: 600;">
+            Full Name
+            <input type="text" placeholder="Jordan Miller" style="padding: 0.72rem 0.85rem; border: 1px solid #d5dbe4; border-radius: 9px; font-family: inherit;" />
+          </label>
+          <label style="display: grid; gap: 0.35rem; font-size: 0.86rem; font-weight: 600;">
+            Shop / Company Name
+            <input type="text" placeholder="Apex Tint & PPF Studio" style="padding: 0.72rem 0.85rem; border: 1px solid #d5dbe4; border-radius: 9px; font-family: inherit;" />
+          </label>
+          <label style="display: grid; gap: 0.35rem; font-size: 0.86rem; font-weight: 600;">
+            Business Email
+            <input type="email" placeholder={siteData.contact.placeholderEmail} style="padding: 0.72rem 0.85rem; border: 1px solid #d5dbe4; border-radius: 9px; font-family: inherit;" />
+          </label>
+          <label style="display: grid; gap: 0.35rem; font-size: 0.86rem; font-weight: 600;">
+            Kit Interest &amp; Quantity
+            <textarea rows="4" placeholder="e.g., 1x Large-Format 75×150 cm (Light Black) + 1x Tabletop Demo Unit" style="padding: 0.72rem 0.85rem; border: 1px solid #d5dbe4; border-radius: 9px; font-family: inherit;"></textarea>
+          </label>
+          <button type="submit" class="btn btn-primary">Preview Inquiry Submission (Local Demo)</button>
+          <p data-contact-status role="status" aria-live="polite" style="margin: 0; font-size: 0.88rem; font-weight: 600; color: var(--green);"></p>
+        </form>
+      </div>
+
+      <div style="display: grid; gap: 1.25rem;">
+        <div class="notice-box">
+          <strong>Preview Notice:</strong> {siteData.contact.regionNote}
+        </div>
+        <div class="card">
+          <h3>Helpful Details to Include</h3>
+          <ul style="margin: 0; padding-left: 1.2rem; color: var(--ink-muted); font-size: 0.92rem;">
+            <li>Kit architecture: Independent MODEL-D, Synchronous 1-to-4, or 75 × 150 cm Large Format</li>
+            <li>Preferred film tone: White, Light Black, or Deep Black</li>
+            <li>Target glazing zone (panoramic roof, van partition, rear side windows, or shop demo)</li>
+            <li>Destination country / state for air-freight estimate</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Quick Links</h3>
+          <div class="actions">
+            <a class="btn btn-secondary btn-sm" href={withBase('/products/')}>All Kits</a>
+            <a class="btn btn-secondary btn-sm" href={withBase('/for-business/wholesale/')}>Wholesale</a>
+            <a class="btn btn-secondary btn-sm" href={withBase('/installation/')}>Install Guide</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 </BaseLayout>
+
+<script>
+  const form = document.querySelector('[data-contact-form]') as HTMLFormElement | null;
+  const status = document.querySelector('[data-contact-status]');
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (status) {
+      status.textContent =
+        'Preview intercepted locally — zero external requests sent. Live Worker + Turnstile intake launches in Batch 3.';
+    }
+  });
+</script>

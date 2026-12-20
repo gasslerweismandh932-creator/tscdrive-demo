@@ -2,53 +2,119 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import siteData from '../../data/site.json';
 import { getVisibleBlogPosts, isProductionBuild } from '../../lib/content';
+import { withBase } from '../../lib/url';
 
 const posts = await getVisibleBlogPosts();
+
+const topicHubs = [
+  {
+    tag: 'P0 · COST & ROI',
+    title: 'Cost & Buying Guides',
+    desc: 'What drives automotive smart tint pricing, kit comparisons, and shop quoting.',
+    href: '/blog/cost-buying-guides/',
+  },
+  {
+    tag: 'P1 · B2B',
+    title: 'B2B Shop Business Guides',
+    desc: 'Demo stand strategy, kit stocking, and commercial buyer checklists.',
+    href: '/blog/b2b-business/',
+  },
+  {
+    tag: 'P1 · INSTALL',
+    title: 'Installation & Wiring',
+    desc: 'Dry-fit SOPs, DC 12V→AC 60V safety, busbar protection, and diagnostics.',
+    href: '/blog/installation-wiring/',
+  },
+  {
+    tag: 'P1 · TECH',
+    title: 'Technology & Comparisons',
+    desc: 'PDLC vs. SPD glass, ceramic tint trade-offs, and optical verification.',
+    href: '/blog/technology-comparisons/',
+  },
+  {
+    tag: 'P1 · LEGALITY',
+    title: 'Legality & Vehicle Fitment',
+    desc: 'Jurisdiction-scoped glazing frameworks across overhead, rear, and driving zones.',
+    href: '/blog/legality-vehicle-fitment/',
+  },
+];
 ---
 
 <BaseLayout
-  title={`Blog & Technical Notes | ${siteData.brandName}`}
-  description="TSCDRIVE automotive smart film technical notes and Phase 1 static content collection fixtures."
+  title={`Automotive Smart Film Guides & Knowledge Hub | ${siteData.brandName}`}
+  description="Explore TSCDRIVE technical guides covering automotive smart tint cost, B2B shop growth, dry-fit wiring, PDLC vs. SPD comparisons, and regional legality."
   pathname="/blog/"
   indexable={isProductionBuild()}
 >
-  <section class="section">
-    <div class="container">
+  <section class="hub-hero">
+    <div class="hub-hero-bg" aria-hidden="true">
+      <img src={withBase('/images/demo-v2/real-busbar.jpg')} alt="" />
+      <div class="hub-hero-scrim"></div>
+    </div>
+    <div class="container hub-hero-inner">
       <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="/">Home</a>
+        <a href={withBase('/')}>Home</a>
         <span>/</span>
         <span aria-current="page">Blog</span>
       </nav>
-
-      <h1>Blog &amp; Technical Notes</h1>
+      <p class="eyebrow">KNOWLEDGE BASE · AUTOMOTIVE SMART FILM GUIDES</p>
+      <h1>Technical Guides &amp; Topic Hubs</h1>
       <p class="lead">
-        Showing {posts.length} article record(s) visible in the current build mode, sorted
-        deterministically by publication date and stable record ID.
+        Five structured topic clusters built for window tint shops, installers, and commercial
+        automotive buyers—grounded in verified hardware facts and honest compliance boundaries.
       </p>
+    </div>
+  </section>
 
+  <section class="section surface-paper">
+    <div class="container">
+      <p class="eyebrow">FIVE HYBRID TOPIC CLUSTERS</p>
+      <h2>Browse by Topic Hub</h2>
+      <div class="grid grid-3" style="margin-top: 1.5rem;">
+        {topicHubs.map((hub) => (
+          <a href={withBase(hub.href)} class="card" style="text-decoration: none; color: inherit;">
+            <span class="badge">{hub.tag}</span>
+            <h3>{hub.title}</h3>
+            <p style="margin: 0; color: var(--ink-muted); font-size: 0.92rem; flex: 1;">
+              {hub.desc}
+            </p>
+            <span style="color: var(--accent); font-weight: 600; font-size: 0.9rem;">
+              Explore cluster →
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section surface-white">
+    <div class="container">
+      <p class="eyebrow">PUBLISHED &amp; VERIFICATION ARTICLES</p>
+      <h2>All Articles ({posts.length})</h2>
       {posts.length > 0 ? (
-        <div class="grid grid-2">
+        <div class="grid grid-2" style="margin-top: 1.5rem;">
           {posts.map((post) => (
             <article class="card">
               <div class="meta-row">
-                {post.data.status === 'test' && <span class="badge badge-test">TEST</span>}
+                {post.data.status === 'test' && <span class="badge badge-test">TEST FIXTURE</span>}
                 <span class="badge">{post.data.category}</span>
                 <span>{post.data.id}</span>
-                {post.data.publishedAt && <span>{post.data.publishedAt}</span>}
               </div>
               <h3>
-                <a href={`/blog/${post.data.slug}/`}>{post.data.title}</a>
+                <a href={withBase(`/blog/${post.data.slug}/`)} style="color: inherit; text-decoration: none;">
+                  {post.data.title}
+                </a>
               </h3>
-              <p style="margin: 0; color: var(--text-muted); font-size: 0.92rem;">
+              <p style="margin: 0; color: var(--ink-muted); font-size: 0.92rem;">
                 {post.data.description}
               </p>
             </article>
           ))}
         </div>
       ) : (
-        <div class="notice-box">
-          No published blog articles are enabled in this build mode.
-        </div>
+        <p style="color: var(--ink-muted); margin-top: 1rem;">
+          No published articles yet in production mode. First Month 1 articles launch in Batch 3.
+        </p>
       )}
     </div>
   </section>

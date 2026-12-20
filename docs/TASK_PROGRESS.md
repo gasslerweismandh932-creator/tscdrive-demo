@@ -29,8 +29,8 @@
 | `T-005` | Phase 2 | 视觉读取 3 款产品全部独特图片（48 张），抽取隐藏规格、硬件差异与原图错印清单 | `done` | 2026-12-19 | 三个产品目录下均已生成 `image-extracted-info.md` |
 | `T-006` | 规范建设 | 建立 `docs/TASK_PROGRESS.md` 任务进度台账并在 `AGENTS.md` 中设为强制规范 | `done` | 2026-12-19 | `docs/TASK_PROGRESS.md`, `AGENTS.md`, `README.md` |
 | `T-007` | Phase 2 | 根据 3 款产品信息，从本地 `防窥膜/` 通过图片对比筛选无水印可用素材并归档映射 | `done` | 2026-12-19 | `product-assets/clean-media/`（49 个无水印图与视频）、`product-assets/CLEAN_MEDIA_MAP.md` |
-| `T-008` | Phase 2 | 视觉定案为**路线 B（Phase Glass 明暗交替工程风）**，按 25 Hub 定稿表执行 Batch 1（全局路线 B 布局 + 14 个 P0 Hub + 3 款真实无水印产品页） | `todo` | 2026-12-19 | 已落盘 `docs/SITE_ARCHITECTURE_AND_SEO.md`，待用户确认后立即开工 |
-| `T-009` | Phase 2 | 执行 Batch 2（其余 10 个 P1 专题 Hub，严格锁定 Gated 页 `/for-business/oem-custom-supply/`） | `todo` | — | 待 Batch 1 完成后领取 |
+| `T-008` | Phase 2 | 视觉定案为**路线 B（Phase Glass 明暗交替工程风）**，按 25 Hub 定稿表执行 Batch 1（全局路线 B 布局 + 14 个 P0 Hub + 3 款真实无水印产品页） | `done` | 2026-12-20 | 全局路线 B + 富媒体布局上线（`global.css`、`Header.astro`、`Footer.astro`、`ProductLayout.astro`、`HubPageShell.astro`），3 款真实无水印产品页 + 全部 P0 Hub 完工，并通过 Codex CLI (`gpt-6-luna` / `high`) 独立审查与修复 |
+| `T-009` | Phase 2 | 执行 Batch 2（其余 10 个 P1 专题 Hub，严格锁定 Gated 页 `/for-business/oem-custom-supply/`） | `done` | 2026-12-20 | 全部 24 个 Active Hub 与 `sitemap.xml` 对齐落地，严格锁定未生成 `/for-business/oem-custom-supply/`，双模式构建 0 错误 0 断链 |
 | `T-011` | Phase 2 | 执行 Batch 3（首批 Month 1 P0 博客 + Cloudflare Worker 询盘 + Cloudflare Workers Static Assets 上线） | `todo` | — | 待用户确认域名、仓库与账号授权后领取 |
 | `T-012` | Phase 2 | 按路线 B（Phase Glass 明暗交替风）+ 真实无水印素材 + 25 Hub 正式架构重新设计高保真首页 Demo v2 | `done` | 2026-12-19 | `src/components/ShowcaseEditorialV2.astro`, `public/images/demo-v2/` (12 张无水印图), `/demo/v2/` |
 | `T-013` | Phase 2 | 完成本地首次 Git 提交，将当前 Demo 推送至用户指定 GitHub 仓库并生成可给朋友预览的链接（保持 `noindex` 防收录） | `done` | 2026-12-19 | 已推送至 `github.com/gasslerweismandh932-creator/tscdrive-demo`（`main` 分支），配置 `.github/workflows/deploy-preview.yml` 自动部署 GitHub Pages 预览（`build:test` + `noindex` + 子路径 `/tscdrive-demo` 兼容） |
@@ -43,12 +43,14 @@
 
 ## 3. 最新交接备忘（Next Session Handoff）
 
-- **更新时间**：2026-12-20 08:46
+- **更新时间**：2026-12-20 10:29
 - **当前已完成与已确认**：
-  1. **视觉方向与富媒体升级已完成（`T-014`）**：融合路线 B 明暗交替工程风 + `smartfilm.com` 前几屏高密度视频/实拍节奏，重做 `/demo/v2/`（`src/components/ShowcaseEditorialV2.astro`），接入 8 条转码后的轻量 H.264 0 水印实拍视频（MPV 天窗/侧窗、手持遥控、三色同屏对比、白色轿车、夜间车内、裁膜施工）及全套多色无水印产品与工艺实拍图，393 项资源 0 断链。
-  2. **站内 SEO 架构已定稿**：`docs/SITE_ARCHITECTURE_AND_SEO.md`（25 个核心 Hub + 180 天博客日更表）。
-  3. **GitHub 仓库与自动预览已就绪（`T-013` / `T-014`）**：
-     - 仓库 `https://github.com/gasslerweismandh932-creator/tscdrive-demo`（`main` 分支），`.gitignore` 已排除 `防窥膜/`、`视频/`、`product-assets/`、`*.xlsx`、`~$*.xlsx`、`参考网址.txt`。
-     - 每次 `git push` 自动触发 GitHub Pages 部署（`TSCDRIVE_BUILD_MODE=test` + `noindex`），预览链接：https://gasslerweismandh932-creator.github.io/tscdrive-demo/demo/v2/。
-- **下一新会话首要任务（`T-008`）**：
-  - 待朋友看完 Demo 确认无视觉大改后，正式启动 **`T-008`（Batch 1）**：按路线 B 搭建全局正式站布局 + 14 个 P0 Hub + 3 款真实无水印产品页。
+  1. **全站 24 个 Active Hub + 3 款真实无水印产品页已全部完成（`T-008` / `T-009` / `T-014`）**：
+     - 全局升级为**路线 B 明暗交替工程风 + `smartfilm.com` 富媒体节奏**，首页 `/` 及全部 24 个 Active Hub（L1 7 个 + 3 产品页 + 3 B端 + 3 应用 + 3 技术 + 5 博客 Hybrid 专题 Hub）均已上线并支持移动端折叠菜单。
+     - `/for-business/oem-custom-supply/` 严格保持 Gated 锁定（无页面、无 sitemap）。
+     - 已通过本机 **Codex CLI（`gpt-6-luna` / `high`）** 只读独立审查（0 P0），并修复了其指出的 2 项 P1（收紧驾驶视野法规措辞、补齐移动端折叠导航菜单）和 1 项 P2（媒体卡视频增加 `controls` 并尊重 `prefers-reduced-motion`）。
+  2. **双模式构建与在线预览**：
+     - `build:test`（43 页，0 断链，0 sitemap URL，全 `noindex`）与 `build:prod`（27 页，26 sitemap URL，0 测试泄漏，0 断链）全通过。
+     - 已推送至 `https://github.com/gasslerweismandh932-creator/tscdrive-demo`（`main` 分支），自动部署预览：`https://gasslerweismandh932-creator.github.io/tscdrive-demo/`。
+- **下一新会话首要任务（`T-011`）**：
+  - 执行 **Batch 3**：接入首批 Month 1 P0 博客文章（`Day 001`–`Day 030`）、Cloudflare Worker + Turnstile 真实询盘接口，以及正式域名 + Cloudflare Workers Static Assets 生产上线。

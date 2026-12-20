@@ -1,0 +1,220 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import siteData from '../data/site.json';
+import { isProductionBuild } from '../lib/content';
+import { withBase } from '../lib/url';
+import type { HubPageConfig } from '../data/hubs';
+
+export interface Props {
+  hub: HubPageConfig;
+}
+
+const { hub } = Astro.props;
+const indexable = isProductionBuild();
+---
+
+<BaseLayout
+  title={`${hub.title} | ${siteData.brandName}`}
+  description={hub.description}
+  pathname={hub.pathname}
+  indexable={indexable}
+>
+  <!-- Dark Full-Bleed Visual Hero -->
+  <section class="hub-hero">
+    <div class="hub-hero-bg" aria-hidden="true">
+      {hub.heroVideo ? (
+        <video autoplay muted loop playsinline preload="metadata" poster={withBase(hub.heroImage)}>
+          <source src={withBase(hub.heroVideo)} type="video/mp4" />
+        </video>
+      ) : (
+        <img src={withBase(hub.heroImage)} alt="" />
+      )}
+      <div class="hub-hero-scrim"></div>
+    </div>
+
+    <div class="container hub-hero-inner">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        {hub.breadcrumbs.map((crumb, idx) => (
+          <>
+            {idx > 0 && <span>/</span>}
+            {crumb.href ? (
+              <a href={withBase(crumb.href)}>{crumb.label}</a>
+            ) : (
+              <span aria-current="page">{crumb.label}</span>
+            )}
+          </>
+        ))}
+      </nav>
+
+      <p class="eyebrow">{hub.eyebrow}</p>
+      <h1>{hub.h1}</h1>
+      <p class="lead">{hub.lead}</p>
+
+      <div class="actions">
+        <a class="btn btn-primary" href={withBase(hub.primaryCta.href)}>{hub.primaryCta.label}</a>
+        {hub.secondaryCta && (
+          <a class="btn btn-glass" href={withBase(hub.secondaryCta.href)}>{hub.secondaryCta.label}</a>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <!-- Key Highlights (Warm Paper Surface) -->
+  <section class="section surface-paper">
+    <div class="container">
+      <p class="eyebrow">{hub.highlightsEyebrow}</p>
+      <h2>{hub.highlightsHeading}</h2>
+      <div class="grid grid-3" style="margin-top: 1.75rem;">
+        {hub.highlights.map((item) => (
+          <article class="card">
+            <span class="badge">{item.tag}</span>
+            <h3>{item.title}</h3>
+            <p style="margin: 0; color: var(--ink-muted); font-size: 0.94rem;">{item.desc}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Media Showcase & Comparison Table (Pure White Surface) -->
+  <section class="section surface-white">
+    <div class="container">
+      {hub.mediaCards && hub.mediaCards.length > 0 && (
+        <div style="margin-bottom: 3.25rem;">
+          <p class="eyebrow">REAL UNWATERMARKED MEDIA</p>
+          <h2>Visual Proof &amp; Reference</h2>
+          <div class:list={['grid', hub.mediaCards.length === 2 ? 'grid-2' : 'grid-3']} style="margin-top: 1.5rem;">
+            {hub.mediaCards.map((m) => (
+              <article class="card card-media">
+                {m.video ? (
+                  <video
+                    autoplay
+                    muted
+                    loop
+                    playsinline
+                    controls
+                    preload="metadata"
+                    poster={withBase(m.img)}
+                    class="card-media-img"
+                    data-ambient-video
+                  >
+                    <source src={withBase(m.video)} type="video/mp4" />
+                  </video>
+                ) : (
+                  <img src={withBase(m.img)} alt={m.title} class="card-media-img" loading="lazy" />
+                )}
+                <div class="card-body">
+                  <h3>{m.title}</h3>
+                  <p style="margin: 0; color: var(--ink-muted); font-size: 0.9rem;">{m.caption}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {hub.table && (
+        <div style="margin-bottom: 3.25rem;">
+          <p class="eyebrow">STRUCTURED COMPARISON</p>
+          <h2>{hub.table.heading}</h2>
+          <div class="table-wrap" style="margin-top: 1.25rem;">
+            <table>
+              <thead>
+                <tr>
+                  {hub.table.headers.map((h) => (
+                    <th>{h}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {hub.table.rows.map((row) => (
+                  <tr>
+                    {row.map((cell, cIdx) => (
+                      <td>{cIdx === 0 ? <strong>{cell}</strong> : cell}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      <!-- Child / Related Hub Links -->
+      {hub.relatedLinks.length > 0 && (
+        <div>
+          <p class="eyebrow">EXPLORE RELATED HUBS &amp; KITS</p>
+          <h2>Next Steps in This Topic Cluster</h2>
+          <div class="grid grid-3" style="margin-top: 1.5rem;">
+            {hub.relatedLinks.map((link) => (
+              <a
+                href={withBase(link.href)}
+                class="card"
+                style="text-decoration: none; color: inherit;"
+              >
+                <span class="badge">{link.tag}</span>
+                <h3>{link.title}</h3>
+                <p style="margin: 0; color: var(--ink-muted); font-size: 0.92rem; flex: 1;">
+                  {link.desc}
+                </p>
+                <span style="color: var(--accent); font-weight: 600; font-size: 0.9rem;">
+                  Open guide →
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- Optional Slot for Extra Page-Specific Content (e.g. Blog Articles) -->
+  <slot />
+
+  <!-- Compliance Notice + FAQ (Warm Paper Surface) -->
+  <section class="section surface-paper">
+    <div class="container">
+      <div class="notice-box" style="margin-bottom: 2.5rem;">
+        <strong>Engineering &amp; Compliance Boundary:</strong> {hub.complianceNote}
+      </div>
+
+      <p class="eyebrow">FREQUENTLY ASKED QUESTIONS</p>
+      <h2>Straight Answers</h2>
+      <div class="faq-list" style="margin-top: 1.25rem;">
+        {hub.faqs.map((faq, idx) => (
+          <details class="faq-item" open={idx === 0}>
+            <summary>{faq.q}</summary>
+            <p>{faq.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottom Dark CTA Strip -->
+  <section class="section surface-dark">
+    <div class="container" style="display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap;">
+      <div style="max-width: 640px;">
+        <p class="eyebrow">READY TO EVALUATE TSCDRIVE?</p>
+        <h2>Request a physical sample kit or wholesale quote</h2>
+        <p class="lead" style="margin-bottom: 0;">
+          Built for tint shops, auto detailing studios, van upfitters, and regional distributors.
+        </p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href={withBase('/contact/')}>Request Sample Quote →</a>
+        <a class="btn btn-glass" href={withBase('/products/')}>Compare All 3 Kits</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('video[autoplay]').forEach((el) => {
+      const video = el as HTMLVideoElement;
+      video.pause();
+      video.removeAttribute('autoplay');
+    });
+  }
+</script>

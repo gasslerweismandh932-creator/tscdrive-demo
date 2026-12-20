@@ -2,6 +2,12 @@
 import siteData from '../data/site.json';
 import { withBase } from '../lib/url';
 
+export interface Props {
+  standalone?: boolean;
+}
+
+const { standalone = true } = Astro.props;
+
 const heroStats = [
   { value: 'DC 12V → AC 60V', label: 'Dedicated vehicle drive architecture' },
   { value: '0.45 mm', label: 'Measured smart film thickness' },
@@ -25,6 +31,7 @@ const products = [
     title: 'Independent Control Kit',
     desc: 'Individual DC 12V control box per window + 10-key multi-channel remote. Switch one pane or all panes together.',
     callout: '50 × 100 cm / sheet · 2-Door or 4-Door sets',
+    detailHref: '/products/independent-control-kit/',
     presetKit: 'Independent Control Kit (MODEL-D)',
     ctaStyle: 'dark',
     ctaLabel: 'Configure Independent Kit',
@@ -40,6 +47,7 @@ const products = [
     title: 'Synchronous Control Kit',
     desc: 'Centralized 1-to-4 power supply + streamlined 3-key remote. Built for faster shop bay time and fleet installs.',
     callout: '50 × 100 cm / sheet · Centralized 1-to-4 box',
+    detailHref: '/products/synchronous-control-kit/',
     presetKit: 'Synchronous Control Kit (1-to-4)',
     ctaStyle: 'dark',
     ctaLabel: 'Configure Sync Kit',
@@ -55,6 +63,7 @@ const products = [
     title: 'Rear & Panoramic Roof Kit',
     desc: 'Single oversized smart film sheet with dedicated single-zone controller for panoramic roofs, rear windshields & van partitions.',
     callout: '75 × 150 cm (29.53 × 59.06 in) · Single sheet',
+    detailHref: '/products/large-format-rear-roof-kit/',
     presetKit: 'Large-Format Rear & Roof Kit (75×150 cm)',
     ctaStyle: 'accent',
     ctaLabel: 'Request Large-Format Quote →',
@@ -212,49 +221,53 @@ const faqs = [
 ---
 
 <div class="mf-root" data-mf-root>
-  <!-- Top Compact Demo Switcher -->
-  <div class="mf-demo-bar" role="region" aria-label="Demo version switcher">
-    <div class="mf-container mf-demo-bar-inner">
-      <span>
-        <strong>TSCDRIVE V2 MEDIA-FIRST</strong> · Reference: SmartFilm Rhythm + Real Clean Videos &amp; Photos
-      </span>
-      <div class="mf-demo-pills">
-        <a href={withBase('/demo/v2/')} class="mf-pill mf-pill-active" aria-current="page">V2 Media-First (Active)</a>
-        <a href={withBase('/demo/editorial/')} class="mf-pill">Old Option B</a>
-        <a href={withBase('/demo/dark/')} class="mf-pill">Option A (Dark)</a>
-        <a href={withBase('/')} class="mf-pill mf-pill-ghost">Baseline</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- Sticky Dark Navigation Bar (SmartFilm-inspired) -->
-  <header class="mf-header">
-    <div class="mf-container mf-header-inner">
-      <div class="mf-brand-group">
-        <a href={withBase('/demo/v2/')} class="mf-brand">
-          <span class="mf-brand-mark" aria-hidden="true"></span>
-          <span class="mf-brand-name">{siteData.brandName}</span>
-        </a>
-        <span class="mf-brand-badge">Aftermarket PDLC</span>
+  {standalone && (
+    <>
+      <!-- Top Compact Demo Switcher -->
+      <div class="mf-demo-bar" role="region" aria-label="Demo version switcher">
+        <div class="mf-container mf-demo-bar-inner">
+          <span>
+            <strong>TSCDRIVE V2 MEDIA-FIRST</strong> · Reference: SmartFilm Rhythm + Real Clean Videos &amp; Photos
+          </span>
+          <div class="mf-demo-pills">
+            <a href={withBase('/demo/v2/')} class="mf-pill mf-pill-active" aria-current="page">V2 Media-First (Active)</a>
+            <a href={withBase('/')} class="mf-pill">Full Site Home</a>
+            <a href={withBase('/products/')} class="mf-pill">All Kits</a>
+            <a href={withBase('/for-business/')} class="mf-pill mf-pill-ghost">For Business</a>
+          </div>
+        </div>
       </div>
 
-      <nav class="mf-nav" aria-label="Primary navigation">
-        <a href="#live-demo">Live Demo</a>
-        <a href="#kits">Kits</a>
-        <a href="#real-videos">Real Videos</a>
-        <a href="#gallery">Applications</a>
-        <a href="#how-it-works">How It Works</a>
-        <a href="#faq">FAQ</a>
-      </nav>
+      <!-- Sticky Dark Navigation Bar (SmartFilm-inspired) -->
+      <header class="mf-header">
+        <div class="mf-container mf-header-inner">
+          <div class="mf-brand-group">
+            <a href={withBase('/')} class="mf-brand">
+              <span class="mf-brand-mark" aria-hidden="true"></span>
+              <span class="mf-brand-name">{siteData.brandName}</span>
+            </a>
+            <span class="mf-brand-badge">Aftermarket PDLC</span>
+          </div>
 
-      <div class="mf-header-ctas">
-        <a href="#configurator" class="mf-btn mf-btn-white mf-btn-sm">Configure Kit</a>
-        <a href="#inquiry" class="mf-btn mf-btn-accent mf-btn-sm">Request Sample</a>
-      </div>
-    </div>
-  </header>
+          <nav class="mf-nav" aria-label="Primary navigation">
+            <a href={withBase('/products/')}>Products</a>
+            <a href={withBase('/applications/')}>Applications</a>
+            <a href={withBase('/technology/')}>Technology</a>
+            <a href={withBase('/installation/')}>Installation</a>
+            <a href={withBase('/for-business/')}>For Business</a>
+            <a href={withBase('/blog/')}>Blog</a>
+          </nav>
 
-  <main>
+          <div class="mf-header-ctas">
+            <a href="#configurator" class="mf-btn mf-btn-white mf-btn-sm">Configure Kit</a>
+            <a href={withBase('/contact/')} class="mf-btn mf-btn-accent mf-btn-sm">Request Sample</a>
+          </div>
+        </div>
+      </header>
+    </>
+  )}
+
+  <div class="mf-main-body">
     <!-- SCREEN 1: FULL-BLEED LOOPING VIDEO HERO -->
     <section class="mf-hero">
       <div class="mf-hero-media">
@@ -548,17 +561,25 @@ const faqs = [
                 <h3>{prod.title}</h3>
                 <p class="mf-kit-desc">{prod.desc}</p>
                 <div class="mf-kit-callout">{prod.callout}</div>
-                <a
-                  href="#configurator"
-                  class:list={[
-                    'mf-btn',
-                    'mf-btn-full',
-                    prod.ctaStyle === 'accent' ? 'mf-btn-accent' : 'mf-btn-dark',
-                  ]}
-                  data-preset-kit={prod.presetKit}
-                >
-                  {prod.ctaLabel}
-                </a>
+                <div style="display: grid; gap: 0.5rem;">
+                  <a
+                    href={withBase(prod.detailHref)}
+                    class:list={[
+                      'mf-btn',
+                      'mf-btn-full',
+                      prod.ctaStyle === 'accent' ? 'mf-btn-accent' : 'mf-btn-dark',
+                    ]}
+                  >
+                    View Full Kit Specs →
+                  </a>
+                  <a
+                    href="#configurator"
+                    class="mf-btn mf-btn-outline mf-btn-full mf-btn-sm"
+                    data-preset-kit={prod.presetKit}
+                  >
+                    {prod.ctaLabel}
+                  </a>
+                </div>
               </div>
             </article>
           ))}
@@ -873,31 +894,32 @@ const faqs = [
         </div>
       </div>
     </section>
-  </main>
+  </div>
 
-  <!-- Footer -->
-  <footer class="mf-footer">
-    <div class="mf-container mf-footer-inner">
-      <div>
-        <strong class="mf-footer-brand">{siteData.brandName}</strong>
-        <p class="mf-footer-copy">
-          Aftermarket automotive PDLC smart film kits and technical guides for professional shops.
-        </p>
+  {standalone && (
+    <footer class="mf-footer">
+      <div class="mf-container mf-footer-inner">
+        <div>
+          <strong class="mf-footer-brand">{siteData.brandName}</strong>
+          <p class="mf-footer-copy">
+            Aftermarket automotive PDLC smart film kits and technical guides for professional shops.
+          </p>
+        </div>
+        <div class="mf-footer-links">
+          <a href={withBase('/products/')}>Products</a>
+          <a href={withBase('/applications/')}>Applications</a>
+          <a href={withBase('/technology/')}>Technology</a>
+          <a href={withBase('/installation/')}>Installation</a>
+          <a href={withBase('/for-business/')}>For Business</a>
+          <a href={withBase('/blog/')}>Blog</a>
+        </div>
       </div>
-      <div class="mf-footer-links">
-        <a href="#live-demo">Live Demo</a>
-        <a href="#kits">Kits</a>
-        <a href="#real-videos">Real Videos</a>
-        <a href="#gallery">Applications</a>
-        <a href={withBase('/demo/editorial/')}>Old Option B</a>
-        <a href={withBase('/')}>Phase 1 Baseline</a>
+      <div class="mf-container mf-footer-bottom">
+        <span>TSCDRIVE · V2 Media-First Preview (Test Mode · noindex)</span>
+        <span>No unverified optical claims · Regional glazing laws apply</span>
       </div>
-    </div>
-    <div class="mf-container mf-footer-bottom">
-      <span>TSCDRIVE · V2 Media-First Preview (Test Mode · noindex)</span>
-      <span>No unverified optical claims · Regional glazing laws apply</span>
-    </div>
-  </footer>
+    </footer>
+  )}
 
   <!-- Image Lightbox Modal -->
   <div class="mf-modal" data-lightbox-modal hidden>

@@ -3,39 +3,103 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import siteData from '../../data/site.json';
 import { getVisibleProducts, isProductionBuild } from '../../lib/content';
+import { withBase } from '../../lib/url';
 
-const products = await getVisibleProducts();
+const allProducts = await getVisibleProducts();
+const publishedProducts = allProducts.filter((p) => p.data.status === 'published');
+const testProducts = allProducts.filter((p) => p.data.status === 'test');
 ---
 
 <BaseLayout
-  title={`Products | ${siteData.brandName}`}
-  description="TSCDRIVE automotive smart film product records generated from structured Markdown content collections."
+  title={`Electric Window Tint & Automotive Smart Film Kits | ${siteData.brandName}`}
+  description="Compare all three TSCDRIVE aftermarket automotive PDLC smart film kit architectures: Independent Control (MODEL-D), Synchronous Control (1-to-4), and 75 × 150 cm Large-Format Roof & Rear kits."
   pathname="/products/"
   indexable={isProductionBuild()}
 >
-  <section class="section">
-    <div class="container">
+  <section class="hub-hero">
+    <div class="hub-hero-bg" aria-hidden="true">
+      <video autoplay muted loop playsinline preload="metadata" poster={withBase('/images/demo-v2/poster-3tone.jpg')}>
+        <source src={withBase('/videos/demo-v2/demo-3tone-compare.mp4')} type="video/mp4" />
+      </video>
+      <div class="hub-hero-scrim"></div>
+    </div>
+    <div class="container hub-hero-inner">
       <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="/">Home</a>
+        <a href={withBase('/')}>Home</a>
         <span>/</span>
         <span aria-current="page">Products</span>
       </nav>
-
-      <h1>Products</h1>
+      <p class="eyebrow">PRODUCT CATALOG · ELECTRIC WINDOW TINT</p>
+      <h1>Aftermarket Automotive Smart Film Kits</h1>
       <p class="lead">
-        Data-driven product directory. Each card and detail URL is automatically generated from
-        validated records in <code>src/content/products/</code>.
+        Three zero-overlap PDLC kit architectures designed for tint shops, van upfitters, and
+        wholesale buyers. Every kit runs on DC 12V → AC 60V controllers and dry-fit 0.45 mm film.
       </p>
+      <div class="actions">
+        <a class="btn btn-primary" href={withBase('/contact/')}>Request Sample / Wholesale Quote →</a>
+        <a class="btn btn-glass" href={withBase('/installation/')}>Dry-Fit Installation Guide</a>
+      </div>
+    </div>
+  </section>
 
-      {products.length > 0 ? (
-        <div class="grid grid-3">
-          {products.map((product) => (
-            <ProductCard product={product} />
-          ))}
-        </div>
-      ) : (
-        <div class="notice-box">
-          No published product records are enabled in this build mode.
+  <section class="section surface-paper">
+    <div class="container">
+      <p class="eyebrow">ZERO-OVERLAP LINEUP</p>
+      <h2>Core Commercial Smart Film Kits ({publishedProducts.length})</h2>
+      <div class="grid grid-3" style="margin-top: 1.5rem;">
+        {publishedProducts.map((product) => (
+          <ProductCard product={product} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section surface-white">
+    <div class="container">
+      <p class="eyebrow">ARCHITECTURE COMPARISON</p>
+      <h2>Which Kit Fits Your Vehicle Build?</h2>
+      <div class="table-wrap" style="margin-top: 1.25rem;">
+        <table>
+          <thead>
+            <tr>
+              <th>Kit Line</th>
+              <th>Sheet Format</th>
+              <th>Controller &amp; Remote</th>
+              <th>Best Application</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href={withBase('/products/independent-control-kit/')}><strong>Independent Control (MODEL-D)</strong></a></td>
+              <td>50 × 100 cm (2 or 4 sheets)</td>
+              <td>1 dedicated box per window + 10-key remote</td>
+              <td>Luxury MPVs, multi-zone rear side doors, VIP builds</td>
+            </tr>
+            <tr>
+              <td><a href={withBase('/products/synchronous-control-kit/')}><strong>Synchronous Control (1-to-4)</strong></a></td>
+              <td>50 × 100 cm (2 or 4 sheets)</td>
+              <td>1 centralized 1-to-4 box + 3-key remote</td>
+              <td>Volume tint shop installs &amp; unified one-button privacy</td>
+            </tr>
+            <tr>
+              <td><a href={withBase('/products/large-format-rear-roof-kit/')}><strong>Large-Format Rear &amp; Roof</strong></a></td>
+              <td>75 × 150 cm (1 oversized sheet)</td>
+              <td>Single-zone box + wireless remote</td>
+              <td>Panoramic sunroofs, rear glass &amp; Sprinter/RV partitions</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      {!isProductionBuild() && testProducts.length > 0 && (
+        <div style="margin-top: 3rem;">
+          <p class="eyebrow">PHASE 1 VERIFICATION FIXTURES (TEST MODE ONLY)</p>
+          <h2>Legacy Test Records ({testProducts.length})</h2>
+          <div class="grid grid-3" style="margin-top: 1.25rem;">
+            {testProducts.map((product) => (
+              <ProductCard product={product} />
+            ))}
+          </div>
         </div>
       )}
     </div>

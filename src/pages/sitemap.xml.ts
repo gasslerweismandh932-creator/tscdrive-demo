@@ -12,6 +12,33 @@ interface SitemapItem {
   lastmod?: string | null;
 }
 
+const ACTIVE_HUB_PATHS = [
+  '/',
+  '/products/',
+  '/for-business/',
+  '/for-business/wholesale/',
+  '/for-business/installer-program/',
+  '/for-business/distributors/',
+  // Gated Locked: '/for-business/oem-custom-supply/' intentionally excluded until OEM evidence is verified
+  '/applications/',
+  '/applications/sunroof-panoramic-roof/',
+  '/applications/rear-side-privacy-windows/',
+  '/applications/rv-van-commercial-vehicles/',
+  '/technology/',
+  '/technology/how-pdlc-smart-film-works/',
+  '/technology/colors-vlt-black-grey-white/',
+  '/technology/pdlc-vs-spd-smart-glass/',
+  '/installation/',
+  '/blog/',
+  '/blog/b2b-business/',
+  '/blog/installation-wiring/',
+  '/blog/technology-comparisons/',
+  '/blog/cost-buying-guides/',
+  '/blog/legality-vehicle-fitment/',
+  '/about/',
+  '/contact/',
+];
+
 function escapeXml(value: string): string {
   return value
     .replaceAll('&', '&amp;')
@@ -25,7 +52,7 @@ export const GET: APIRoute = async () => {
   if (!isProductionBuild()) {
     const emptyXml = [
       '<?xml version="1.0" encoding="UTF-8"?>',
-      '<!-- Phase 1 test build: test URLs are intentionally excluded from sitemap.xml -->',
+      '<!-- Test preview build: URLs are intentionally excluded from sitemap.xml -->',
       '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
       '</urlset>',
       '',
@@ -36,13 +63,9 @@ export const GET: APIRoute = async () => {
     });
   }
 
-  const items: SitemapItem[] = [
-    { loc: buildCanonicalUrl('/') },
-    { loc: buildCanonicalUrl('/products/') },
-    { loc: buildCanonicalUrl('/blog/') },
-    { loc: buildCanonicalUrl('/about/') },
-    { loc: buildCanonicalUrl('/contact/') },
-  ];
+  const items: SitemapItem[] = ACTIVE_HUB_PATHS.map((p) => ({
+    loc: buildCanonicalUrl(p),
+  }));
 
   const products = await getVisibleProducts('production');
   for (const product of products) {

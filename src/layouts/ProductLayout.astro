@@ -3,6 +3,7 @@ import type { CollectionEntry } from 'astro:content';
 import BaseLayout from './BaseLayout.astro';
 import siteData from '../data/site.json';
 import { isIndexableInCurrentMode } from '../lib/content';
+import { withBase } from '../lib/url';
 
 export interface Props {
   product: CollectionEntry<'products'>;
@@ -12,6 +13,7 @@ const { product } = Astro.props;
 const { data } = product;
 const pathname = `/products/${data.slug}/`;
 const indexable = isIndexableInCurrentMode(data);
+const galleryImages = data.images.map((src) => withBase(src));
 ---
 
 <BaseLayout
@@ -24,35 +26,84 @@ const indexable = isIndexableInCurrentMode(data);
   updatedAt={data.updatedAt}
   lang={data.language}
 >
-  <article class="section">
-    <div class="container">
+  <section class="hub-hero">
+    <div class="container hub-hero-inner">
       <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="/">Home</a>
+        <a href={withBase('/')}>Home</a>
         <span>/</span>
-        <a href="/products/">Products</a>
+        <a href={withBase('/products/')}>Products</a>
         <span>/</span>
         <span aria-current="page">{data.title}</span>
       </nav>
 
-      <div class="meta-row" style="margin-bottom: 0.75rem;">
+      <div class="meta-row" style="margin-bottom: 0.9rem; color: #cbd5e1;">
         {data.status === 'test' && <span class="badge badge-test">TEST RECORD</span>}
-        <span class="badge">{data.category}</span>
-        <span>Record ID: <code>{data.id}</code></span>
-        <span>Status: <code>{data.status}</code></span>
+        <span class="badge badge-dark">{data.category}</span>
+        <span>Record ID: {data.id}</span>
       </div>
 
       <h1>{data.title}</h1>
-      <p class="lead">{data.description}</p>
+      <p class="lead">{data.tagline ?? data.description}</p>
 
+      <div class="actions">
+        <a class="btn btn-primary" href={withBase('/contact/')}>Request Sample / Wholesale Quote →</a>
+        <a class="btn btn-glass" href={withBase('/installation/')}>Dry-Fit Installation Guide</a>
+      </div>
+    </div>
+  </section>
+
+  {galleryImages.length > 0 && (
+    <section class="section surface-paper">
+      <div class="container">
+        <div class="prod-gallery-grid" data-prod-gallery>
+          <div class="prod-main-box">
+            <img
+              src={galleryImages[0]}
+              alt={data.title}
+              data-prod-main-img
+            />
+          </div>
+          <div class="prod-side-info">
+            <p class="eyebrow">REAL UNWATERMARKED PRODUCT MEDIA</p>
+            <h2>Preview film tones &amp; kit hardware</h2>
+            <p class="lead" style="font-size: 0.98rem;">
+              {data.description}
+            </p>
+            <div class="prod-thumbs">
+              {galleryImages.map((imgSrc, idx) => (
+                <button
+                  type="button"
+                  class:list={['prod-thumb-btn', idx === 0 && 'is-active']}
+                  data-prod-thumb={imgSrc}
+                  aria-label={`View product image ${idx + 1}`}
+                >
+                  <img src={imgSrc} alt={`${data.title} view ${idx + 1}`} loading="lazy" />
+                </button>
+              ))}
+            </div>
+            <div class="notice-box" style="margin-top: 1.25rem;">
+              <strong>Air-Freight &amp; Compliance Notice:</strong> Wireless remotes ship without
+              CR2032 3V coin batteries per international air-freight rules. Optical VLT/haze values
+              marked <em>Pending measurement</em> will be published only after controlled meter testing.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section surface-white">
+    <div class="container">
       {data.status === 'test' && (
         <div class="notice-box" style="margin-bottom: 2rem;">
           <strong>Local Test Fixture:</strong> This page validates Astro data-driven product
           routing and layout rendering. Optical specs, pricing, certifications, and vehicle
-          fitment remain unverified until Phase 2 sample testing.
+          fitment remain unverified until sample testing.
         </div>
       )}
 
-      <section class="section-tight">
+      <div class="section-tight" style="padding-top: 0;">
+        <p class="eyebrow">SKU &amp; VARIANT MATRIX</p>
         <h2>Configuration Variants</h2>
         {data.variants.length > 0 ? (
           <div class="table-wrap">
@@ -76,7 +127,7 @@ const indexable = isIndexableInCurrentMode(data);
                     <td>
                       {variant.price !== null && variant.currency
                         ? `${variant.currency} ${variant.price}`
-                        : 'Not published'}
+                        : 'Quote on request'}
                     </td>
                   </tr>
                 ))}
@@ -86,9 +137,10 @@ const indexable = isIndexableInCurrentMode(data);
         ) : (
           <p style="color: var(--text-muted);">No variants recorded.</p>
         )}
-      </section>
+      </div>
 
-      <section class="section-tight">
+      <div class="section-tight">
+        <p class="eyebrow">VERIFIED VS. PENDING SPECIFICATIONS</p>
         <h2>Technical Specifications</h2>
         {data.specifications.length > 0 ? (
           <div class="table-wrap">
@@ -104,13 +156,17 @@ const indexable = isIndexableInCurrentMode(data);
               <tbody>
                 {data.specifications.map((spec) => (
                   <tr>
-                    <td>{spec.label}</td>
+                    <td><strong>{spec.label}</strong></td>
                     <td>
                       {spec.value !== null
                         ? `${spec.value}${spec.unit ? ` ${spec.unit}` : ''}`
                         : 'Pending measurement'}
                     </td>
-                    <td>{spec.verified ? 'Verified' : 'Unverified'}</td>
+                    <td>
+                      <span class:list={['badge', !spec.verified && 'badge-test']}>
+                        {spec.verified ? 'Verified' : 'Unverified'}
+                      </span>
+                    </td>
                     <td>{spec.note ?? '—'}</td>
                   </tr>
                 ))}
@@ -122,27 +178,110 @@ const indexable = isIndexableInCurrentMode(data);
             Specifications intentionally left blank until laboratory or sample verification is complete.
           </p>
         )}
-      </section>
+      </div>
 
       {data.applications.length > 0 && (
-        <section class="section-tight">
-          <h2>Candidate Applications Under Evaluation</h2>
-          <ul>
+        <div class="section-tight">
+          <p class="eyebrow">APPLICATION SCOPE</p>
+          <h2>Recommended Vehicle Glass Zones</h2>
+          <div class="grid grid-3">
             {data.applications.map((item) => (
-              <li>{item}</li>
+              <div class="card">
+                <strong>{item}</strong>
+              </div>
             ))}
-          </ul>
-        </section>
+          </div>
+        </div>
       )}
 
-      <section class="section-tight prose">
-        <h2>Record Notes</h2>
+      <div class="section-tight prose">
+        <h2>Engineering &amp; Installation Notes</h2>
         <slot />
-      </section>
+      </div>
 
-      <div style="margin-top: 2rem;">
-        <a class="btn btn-secondary" href="/products/">← Back to Products</a>
+      <div class="actions" style="margin-top: 2rem;">
+        <a class="btn btn-secondary" href={withBase('/products/')}>← Back to All Products</a>
+        <a class="btn btn-primary" href={withBase('/for-business/wholesale/')}>Wholesale &amp; Bulk Supply →</a>
+        <a class="btn btn-secondary" href={withBase('/installation/')}>View Dry-Fit Guide</a>
       </div>
     </div>
-  </article>
+  </section>
 </BaseLayout>
+
+<style>
+  .prod-gallery-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .prod-main-box {
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 1.25rem;
+    aspect-ratio: 4 / 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .prod-main-box img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 10px;
+  }
+
+  .prod-thumbs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.65rem;
+  }
+
+  .prod-thumb-btn {
+    background: #ffffff;
+    border: 2px solid var(--line);
+    border-radius: 10px;
+    padding: 0.3rem;
+    aspect-ratio: 4 / 3;
+    cursor: pointer;
+    overflow: hidden;
+  }
+
+  .prod-thumb-btn.is-active {
+    border-color: var(--accent);
+  }
+
+  .prod-thumb-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 6px;
+  }
+
+  @media (max-width: 900px) {
+    .prod-gallery-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  const gallery = document.querySelector('[data-prod-gallery]');
+  if (gallery) {
+    const mainImg = gallery.querySelector('[data-prod-main-img]') as HTMLImageElement | null;
+    const thumbs = gallery.querySelectorAll('[data-prod-thumb]');
+    if (mainImg) {
+      thumbs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const src = btn.getAttribute('data-prod-thumb');
+          if (!src) return;
+          mainImg.src = src;
+          thumbs.forEach((b) => b.classList.toggle('is-active', b === btn));
+        });
+      });
+    }
+  }
+</script>

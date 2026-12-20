@@ -1,25 +1,53 @@
 {
   "primary": [
-    { "label": "Home", "href": "/" },
     { "label": "Products", "href": "/products/" },
-    { "label": "Blog", "href": "/blog/" },
-    { "label": "About", "href": "/about/" },
-    { "label": "Contact", "href": "/contact/" }
+    { "label": "Applications", "href": "/applications/" },
+    { "label": "Technology", "href": "/technology/" },
+    { "label": "Installation", "href": "/installation/" },
+    { "label": "For Business", "href": "/for-business/" },
+    { "label": "Blog", "href": "/blog/" }
   ],
   "footer": [
     {
-      "group": "Verification Pages",
+      "group": "Products",
       "links": [
-        { "label": "Home", "href": "/" },
-        { "label": "Products", "href": "/products/" },
-        { "label": "Blog", "href": "/blog/" }
+        { "label": "All Smart Film Kits", "href": "/products/" },
+        { "label": "Independent Control Kit (MODEL-D)", "href": "/products/independent-control-kit/" },
+        { "label": "Synchronous Control Kit (1-to-4)", "href": "/products/synchronous-control-kit/" },
+        { "label": "Large-Format Rear & Roof Kit", "href": "/products/large-format-rear-roof-kit/" }
       ]
     },
     {
-      "group": "Brand & Contact",
+      "group": "Applications & Tech",
       "links": [
-        { "label": "About TSCDRIVE", "href": "/about/" },
-        { "label": "Contact Demo", "href": "/contact/" }
+        { "label": "Panoramic Roofs & Sunroofs", "href": "/applications/sunroof-panoramic-roof/" },
+        { "label": "Rear Side Privacy Windows", "href": "/applications/rear-side-privacy-windows/" },
+        { "label": "RV, Van & Commercial Vehicles", "href": "/applications/rv-van-commercial-vehicles/" },
+        { "label": "How PDLC Smart Film Works", "href": "/technology/how-pdlc-smart-film-works/" },
+        { "label": "Colors & Tone Guide", "href": "/technology/colors-vlt-black-grey-white/" },
+        { "label": "PDLC vs. SPD Smart Glass", "href": "/technology/pdlc-vs-spd-smart-glass/" }
+      ]
+    },
+    {
+      "group": "For Business & Support",
+      "links": [
+        { "label": "B2B Partner Hub", "href": "/for-business/" },
+        { "label": "Wholesale & Bulk Supply", "href": "/for-business/wholesale/" },
+        { "label": "Installer Partner Program", "href": "/for-business/installer-program/" },
+        { "label": "Regional Distributors", "href": "/for-business/distributors/" },
+        { "label": "Dry-Fit Installation Guide", "href": "/installation/" },
+        { "label": "Contact & Sample Quote", "href": "/contact/" }
+      ]
+    },
+    {
+      "group": "Guides & Resources",
+      "links": [
+        { "label": "Blog & Knowledge Hub", "href": "/blog/" },
+        { "label": "Cost & Buying Guides", "href": "/blog/cost-buying-guides/" },
+        { "label": "B2B Business Guides", "href": "/blog/b2b-business/" },
+        { "label": "Installation & Wiring", "href": "/blog/installation-wiring/" },
+        { "label": "Legality & Vehicle Fitment", "href": "/blog/legality-vehicle-fitment/" },
+        { "label": "About TSCDRIVE", "href": "/about/" }
       ]
     }
   ]

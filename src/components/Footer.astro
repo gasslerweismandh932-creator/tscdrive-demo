@@ -2,6 +2,7 @@
 import siteData from '../data/site.json';
 import navigation from '../data/navigation.json';
 import { getBuildMode } from '../lib/content';
+import { withBase } from '../lib/url';
 
 const buildMode = getBuildMode();
 ---
@@ -9,22 +10,27 @@ const buildMode = getBuildMode();
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
-      <div>
-        <div class="brand-mark" style="margin-bottom: 0.6rem;">
+      <div class="footer-brand-col">
+        <a class="brand-mark" href={withBase('/')}>
+          <span class="brand-dot" aria-hidden="true"></span>
           <span>{siteData.brandName}</span>
-        </div>
-        <p style="margin: 0; color: var(--text-muted); font-size: 0.9rem; max-width: 34ch;">
-          {siteData.tagline} — Static Astro architecture verification build.
+        </a>
+        <p class="footer-desc">
+          Aftermarket automotive PDLC smart film kits, dry-fit installation documentation, and B2B
+          supply programs for tint shops, upfitters, and distributors.
+        </p>
+        <p class="footer-compliance">
+          No unverified optical claims · Regional glazing regulations apply.
         </p>
       </div>
 
       {navigation.footer.map((group) => (
         <div>
-          <h3 style="font-size: 0.95rem; margin-bottom: 0.65rem;">{group.group}</h3>
+          <h3 class="footer-heading">{group.group}</h3>
           <ul class="footer-links">
             {group.links.map((link) => (
               <li>
-                <a href={link.href}>{link.label}</a>
+                <a href={withBase(link.href)}>{link.label}</a>
               </li>
             ))}
           </ul>
@@ -33,7 +39,7 @@ const buildMode = getBuildMode();
     </div>
 
     <div class="footer-bottom">
-      <span>{siteData.brandName} · Phase 1 Local Technical Verification</span>
+      <span>{siteData.brandName} · Automotive Smart Film Architecture</span>
       <span>Build mode: <code>{buildMode}</code></span>
     </div>
   </div>

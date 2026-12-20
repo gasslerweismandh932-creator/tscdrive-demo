@@ -2,6 +2,7 @@
 import siteData from '../data/site.json';
 import navigation from '../data/navigation.json';
 import { getBuildMode } from '../lib/content';
+import { withBase } from '../lib/url';
 
 export interface Props {
   currentPath: string;
@@ -13,18 +14,26 @@ const buildMode = getBuildMode();
 
 {buildMode !== 'production' && (
   <div class="test-banner" role="status">
-    <div class="container">
-      <strong>TEST MODE:</strong> {siteData.phaseNotice}
+    <div class="container test-banner-inner">
+      <span><strong>PREVIEW MODE:</strong> {siteData.phaseNotice}</span>
+      <span class="test-banner-links">
+        <a href={withBase('/demo/v2/')}>Demo V2</a>
+        <a href={withBase('/products/')}>Products</a>
+        <a href={withBase('/for-business/')}>For Business</a>
+      </span>
     </div>
   </div>
 )}
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand-mark" href="/">
-      <span>{siteData.brandName}</span>
-      <span class="brand-sub">{siteData.tagline}</span>
-    </a>
+    <div class="brand-group">
+      <a class="brand-mark" href={withBase('/')}>
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>{siteData.brandName}</span>
+      </a>
+      <span class="brand-pill">Aftermarket PDLC</span>
+    </div>
 
     <nav aria-label="Primary navigation">
       <ul class="nav-list">
@@ -37,7 +46,7 @@ const buildMode = getBuildMode();
             <li>
               <a
                 class="nav-link"
-                href={item.href}
+                href={withBase(item.href)}
                 aria-current={isActive ? 'page' : undefined}
               >
                 {item.label}
@@ -47,5 +56,32 @@ const buildMode = getBuildMode();
         })}
       </ul>
     </nav>
+
+    <div class="header-actions">
+      <a class="btn btn-primary btn-sm" href={withBase('/contact/')}>Request Sample</a>
+      <details class="mobile-nav">
+        <summary class="mobile-nav-toggle" aria-label="Toggle navigation menu">Menu</summary>
+        <div class="mobile-nav-panel">
+          {navigation.primary.map((item) => {
+            const isActive =
+              item.href === '/'
+                ? currentPath === '/'
+                : currentPath.startsWith(item.href);
+            return (
+              <a
+                class="mobile-nav-link"
+                href={withBase(item.href)}
+                aria-current={isActive ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            );
+          })}
+          <a class="btn btn-primary btn-sm" href={withBase('/contact/')} style="margin-top: 0.4rem;">
+            Request Sample Quote
+          </a>
+        </div>
+      </details>
+    </div>
   </div>
 </header>

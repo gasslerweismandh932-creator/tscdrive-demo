@@ -2,48 +2,68 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import siteData from '../data/site.json';
 import { isProductionBuild } from '../lib/content';
+import { withBase } from '../lib/url';
 ---
 
 <BaseLayout
-  title={`About | ${siteData.brandName}`}
-  description="About the TSCDRIVE automotive smart film brand direction and Phase 1 local Astro verification scope."
+  title={`About ${siteData.brandName} | Automotive Smart Film`}
+  description="Learn about TSCDRIVE's aftermarket automotive PDLC smart film kits, honest metrology standards, and B2B installer-first focus."
   pathname="/about/"
   indexable={isProductionBuild()}
 >
-  <section class="section">
-    <div class="container prose">
+  <section class="hub-hero">
+    <div class="hub-hero-bg" aria-hidden="true">
+      <img src={withBase('/images/demo-v2/real-showroom.jpg')} alt="" />
+      <div class="hub-hero-scrim"></div>
+    </div>
+    <div class="container hub-hero-inner">
       <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="/">Home</a>
+        <a href={withBase('/')}>Home</a>
         <span>/</span>
         <span aria-current="page">About</span>
       </nav>
-
-      <h1>About TSCDRIVE</h1>
+      <p class="eyebrow">ABOUT TSCDRIVE</p>
+      <h1>Honest Engineering for Aftermarket Automotive Smart Film</h1>
       <p class="lead">
-        TSCDRIVE is an upcoming automotive smart film brand focused on aftermarket electrically
-        switchable film solutions (initially evaluating PDLC technology).
+        TSCDRIVE focuses on aftermarket automotive PDLC smart film kits, real unwatermarked
+        installation documentation, and transparent B2B support for tint shops and upfitters.
       </p>
+    </div>
+  </section>
 
-      <div class="notice-box" style="margin-bottom: 1.5rem;">
-        <strong>Phase 1 Notice:</strong> This is a local technical verification build. Company
-        entity details, sample measurements, supply terms, and regional compliance guidance are
-        intentionally omitted until verified in Phase 2.
+  <section class="section surface-white">
+    <div class="container">
+      <div class="grid grid-3">
+        <div class="card">
+          <span class="badge">ZERO FABRICATED SPECS</span>
+          <h3>Measured Facts Only</h3>
+          <p style="margin: 0; color: var(--ink-muted); font-size: 0.94rem;">
+            We publish verified physical dimensions (50 × 100 cm, 75 × 150 cm, 0.45 mm) and electrical
+            architecture (DC 12V → AC 60V), while marking unmeasured optical figures explicitly pending lab testing.
+          </p>
+        </div>
+        <div class="card">
+          <span class="badge">SAFETY FIRST</span>
+          <h3>Jurisdiction-Scoped Guidance</h3>
+          <p style="margin: 0; color: var(--ink-muted); font-size: 0.94rem;">
+            We prioritize fixed panoramic roofs, interior van partitions, and parked privacy rather
+            than making unsafe blanket legality claims for front driving glass.
+          </p>
+        </div>
+        <div class="card">
+          <span class="badge">B2B FOCUS</span>
+          <h3>Built for Real Shop Workflows</h3>
+          <p style="margin: 0; color: var(--ink-muted); font-size: 0.94rem;">
+            Every kit includes clear dry-fit temperature guidance, 2–3 mm edge clearance rules, and
+            upfront CR2032 air-freight battery notices so shops face zero surprises.
+          </p>
+        </div>
       </div>
 
-      <h2>Verification Scope</h2>
-      <ul>
-        <li>Pure static HTML output generated with Astro (SSG) and TypeScript Strict.</li>
-        <li>Structured Markdown content collections with Zod schema validation.</li>
-        <li>Strict separation between local test fixtures and production-publishable records.</li>
-        <li>Deterministic SEO metadata, canonical URL calculation, and clean sitemap output.</li>
-      </ul>
-
-      <h2>Planned Phase 2 Inputs</h2>
-      <p>
-        Before public deployment, TSCDRIVE will incorporate verified sample optical data, real
-        photography and same-angle switching videos, confirmed commercial policies, and target
-        market compliance references.
-      </p>
+      <div class="actions" style="margin-top: 2.25rem;">
+        <a class="btn btn-primary" href={withBase('/products/')}>Explore 3 Kit Systems →</a>
+        <a class="btn btn-secondary" href={withBase('/contact/')}>Contact TSCDRIVE</a>
+      </div>
     </div>
   </section>
 </BaseLayout>

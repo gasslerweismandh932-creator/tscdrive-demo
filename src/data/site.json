@@ -1,21 +1,21 @@
 {
   "brandName": "TSCDRIVE",
-  "tagline": "Automotive Smart Film",
+  "tagline": "Aftermarket Automotive Smart Film",
   "siteUrl": "https://tscdrive.com",
   "defaultLanguage": "en",
   "defaultLocale": "en_US",
-  "defaultTitle": "TSCDRIVE — Automotive Smart Film (Phase 1 Local Verification)",
-  "defaultDescription": "TSCDRIVE local Phase 1 technical verification site for Astro static generation, structured content collections, and SEO baseline validation.",
-  "phaseNotice": "PHASE 1 LOCAL TEST BUILD — Demonstration fixtures only. Not published product specifications or commercial offers.",
+  "defaultTitle": "TSCDRIVE — Smart Tint for Cars & Automotive PDLC Film Kits",
+  "defaultDescription": "Aftermarket automotive PDLC smart film kits, real installation media, and technical guides for tint shops, van upfitters, and wholesale partners.",
+  "phaseNotice": "TEST PREVIEW BUILD — noindex enforced. Unverified optical values remain explicitly pending physical lab measurement.",
   "theme": {
-    "bg": "#080D15",
-    "surface": "#0F1724",
+    "bg": "#0D1016",
+    "surface": "#141923",
     "accent": "#2189F5",
-    "text": "#F1F5F9",
-    "muted": "#94A3B8"
+    "text": "#11151D",
+    "muted": "#555F70"
   },
   "contact": {
     "placeholderEmail": "inquiries@example.invalid",
-    "regionNote": "Local verification build only. Public contact channels will be confirmed prior to Phase 2 launch."
+    "regionNote": "Preview build only. Public wholesale contact channels and Turnstile Worker API will be connected in Batch 3."
   }
 }

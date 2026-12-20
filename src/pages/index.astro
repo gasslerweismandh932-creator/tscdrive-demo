@@ -1,14 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ProductCard from '../components/ProductCard.astro';
-import SmartFilmDemo from '../components/SmartFilmDemo.astro';
+import ShowcaseEditorialV2 from '../components/ShowcaseEditorialV2.astro';
 import siteData from '../data/site.json';
-import { getVisibleBlogPosts, getVisibleProducts, isProductionBuild } from '../lib/content';
-import { withBase } from '../lib/url';
-
-const products = await getVisibleProducts();
-const posts = await getVisibleBlogPosts();
-const recentPosts = posts.slice(0, 6);
+import { isProductionBuild } from '../lib/content';
 ---
 
 <BaseLayout
@@ -17,83 +11,5 @@ const recentPosts = posts.slice(0, 6);
   pathname="/"
   indexable={isProductionBuild()}
 >
-  <section class="hero">
-    <div class="container">
-      <span class="hero-eyebrow">TSCDRIVE · Phase 1 Local Verification</span>
-      <h1>Automotive Smart Film Static Architecture</h1>
-      <p class="lead">
-        File-driven Astro static site verification for TSCDRIVE aftermarket automotive PDLC
-        smart film. This local build validates content collections, dynamic static routing,
-        SEO metadata, and 1,000-page build performance before Phase 2 commercial development.
-      </p>
-      <div class="actions">
-        <a class="btn btn-primary" href={withBase('/products/')}>Explore Product Fixtures</a>
-        <a class="btn btn-secondary" href={withBase('/blog/')}>Browse Blog Fixtures</a>
-        <a class="btn btn-secondary" href={withBase('/contact/')}>Contact Demo</a>
-      </div>
-      {!isProductionBuild() && (
-        <div class="actions" style="margin-top: 1rem;">
-          <a class="btn btn-primary" href={withBase('/demo/v2/')}>Visual Demo B V2: Real Media Redesign (Recommended) →</a>
-          <a class="btn btn-secondary" href={withBase('/demo/dark/')}>Visual Demo A: Dark Automotive Tech →</a>
-          <a class="btn btn-secondary" href={withBase('/demo/editorial/')}>Visual Demo B: Old Phase Glass Editorial →</a>
-        </div>
-      )}
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <SmartFilmDemo />
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.25rem;">
-        <h2>Product Fixtures ({products.length})</h2>
-        <a href="/products/">View all products →</a>
-      </div>
-
-      {products.length > 0 ? (
-        <div class="grid grid-3">
-          {products.map((product) => (
-            <ProductCard product={product} />
-          ))}
-        </div>
-      ) : (
-        <p style="color: var(--text-muted);">No published products in the current build mode.</p>
-      )}
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.25rem;">
-        <h2>Latest Technical &amp; Verification Articles ({posts.length})</h2>
-        <a href="/blog/">View all articles →</a>
-      </div>
-
-      {recentPosts.length > 0 ? (
-        <div class="grid grid-2">
-          {recentPosts.map((post) => (
-            <article class="card">
-              <div class="meta-row">
-                {post.data.status === 'test' && <span class="badge badge-test">TEST</span>}
-                <span class="badge">{post.data.category}</span>
-                <span>{post.data.id}</span>
-              </div>
-              <h3>
-                <a href={`/blog/${post.data.slug}/`}>{post.data.title}</a>
-              </h3>
-              <p style="margin: 0; color: var(--text-muted); font-size: 0.92rem;">
-                {post.data.description}
-              </p>
-            </article>
-          ))}
-        </div>
-      ) : (
-        <p style="color: var(--text-muted);">No published articles in the current build mode.</p>
-      )}
-    </div>
-  </section>
+  <ShowcaseEditorialV2 standalone={false} />
 </BaseLayout>
