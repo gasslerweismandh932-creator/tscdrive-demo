@@ -1,6 +1,10 @@
 ---
 import siteData from '../data/site.json';
 import { withBase } from '../lib/url';
+import AnswerCapsule from './AnswerCapsule.astro';
+import ZoneComplianceMap from './ZoneComplianceMap.astro';
+import FactoryLineProof from './FactoryLineProof.astro';
+import FactoryTierStrip from './FactoryTierStrip.astro';
 
 export interface Props {
   standalone?: boolean;
@@ -36,9 +40,9 @@ const products = [
     ctaStyle: 'dark',
     ctaLabel: 'Configure Independent Kit',
     tones: [
-      { key: 'grey', label: 'Light Black', swatch: '#525b68', img: withBase('/images/demo-v2/indep-grey.jpg') },
-      { key: 'white', label: 'White', swatch: '#eef2f6', img: withBase('/images/demo-v2/indep-white.jpg') },
-      { key: 'black', label: 'Deep Black', swatch: '#141820', img: withBase('/images/demo-v2/indep-black.jpg') },
+      { key: 'grey', label: 'Light Black', swatch: '#525b68', img: withBase('/images/clean-v3/indep-grey.jpg') },
+      { key: 'white', label: 'White', swatch: '#eef2f6', img: withBase('/images/clean-v3/indep-white.jpg') },
+      { key: 'black', label: 'Deep Black', swatch: '#141820', img: withBase('/images/clean-v3/indep-black.jpg') },
     ],
   },
   {
@@ -50,11 +54,11 @@ const products = [
     detailHref: '/products/synchronous-control-kit/',
     presetKit: 'Synchronous Control Kit (1-to-4)',
     ctaStyle: 'dark',
-    ctaLabel: 'Configure Sync Kit',
+    ctaLabel: 'Request Sync Factory Quote',
     tones: [
-      { key: 'grey', label: 'Light Black', swatch: '#525b68', img: withBase('/images/demo-v2/sync-grey.jpg') },
-      { key: 'white', label: 'White', swatch: '#eef2f6', img: withBase('/images/demo-v2/sync-white.jpg') },
-      { key: 'black', label: 'Deep Black', swatch: '#141820', img: withBase('/images/demo-v2/sync-black.jpg') },
+      { key: 'grey', label: 'Light Black', swatch: '#525b68', img: withBase('/images/clean-v3/sync-grey.jpg') },
+      { key: 'white', label: 'White', swatch: '#eef2f6', img: withBase('/images/clean-v3/sync-white.jpg') },
+      { key: 'black', label: 'Deep Black', swatch: '#141820', img: withBase('/images/clean-v3/sync-black.jpg') },
     ],
   },
   {
@@ -65,12 +69,12 @@ const products = [
     callout: '75 × 150 cm (29.53 × 59.06 in) · Single sheet',
     detailHref: '/products/large-format-rear-roof-kit/',
     presetKit: 'Large-Format Rear & Roof Kit (75×150 cm)',
-    ctaStyle: 'accent',
-    ctaLabel: 'Request Large-Format Quote →',
+    ctaStyle: 'dark',
+    ctaLabel: 'Request Roof Kit Quote',
     tones: [
-      { key: 'grey', label: 'Light Black', swatch: '#525b68', img: withBase('/images/demo-v2/rear-grey.jpg') },
-      { key: 'white', label: 'White', swatch: '#eef2f6', img: withBase('/images/demo-v2/rear-white.jpg') },
-      { key: 'black', label: 'Deep Black', swatch: '#141820', img: withBase('/images/demo-v2/rear-black.jpg') },
+      { key: 'grey', label: 'Light Black', swatch: '#525b68', img: withBase('/images/clean-v3/rear-grey.jpg') },
+      { key: 'white', label: 'White', swatch: '#eef2f6', img: withBase('/images/clean-v3/rear-white.jpg') },
+      { key: 'black', label: 'Deep Black', swatch: '#141820', img: withBase('/images/clean-v3/rear-black.jpg') },
     ],
   },
 ];
@@ -161,19 +165,6 @@ const photoGrid = [
   },
 ];
 
-const nichePills = [
-  'Panoramic Sunroofs',
-  'Luxury Vans & Sprinters',
-  'RV & Camper Partitions',
-  'Rear Cabin Privacy',
-  'Show Cars & Studios',
-  'Tint Shop Demo Stands',
-  '50 × 100 cm Side Kits',
-  '75 × 150 cm Oversized',
-  'Independent 4-Zone',
-  '1-to-4 Sync Kits',
-];
-
 const steps = [
   {
     num: '01',
@@ -195,11 +186,15 @@ const steps = [
 const faqs = [
   {
     q: 'Are the videos and photos on this page real or CGI?',
-    a: 'All product kits, bench tests, cabin photos, copper busbar close-ups, and vertical switching videos on this page are unedited real photography and shop footage—zero 3D renders.',
+    a: 'All product kits, cleanroom line photos, copper busbar fabrication footage, pre-shipment burn-in test racks, and cabin switching videos on this page are real photography and workshop footage—zero 3D renders.',
+  },
+  {
+    q: 'Why are prices hidden on the website, and how do I get factory-direct pricing?',
+    a: 'Public prices are hidden to protect our partner tint shops and distributors. Leave your business email via any quote button with your preferred kit architecture and order tier to receive the current factory-direct price sheet.',
   },
   {
     q: 'What happens to the film when the car is turned off?',
-    a: 'PDLC smart film defaults to its frosted privacy state when unpowered (Power OFF) and turns clear when powered through the dedicated DC 12V → AC 60V controller (Power ON).',
+    a: 'PDLC smart film defaults to its frosted privacy state when unpowered (Power OFF) and turns clear when powered through the dedicated DC 12V to AC 60V controller (Power ON).',
   },
   {
     q: 'Can this be installed on front windshields or front side windows?',
@@ -208,10 +203,6 @@ const faqs = [
   {
     q: 'Why do you recommend dry-fit installation instead of wet tint solution?',
     a: 'Moisture and soapy slip solutions can compromise the conductive ITO layer and copper busbar edges. Always dry-fit onto thoroughly cleaned, dry glass at 10°C–35°C and seal exposed edges with neutral-cure silicone.',
-  },
-  {
-    q: 'Are optical VLT, Haze, or UV rejection percentages certified yet?',
-    a: 'No unverified optical numbers are published. Exact VLT, haze, and UV figures will be added only after controlled physical meter verification on production samples.',
   },
   {
     q: 'Is the remote battery included in international shipping?',
@@ -268,54 +259,38 @@ const faqs = [
   )}
 
   <div class="mf-main-body">
-    <!-- SCREEN 1: FULL-BLEED LOOPING VIDEO HERO -->
+    <!-- SCREEN 1: CLEAN ARCHITECTURAL HERO (ZERO BURNED-IN SUBTITLES) -->
     <section class="mf-hero">
       <div class="mf-hero-media">
-        <video
+        <img
+          src={withBase('/images/demo-v2/hero-car.jpg')}
+          alt=""
           class="mf-hero-video"
-          data-hero-video
-          autoplay
-          muted
-          loop
-          playsinline
-          preload="auto"
-          poster={withBase('/images/demo-v2/poster-hero-mpv.jpg')}
-        >
-          <source src={withBase('/videos/demo-v2/hero-mpv-loop.mp4')} type="video/mp4" />
-        </video>
+        />
         <div class="mf-hero-scrim" aria-hidden="true"></div>
       </div>
 
       <div class="mf-container mf-hero-content">
         <div class="mf-hero-copy">
-          <button
-            type="button"
-            class="mf-hero-pill"
-            data-video-trigger
-            data-video-src={withBase('/videos/demo-v2/demo-mpv-full.mp4')}
-            data-video-title="TSCDRIVE MPV Panoramic Roof & Side Glass — Real Vehicle Demo"
-          >
-            <span class="mf-hero-pill-dot" aria-hidden="true">▷</span>
-            <span>Real MPV Sunroof Footage · Watch Full Video →</span>
-          </button>
-
-          <p class="mf-eyebrow">AUTOMOTIVE SMART FILM · AFTERMARKET PDLC</p>
-          <h1>Switchable Smart Tint at the Touch of a Button.</h1>
+          <p class="mf-eyebrow">FACTORY-DIRECT AUTOMOTIVE PDLC · DIRECT-FROM-LINE SUPPLY</p>
+          <h1>Switchable Smart Tint. Direct from the Production Line.</h1>
           <p class="mf-hero-lead">
-            Instant clear-to-frosted privacy for panoramic roofs, rear glass, and luxury van
-            partitions. Engineered for tint shops, upfitters, and wholesale partners.
+            Aftermarket 0.45 mm automotive PDLC kits for panoramic roofs, rear glazing, and luxury
+            van partitions. Pre-shipment burn-in tested and dispatched direct to tint shops and
+            distributors—request factory pricing by email.
           </p>
 
           <div class="mf-hero-actions">
-            <a href="#inquiry" class="mf-btn mf-btn-accent mf-btn-lg">Request Sample Quote →</a>
-            <a href="#live-demo" class="mf-btn mf-btn-glass mf-btn-lg">Tap the Glass Demo</a>
+            <a
+              href={`${withBase('/contact/')}?intent=sample-kit&source=/`}
+              class="mf-btn mf-btn-accent mf-btn-lg"
+            >
+              Request Factory Price Sheet
+            </a>
+            <a href="#live-demo" class="mf-btn mf-btn-glass mf-btn-lg">
+              Interactive Switching Demo
+            </a>
           </div>
-        </div>
-
-        <div class="mf-hero-controls">
-          <button type="button" class="mf-video-ctrl" data-hero-toggle aria-pressed="false">
-            ❚❚ Pause background video
-          </button>
         </div>
       </div>
 
@@ -332,8 +307,36 @@ const faqs = [
       </div>
     </section>
 
-    <!-- SCREEN 2: 50/50 INTERACTIVE STAGE ("WATCH IT SWITCH. TAP THE GLASS.") -->
+    <!-- SCREEN 2: EDITORIAL SPECIFICATION BRIEF + 50/50 INTERACTIVE STAGE -->
     <section class="mf-section mf-surface-paper" id="live-demo">
+      <div class="mf-container" style="margin-bottom: 3rem;">
+        <AnswerCapsule
+          eyebrow="FACTORY-DIRECT SPECIFICATION BRIEF"
+          heading="What is TSCDRIVE aftermarket automotive PDLC smart film?"
+          answer="TSCDRIVE supplies aftermarket automotive PDLC smart film kits directly from cleanroom slitting and busbar fabrication lines. Every kit switches from frosted privacy (Power OFF) to clear visibility (Power ON) via dedicated DC 12V to AC 60V controllers using 0.45 mm dry-fit film in White, Light Black, or Deep Black—with factory-direct pricing sent by email to protect partner shop margins."
+          verifiedDate="2026-12-20"
+          scope="Hardware dimensions, voltage architecture, and pre-shipment QC workflows are verified on physical samples. Optical VLT, haze, and solar rejection values remain pending controlled laboratory measurement."
+          tags={[
+            { label: 'Supply Model', value: 'Factory-Direct Dispatch (Prices via Email)' },
+            { label: 'Kit Architectures', value: 'Independent MODEL-D · Sync 1-to-4 · 75×150 cm' },
+            { label: 'Install Rule', value: 'Dry-Fit Only (10°C–35°C · No Soapy Water)' },
+          ]}
+        >
+          <div slot="side">
+            <p class="ed-kicker" style="margin-bottom: 0.2rem;">DIRECT PATHWAYS</p>
+            <a class="ed-side-link" href={withBase('/for-business/installer-program/')}>
+              Tint &amp; PPF Shop Program
+            </a>
+            <a class="ed-side-link" href={withBase('/products/')}>
+              Compare All 3 Kit Systems
+            </a>
+            <a class="ed-side-link" href={withBase('/applications/sunroof-panoramic-roof/')}>
+              Panoramic Roof Applications
+            </a>
+          </div>
+        </AnswerCapsule>
+      </div>
+
       <div class="mf-container mf-split-stage">
         <!-- Left: Large Media Stage + Pill Tabs -->
         <div class="mf-stage-col">
@@ -584,6 +587,43 @@ const faqs = [
             </article>
           ))}
         </div>
+
+        <div style="margin-top: 3rem;">
+          <p class="ed-kicker">HARDWARE COMPARISON</p>
+          <h3 style="margin: 0 0 1rem; font-size: 1.35rem;">Three zero-overlap kit architectures</h3>
+          <div class="table-wrap ed-table">
+            <table>
+              <thead>
+                <tr>
+                  <th>Kit Architecture</th>
+                  <th>Verified Sheet Format</th>
+                  <th>Controller &amp; Remote Hardware</th>
+                  <th>Primary Use Case</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><a href={withBase('/products/independent-control-kit/')}><strong>Independent Control (MODEL-D)</strong></a></td>
+                  <td class="ed-mono-cell">50 × 100 cm (19.69 × 39.37 in) · 2 or 4 sheets</td>
+                  <td>1 dedicated DC 12V to AC 60V box per window + 10-key remote</td>
+                  <td>Per-window VIP control for luxury MPVs &amp; custom shops</td>
+                </tr>
+                <tr>
+                  <td><a href={withBase('/products/synchronous-control-kit/')}><strong>Synchronous Control <span class="nowrap">(1-to-4)</span></strong></a></td>
+                  <td class="ed-mono-cell">50 × 100 cm (19.69 × 39.37 in) · 2 or 4 sheets</td>
+                  <td>1 centralized <span class="nowrap">1-to-4</span> power supply + 3-key remote</td>
+                  <td>Faster shop bay wiring &amp; unified one-button switching</td>
+                </tr>
+                <tr>
+                  <td><a href={withBase('/products/large-format-rear-roof-kit/')}><strong>Large-Format Rear &amp; Roof</strong></a></td>
+                  <td class="ed-mono-cell">75 × 150 cm (29.53 × 59.06 in) · 1 oversized sheet</td>
+                  <td>Single-zone DC 12V to AC 60V controller + 3-key remote</td>
+                  <td>Panoramic glass roofs, rear windshields &amp; van partitions</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -622,11 +662,10 @@ const faqs = [
                 aria-label={`Play ${reel.title}`}
               >
                 <video
-                  autoplay
                   muted
                   loop
                   playsinline
-                  preload="metadata"
+                  preload="none"
                   poster={reel.poster}
                 >
                   <source src={reel.src} type="video/mp4" />
@@ -676,15 +715,20 @@ const faqs = [
           ))}
         </div>
 
-        <!-- Secondary Discovery Pills (SmartFilm-inspired) -->
-        <div class="mf-niche-wrap">
-          <span class="mf-niche-label">Target applications &amp; formats:</span>
-          <div class="mf-niche-pills">
-            {nichePills.map((pill) => (
-              <a href="#inquiry" class="mf-niche-pill" data-niche-pill={pill}>{pill}</a>
-            ))}
-          </div>
+        <div style="margin-top: 3.5rem;">
+          <FactoryLineProof />
         </div>
+
+        <div style="margin-top: 3.5rem;">
+          <ZoneComplianceMap compact={true} heading="Where Automotive Smart Film Fits First" />
+        </div>
+      </div>
+    </section>
+
+    <!-- FACTORY-DIRECT TIERS (HIDDEN PUBLIC PRICING -> EMAIL QUOTE) -->
+    <section class="mf-section mf-surface-paper">
+      <div class="mf-container">
+        <FactoryTierStrip source="/" />
       </div>
     </section>
 

@@ -1,0 +1,61 @@
+---
+import EvidenceMediaCard from './EvidenceMediaCard.astro';
+
+export interface Props {
+  heading?: string;
+  intro?: string;
+}
+
+const {
+  heading = 'Direct from the Production Line to Your Shop',
+  intro = 'TSCDRIVE supplies aftermarket automotive PDLC smart film directly from cleanroom processing lines—covering roll slitting, silver-paste and copper busbar bonding, pre-shipment burn-in testing, and shockproof export packaging without regional middleman markups.',
+} = Astro.props;
+---
+
+<div class="ed-factory-proof">
+  <div class="ed-ledger-head" style="margin-bottom: 2rem;">
+    <div>
+      <p class="ed-kicker">FACTORY-DIRECT SUPPLY · PRODUCTION & QC</p>
+      <h2>{heading}</h2>
+      <p class="ed-sub">{intro}</p>
+    </div>
+    <p class="ed-mono-note">Direct-from-Line Dispatch · Zero Middleman Markup</p>
+  </div>
+
+  <div class="ed-factory-grid">
+    <EvidenceMediaCard
+      kicker="01 / Cleanroom Slitting"
+      title="Dust-Controlled Roll Processing"
+      caption="Wide-format master rolls are slit and inspected inside cleanroom equipment lines before automotive sheet cutting."
+      img="/images/factory/roll-slitting-line.jpg"
+      alt="Cleanroom roll slitting and winding machinery for automotive smart film"
+      aspect="landscape"
+    />
+    <EvidenceMediaCard
+      kicker="02 / Busbar Fabrication"
+      title="Copper Foil & Silver-Paste Electrodes"
+      caption="Technicians bond conductive silver paste and copper foil busbars cleanly along the film edge for stable AC 60V drive."
+      img="/images/factory/poster-qc-copper-busbar.jpg"
+      video="/videos/factory/qc-copper-busbar.mp4"
+      alt="Workshop technician applying conductive copper busbar strip to PDLC smart film"
+      aspect="landscape"
+    />
+    <EvidenceMediaCard
+      kicker="03 / Pre-Shipment QC"
+      title="Powered Burn-In & Voltage Bench Test"
+      caption="Finished sheets undergo powered bench testing on dedicated voltage-monitored racks prior to rolling and dispatch."
+      img="/images/factory/poster-qc-burnin-test.jpg"
+      video="/videos/factory/qc-burnin-test.mp4"
+      alt="Pre-shipment burn-in and voltage testing rack for automotive PDLC smart film"
+      aspect="landscape"
+    />
+    <EvidenceMediaCard
+      kicker="04 / Direct Dispatch"
+      title="Shockproof Roll & Hardware Packing"
+      caption="Wired film rolls are wrapped in protective foam sleeves and boxed with matched controllers and remotes for direct export."
+      img="/images/factory/dispatch-shockproof-kits.jpg"
+      alt="Shockproof insulated smart film rolls boxed with controllers and 10-key remotes ready for dispatch"
+      aspect="landscape"
+    />
+  </div>
+</div>

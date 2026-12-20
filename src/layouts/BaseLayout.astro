@@ -4,6 +4,12 @@ import siteData from '../data/site.json';
 import SEO from '../components/SEO.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import {
+  buildOrganizationSchema,
+  buildWebPageSchema,
+  buildWebSiteSchema,
+  wrapGraph,
+} from '../lib/schema';
 
 export interface Props {
   title?: string;
@@ -14,7 +20,9 @@ export interface Props {
   type?: 'website' | 'article';
   publishedAt?: string | null;
   updatedAt?: string | null;
-  jsonLd?: Record<string, unknown> | null;
+  ogImage?: string | null;
+  ogImageAlt?: string | null;
+  jsonLd?: Record<string, unknown> | Array<Record<string, unknown>> | null;
   lang?: string;
 }
 
@@ -27,9 +35,27 @@ const {
   type = 'website',
   publishedAt = null,
   updatedAt = null,
+  ogImage = null,
+  ogImageAlt = null,
   jsonLd = null,
   lang = siteData.defaultLanguage,
 } = Astro.props;
+
+const effectiveJsonLd =
+  jsonLd ??
+  (pathname === '/404/' || pathname === '/404.html'
+    ? null
+    : wrapGraph([
+        buildOrganizationSchema(),
+        buildWebSiteSchema(),
+        buildWebPageSchema({
+          title,
+          description,
+          pathname,
+          imagePath: ogImage ?? '/images/demo-v2/hero-car.jpg',
+          dateModified: updatedAt ?? publishedAt ?? '2026-12-20',
+        }),
+      ]));
 ---
 
 <!doctype html>
@@ -47,7 +73,9 @@ const {
       type={type}
       publishedAt={publishedAt}
       updatedAt={updatedAt}
-      jsonLd={jsonLd}
+      ogImage={ogImage}
+      ogImageAlt={ogImageAlt}
+      jsonLd={effectiveJsonLd}
     />
   </head>
   <body>

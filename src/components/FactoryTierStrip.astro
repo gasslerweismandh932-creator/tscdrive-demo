@@ -1,0 +1,98 @@
+---
+import { withBase } from '../lib/url';
+
+export interface Props {
+  source?: string;
+  kit?: string;
+  heading?: string;
+}
+
+const {
+  source = '/',
+  kit,
+  heading = 'Factory-Direct Supply Tiers (Pricing Sent by Email)',
+} = Astro.props;
+
+const buildHref = (intent: string, tier: string) => {
+  const params = new URLSearchParams();
+  params.set('intent', intent);
+  params.set('tier', tier);
+  if (kit) params.set('kit', kit);
+  if (source) params.set('source', source);
+  return `${withBase('/contact/')}?${params.toString()}`;
+};
+
+const tiers = [
+  {
+    code: 'Tier 01',
+    name: 'Sample Evaluation',
+    audience: 'First-time tint shops, detailing studios, and upfitters',
+    format: '1 complete kit or 3-tone swatch & 12V tabletop demo unit',
+    pricing: 'Direct sample quote sent via email',
+    href: buildHref('sample-kit', 'sample-1-kit'),
+    cta: 'Request Sample Quote',
+  },
+  {
+    code: 'Tier 02',
+    name: 'Shop Wholesale',
+    audience: 'Active window tint & PPF studios stocking standard kits',
+    format: 'Mixed 2-door, 4-door (MODEL-D / Sync) & 75 × 150 cm kits',
+    pricing: 'Factory-direct wholesale sheet via email',
+    href: buildHref('wholesale', 'shop-wholesale'),
+    cta: 'Get Wholesale Sheet',
+  },
+  {
+    code: 'Tier 03',
+    name: 'Volume & Distributor',
+    audience: 'Regional distributors & commercial van conversion fleets',
+    format: 'Multi-carton kit allocations & direct-from-line batch dispatch',
+    pricing: 'Volume EXW / FOB schedule via email',
+    href: buildHref('distributor', 'volume-bulk'),
+    cta: 'Request Bulk Schedule',
+  },
+];
+---
+
+<div class="ed-tier-block">
+  <div class="ed-ledger-head" style="margin-bottom: 1.5rem;">
+    <div>
+      <p class="ed-kicker">DIRECT-FROM-LINE PRICING STRUCTURE</p>
+      <h2>{heading}</h2>
+      <p class="ed-sub">
+        Public prices are intentionally hidden to protect partner shop margins. Leave your business
+        email to receive the current factory-direct sheet for your region and order volume.
+      </p>
+    </div>
+    <p class="ed-mono-note">Production Line → Direct Dispatch → Your Shop</p>
+  </div>
+
+  <div class="table-wrap ed-table">
+    <table>
+      <thead>
+        <tr>
+          <th>Supply Tier</th>
+          <th>Best For</th>
+          <th>Included Format</th>
+          <th>Pricing Policy</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {tiers.map((t) => (
+          <tr>
+            <td class="nowrap">
+              <span class="ed-mono-note" style="display: block;">{t.code}</span>
+              <strong>{t.name}</strong>
+            </td>
+            <td>{t.audience}</td>
+            <td>{t.format}</td>
+            <td>{t.pricing}</td>
+            <td class="nowrap" style="text-align: right;">
+              <a href={t.href} class="ed-text-link">{t.cta}</a>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</div>

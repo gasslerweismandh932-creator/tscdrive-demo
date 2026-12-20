@@ -12,9 +12,9 @@ publishedAt: "2026-12-20"
 updatedAt: "2026-12-20"
 canonical: null
 images:
-  - "/images/demo-v2/indep-grey.jpg"
-  - "/images/demo-v2/indep-white.jpg"
-  - "/images/demo-v2/indep-black.jpg"
+  - "/images/clean-v3/indep-grey.jpg"
+  - "/images/clean-v3/indep-white.jpg"
+  - "/images/clean-v3/indep-black.jpg"
   - "/images/demo-v2/kit-flatlay.jpg"
 variants:
   - id: "PRD-001-2D-WH"

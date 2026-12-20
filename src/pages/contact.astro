@@ -3,13 +3,40 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import siteData from '../data/site.json';
 import { isProductionBuild } from '../lib/content';
 import { withBase } from '../lib/url';
+import {
+  buildBreadcrumbSchema,
+  buildOrganizationSchema,
+  buildWebPageSchema,
+  buildWebSiteSchema,
+  wrapGraph,
+} from '../lib/schema';
+
+const pageTitle = `Factory-Direct Quote & Sample Inquiry | ${siteData.brandName}`;
+const pageDesc =
+  'Leave your business email to request TSCDRIVE factory-direct pricing, sample evaluation kits, wholesale tiers, or dry-fit wiring documentation.';
+
+const jsonLd = wrapGraph([
+  buildOrganizationSchema(),
+  buildWebSiteSchema(),
+  buildWebPageSchema({
+    title: pageTitle,
+    description: pageDesc,
+    pathname: '/contact/',
+    imagePath: '/images/factory/dispatch-shockproof-kits.jpg',
+    dateModified: '2026-12-20',
+  }),
+  buildBreadcrumbSchema([{ label: 'Home', href: '/' }, { label: 'Contact' }], '/contact/'),
+]);
 ---
 
 <BaseLayout
-  title={`Contact & Sample Quote | ${siteData.brandName}`}
-  description="Request an automotive PDLC smart film evaluation sample, wholesale pricing, or installer partnership information from TSCDRIVE."
+  title={pageTitle}
+  description={pageDesc}
   pathname="/contact/"
   indexable={isProductionBuild()}
+  ogImage="/images/factory/dispatch-shockproof-kits.jpg"
+  ogImageAlt="TSCDRIVE shockproof automotive smart film rolls and kit boxes prepared for direct dispatch"
+  jsonLd={jsonLd}
 >
   <section class="hub-hero">
     <div class="hub-hero-bg" aria-hidden="true">
@@ -22,60 +49,172 @@ import { withBase } from '../lib/url';
         <span>/</span>
         <span aria-current="page">Contact</span>
       </nav>
-      <p class="eyebrow">SAMPLE &amp; WHOLESALE INQUIRY</p>
-      <h1>Request a TSCDRIVE Sample Kit or Quote</h1>
+      <p class="ed-kicker ed-kicker-dark">FACTORY-DIRECT PRICING · EMAIL INQUIRY</p>
+      <h1>Request Factory-Direct Pricing &amp; Sample Availability</h1>
       <p class="lead">
-        Built for window tint shops, detailing studios, van upfitters, and regional distributors.
+        Public pricing is intentionally hidden to protect partner shop margins. Leave your business
+        email and kit preferences to receive the direct-from-line price sheet and shipping estimate.
       </p>
     </div>
   </section>
 
   <section class="section surface-paper">
-    <div class="container" style="display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 2.5rem; align-items: start;">
-      <div class="card" style="padding: 2rem;">
-        <p class="eyebrow">LOCAL PREVIEW FORM · NO EXTERNAL SUBMISSION</p>
-        <h2>Tell us about your project</h2>
-        <form data-contact-form novalidate style="display: grid; gap: 1rem; margin-top: 1rem;">
-          <label style="display: grid; gap: 0.35rem; font-size: 0.86rem; font-weight: 600;">
-            Full Name
-            <input type="text" placeholder="Jordan Miller" style="padding: 0.72rem 0.85rem; border: 1px solid #d5dbe4; border-radius: 9px; font-family: inherit;" />
+    <div class="container dual-split" style="grid-template-columns: 1.15fr 0.85fr;">
+      <div class="configurator-box" style="padding: 2rem;">
+        <div>
+          <p class="ed-kicker">EMAIL QUOTE DESK · LOCAL PREVIEW FORM</p>
+          <h2 style="margin-bottom: 0.35rem;">Receive the Factory-Direct Price Sheet</h2>
+          <p class="ed-sub" style="margin-top: 0;">
+            Selections from product or application pages pre-fill automatically below.
+          </p>
+        </div>
+
+        <div class="intake-context-banner" data-intake-context hidden></div>
+
+        <form data-contact-form novalidate style="display: grid; gap: 1rem;">
+          <div class="grid grid-2" style="gap: 0.9rem;">
+            <label style="display: grid; gap: 0.35rem; font-size: 0.84rem; font-weight: 600;">
+              Inquiry Type
+              <select
+                name="intent"
+                data-field-intent
+                style="padding: 0.7rem 0.85rem; border: 1px solid #cfd5df; border-radius: var(--radius); font-family: inherit; background: #fff;"
+              >
+                <option value="sample-kit">Sample Evaluation Kit / 12V Demo Unit</option>
+                <option value="installer">Tint Shop / Installer Partner Pricing</option>
+                <option value="wholesale">Shop Wholesale Price Sheet</option>
+                <option value="distributor">Regional Distributor / Bulk Allocation</option>
+                <option value="technical">Dry-Fit Installation &amp; Wiring Support</option>
+                <option value="quote">Specific Vehicle / Project Quote</option>
+              </select>
+            </label>
+
+            <label style="display: grid; gap: 0.35rem; font-size: 0.84rem; font-weight: 600;">
+              Supply Volume Tier
+              <select
+                name="tier"
+                data-field-tier
+                style="padding: 0.7rem 0.85rem; border: 1px solid #cfd5df; border-radius: var(--radius); font-family: inherit; background: #fff;"
+              >
+                <option value="sample-1-kit">Tier 01 — Evaluation Sample (1 Kit / Swatch)</option>
+                <option value="shop-wholesale">Tier 02 — Shop Wholesale (Multi-Kit)</option>
+                <option value="volume-bulk">Tier 03 — Distributor / Bulk Dispatch</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="grid grid-2" style="gap: 0.9rem;">
+            <label style="display: grid; gap: 0.35rem; font-size: 0.84rem; font-weight: 600;">
+              Preferred Kit Architecture
+              <select
+                name="kit"
+                data-field-kit
+                style="padding: 0.7rem 0.85rem; border: 1px solid #cfd5df; border-radius: var(--radius); font-family: inherit; background: #fff;"
+              >
+                <option value="">Compare all 3 kit architectures</option>
+                <option value="independent-control-kit">Independent Control Kit (MODEL-D · 50×100 cm)</option>
+                <option value="synchronous-control-kit">Synchronous Control Kit (1-to-4 · 50×100 cm)</option>
+                <option value="large-format-rear-roof-kit">Large-Format Rear &amp; Roof Kit (75×150 cm)</option>
+                <option value="multi-kit">Mixed Sample &amp; Shop Stocking Pack</option>
+              </select>
+            </label>
+
+            <label style="display: grid; gap: 0.35rem; font-size: 0.84rem; font-weight: 600;">
+              Film Tone
+              <select
+                name="tone"
+                data-field-tone
+                style="padding: 0.7rem 0.85rem; border: 1px solid #cfd5df; border-radius: var(--radius); font-family: inherit; background: #fff;"
+              >
+                <option value="all-3-tones">All 3 Tones (White / Light Black / Deep Black)</option>
+                <option value="white">White</option>
+                <option value="light-black">Light Black</option>
+                <option value="deep-black">Deep Black</option>
+              </select>
+            </label>
+          </div>
+
+          <label style="display: grid; gap: 0.35rem; font-size: 0.84rem; font-weight: 600;">
+            Business Email (Required to Receive Price Sheet)
+            <input
+              type="email"
+              name="email"
+              required
+              placeholder={siteData.contact.placeholderEmail}
+              style="padding: 0.72rem 0.85rem; border: 1px solid #cfd5df; border-radius: var(--radius); font-family: inherit;"
+            />
           </label>
-          <label style="display: grid; gap: 0.35rem; font-size: 0.86rem; font-weight: 600;">
-            Shop / Company Name
-            <input type="text" placeholder="Apex Tint & PPF Studio" style="padding: 0.72rem 0.85rem; border: 1px solid #d5dbe4; border-radius: 9px; font-family: inherit;" />
+
+          <div class="grid grid-2" style="gap: 0.9rem;">
+            <label style="display: grid; gap: 0.35rem; font-size: 0.84rem; font-weight: 600;">
+              Full Name
+              <input
+                type="text"
+                name="name"
+                placeholder="Jordan Miller"
+                style="padding: 0.7rem 0.85rem; border: 1px solid #cfd5df; border-radius: var(--radius); font-family: inherit;"
+              />
+            </label>
+            <label style="display: grid; gap: 0.35rem; font-size: 0.84rem; font-weight: 600;">
+              Shop / Company Name &amp; Country
+              <input
+                type="text"
+                name="company"
+                placeholder="Apex Tint Studio — Texas, USA"
+                style="padding: 0.7rem 0.85rem; border: 1px solid #cfd5df; border-radius: var(--radius); font-family: inherit;"
+              />
+            </label>
+          </div>
+
+          <label style="display: grid; gap: 0.35rem; font-size: 0.84rem; font-weight: 600;">
+            Glass Zone, Measured Dimensions &amp; Quantity
+            <textarea
+              name="details"
+              rows="4"
+              data-field-details
+              placeholder="e.g., 1x Large-Format 75×150 cm (Light Black) for fixed panoramic roof + 12V showroom demo swatches."
+              style="padding: 0.7rem 0.85rem; border: 1px solid #cfd5df; border-radius: var(--radius); font-family: inherit;"
+            ></textarea>
           </label>
-          <label style="display: grid; gap: 0.35rem; font-size: 0.86rem; font-weight: 600;">
-            Business Email
-            <input type="email" placeholder={siteData.contact.placeholderEmail} style="padding: 0.72rem 0.85rem; border: 1px solid #d5dbe4; border-radius: 9px; font-family: inherit;" />
-          </label>
-          <label style="display: grid; gap: 0.35rem; font-size: 0.86rem; font-weight: 600;">
-            Kit Interest &amp; Quantity
-            <textarea rows="4" placeholder="e.g., 1x Large-Format 75×150 cm (Light Black) + 1x Tabletop Demo Unit" style="padding: 0.72rem 0.85rem; border: 1px solid #d5dbe4; border-radius: 9px; font-family: inherit;"></textarea>
-          </label>
-          <button type="submit" class="btn btn-primary">Preview Inquiry Submission (Local Demo)</button>
-          <p data-contact-status role="status" aria-live="polite" style="margin: 0; font-size: 0.88rem; font-weight: 600; color: var(--green);"></p>
+
+          <input type="hidden" name="doors" data-field-doors value="" />
+          <input type="hidden" name="source" data-field-source value="/contact/" />
+
+          <button type="submit" class="btn btn-primary">Send Email Inquiry for Factory Pricing</button>
+          <p
+            data-contact-status
+            role="status"
+            aria-live="polite"
+            style="margin: 0; font-size: 0.86rem; font-weight: 600; color: var(--green);"
+          ></p>
         </form>
       </div>
 
-      <div style="display: grid; gap: 1.25rem;">
-        <div class="notice-box">
-          <strong>Preview Notice:</strong> {siteData.contact.regionNote}
+      <div style="display: grid; gap: 1.5rem;">
+        <div class="ed-notice-line">
+          <strong>Preview Mode Notice:</strong> {siteData.contact.regionNote}
         </div>
-        <div class="card">
-          <h3>Helpful Details to Include</h3>
-          <ul style="margin: 0; padding-left: 1.2rem; color: var(--ink-muted); font-size: 0.92rem;">
-            <li>Kit architecture: Independent MODEL-D, Synchronous 1-to-4, or 75 × 150 cm Large Format</li>
-            <li>Preferred film tone: White, Light Black, or Deep Black</li>
-            <li>Target glazing zone (panoramic roof, van partition, rear side windows, or shop demo)</li>
-            <li>Destination country / state for air-freight estimate</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>Quick Links</h3>
-          <div class="actions">
-            <a class="btn btn-secondary btn-sm" href={withBase('/products/')}>All Kits</a>
-            <a class="btn btn-secondary btn-sm" href={withBase('/for-business/wholesale/')}>Wholesale</a>
-            <a class="btn btn-secondary btn-sm" href={withBase('/installation/')}>Install Guide</a>
+
+        <div class="ed-ruled-list">
+          <div class="ed-ruled-row">
+            <p class="ed-kicker">WHAT WE SEND TO YOUR EMAIL</p>
+            <h3>Factory-Direct Quote Pack</h3>
+            <ul class="ed-clean-list">
+              <li>Direct-from-line pricing matched to your kit architecture and order tier.</li>
+              <li>Air-freight or sea-freight estimate to your destination country/state.</li>
+              <li>Verified hardware packing list and dry-fit installation guidelines.</li>
+              <li>Upfront shipping notice: wireless remotes exclude <code>CR2032</code> coin batteries per air-freight rules.</li>
+            </ul>
+          </div>
+
+          <div class="ed-ruled-row">
+            <p class="ed-kicker">TECHNICAL REFERENCES</p>
+            <div style="display: grid; gap: 0.15rem; margin-top: 0.5rem;">
+              <a class="ed-side-link" href={withBase('/products/')}>Compare All 3 Kit Systems</a>
+              <a class="ed-side-link" href={withBase('/for-business/installer-program/')}>Tint Shop &amp; Installer Program</a>
+              <a class="ed-side-link" href={withBase('/installation/')}>Dry-Fit &amp; Wiring Guide</a>
+              <a class="ed-side-link" href={withBase('/blog/cost-buying-guides/')}>Smart Tint Cost Breakdown</a>
+            </div>
           </div>
         </div>
       </div>
@@ -84,13 +223,73 @@ import { withBase } from '../lib/url';
 </BaseLayout>
 
 <script>
+  const params = new URLSearchParams(window.location.search);
+  const intent = params.get('intent');
+  const tier = params.get('tier');
+  const kit = params.get('kit');
+  const tone = params.get('tone');
+  const doors = params.get('doors');
+  const source = params.get('source');
+
+  const intentEl = document.querySelector('[data-field-intent]') as HTMLSelectElement | null;
+  const tierEl = document.querySelector('[data-field-tier]') as HTMLSelectElement | null;
+  const kitEl = document.querySelector('[data-field-kit]') as HTMLSelectElement | null;
+  const toneEl = document.querySelector('[data-field-tone]') as HTMLSelectElement | null;
+  const doorsEl = document.querySelector('[data-field-doors]') as HTMLInputElement | null;
+  const sourceEl = document.querySelector('[data-field-source]') as HTMLInputElement | null;
+  const detailsEl = document.querySelector('[data-field-details]') as HTMLTextAreaElement | null;
+  const contextBanner = document.querySelector('[data-intake-context]') as HTMLElement | null;
+
+  const setIfValid = (select: HTMLSelectElement | null, val: string | null) => {
+    if (!select || !val) return false;
+    const exists = Array.from(select.options).some((opt) => opt.value === val);
+    if (exists) {
+      select.value = val;
+      return true;
+    }
+    return false;
+  };
+
+  const parts: string[] = [];
+  if (setIfValid(intentEl, intent)) parts.push(`Intent: ${intent}`);
+  if (setIfValid(tierEl, tier)) parts.push(`Tier: ${tier}`);
+  if (setIfValid(kitEl, kit)) parts.push(`Kit: ${kit}`);
+  if (setIfValid(toneEl, tone)) parts.push(`Tone: ${tone}`);
+  if (doors && doorsEl) {
+    doorsEl.value = doors;
+    parts.push(`Set: ${doors}`);
+  }
+  if (source && sourceEl) {
+    sourceEl.value = source;
+    parts.push(`From: ${source}`);
+  }
+
+  if (parts.length > 0 && contextBanner) {
+    contextBanner.hidden = false;
+    contextBanner.textContent = `Pre-filled from your previous selection — ${parts.join(' · ')}`;
+    if (detailsEl && !detailsEl.value.trim() && (kit || doors || tone || tier)) {
+      const summaryLine = [
+        tier ? `Supply Tier: ${tier}` : '',
+        kit ? `Kit: ${kit}` : '',
+        doors ? `Configuration: ${doors}` : '',
+        tone ? `Tone: ${tone}` : '',
+      ]
+        .filter(Boolean)
+        .join(' | ');
+      if (summaryLine) {
+        detailsEl.value = `${summaryLine}\nTarget glass zone & destination country: `;
+      }
+    }
+  }
+
   const form = document.querySelector('[data-contact-form]') as HTMLFormElement | null;
   const status = document.querySelector('[data-contact-status]');
   form?.addEventListener('submit', (e) => {
     e.preventDefault();
     if (status) {
-      status.textContent =
-        'Preview intercepted locally — zero external requests sent. Live Worker + Turnstile intake launches in Batch 3.';
+      const selectedIntent = intentEl?.value || 'sample-kit';
+      const selectedTier = tierEl?.value || 'sample-1-kit';
+      status.textContent = `Preview intercepted locally (intent=${selectedIntent}, tier=${selectedTier}) — zero external requests sent. Live Cloudflare Worker + Turnstile intake launches in Batch 3.`;
     }
   });
 </script>

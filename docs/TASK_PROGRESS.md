@@ -1,5 +1,7 @@
 # TSCDRIVE 任务进度台账（Task Progress Log）
 
+> **项目首要总任务（同步载入 `AGENTS.md` §0.5）**：完整落地 **`TSCDRIVE_SEO_Execution_Plan_Optimized_20261219.xlsx`**（《TSCDRIVE 终极 SEO 执行总览（优化定稿版）》，唯一权威规划源：站内 25 核心 Hub 门控 + 180 天零冲突博客日更 `Ready` 优先 + 站外首月 75 篇语义强绑定监控）。
+>
 > **强制规则（同步载入 `AGENTS.md`）**：
 > 1. **新开会话必读**：任何 Agent 或开发人员在开始本仓库工作前，必须先读取本文档。
 > 2. **领取前登记**：开始执行任务前，先在下表登记任务 ID、内容、状态为 `in_progress` 及时间。
@@ -38,19 +40,23 @@
 | `T-010` | Phase 2 | 将三款拟上架产品的全部文字、SKU、规格、图片抽取参数与纠错清单合并输出至单份 Markdown 文档 | `done` | 2026-12-19 | `product-assets/ALL_PRODUCTS_DETAIL.md` |
 | `T-014` | Phase 2 | 排查本地 `视频/` 全部视频素材：识别内容分类、厂家水印（SK/Shuangke）与联系方式并输出本地清单（不动原文件） | `done` | 2026-12-20 | `视频/视频素材分类与水印排查表.md`（84 个视频全部排查完毕：59 直接可用 / 19 需裁剪或注意 / 6 建议弃用） |
 | `T-015` | Phase 2 | 根据排查表在本地 `视频/` 下创建分类文件夹并归档全部 84 个视频 | `done` | 2026-12-20 | 已归档至 `视频/01-直接可用-*` ~ `07-建议弃用` 共 7 个文件夹（84/84，无遗漏） |
+| `T-016` | Phase 2 | 起草 6 套页面模板（A1–A6）SEO/GEO/UX 实施标准文档 v0.9 草案，作为 6 个标杆页先行验证与后续批量铺开的基线规范 | `done` | 2026-12-20 | 已输出 `docs/PAGE_TEMPLATE_STANDARDS.md`（v0.9 草案），含全局合规事实库、SEO/GEO/UX 底座规范、24 Hub 模板归属、6 套模板逐屏蓝图、6 个标杆页实拍素材绑定与 v0.9→v1.0 修订台账 |
+| `T-017` | Phase 2 | 升级全站 SEO/GEO 共享底座（Schema、`og:image`、6 个复用组件、`contact` 预填、`llms.txt`、门禁脚本）并落地 6 套模板首批 6 个标杆页供实机调优 | `done` | 2026-12-20 | 底座与 A1–A6 共 6 个标杆页全部完工：`src/lib/schema.ts`、`SEO.astro`、`BaseLayout.astro`、6 个复用组件、`contact.astro` 预填、`llms.txt.ts`、`check-built-site.mjs` 扩展、`ShowcaseEditorialV2.astro`、`ProductLayout.astro`、`installer-program.astro`、`sunroof-panoramic-roof.astro`、`installation.astro`、`cost-buying-guides.astro`；双模式构建与门禁全 0 错误 0 断链 |
+| `T-018` | Phase 2 | 彻底“去 AI 味”工业编辑风视觉重构 + 升级为「源头产线直供（隐藏价格、询价留邮件）」定位，裁净电商框图、提取无水印工厂实拍与工艺视频、替换穿帮视频并刷新 6 个标杆页 | `done` | 2026-12-20 | 已完成：`.gitignore` 保护 `工厂素材/`；裁净 9 张 SKU 图至 `public/images/clean-v3/`；切分无尘车间与出厂包装实拍至 `public/images/factory/` 并转码 4 条无水印产线/QC 视频至 `public/videos/factory/`；重构全局工业编辑风 CSS 与 8 个组件（新增 `FactoryLineProof`、`FactoryTierStrip`）；全面刷新 `contact.astro`、`llms.txt` 及 A1–A6 共 6 个标杆页；经二次浏览器实机巡检与截图确认通过，双模式构建 0 错误 0 断链 |
+| `T-018` | Phase 2 | 为 `工厂素材/` 文件夹下全部图片与视频建立素材索引文件，描述内容、场景与可用性 | `done` | 2026-12-20 | 已生成 `工厂素材/MEDIA_INDEX.md`（覆盖 3 张图片 + 6 个视频，含分辨率/时长、内容场景、水印/合规提醒及按场景检索） |
 
 ---
 
 ## 3. 最新交接备忘（Next Session Handoff）
 
-- **更新时间**：2026-12-20 10:29
+- **更新时间**：2026-12-20 17:28
 - **当前已完成与已确认**：
-  1. **全站 24 个 Active Hub + 3 款真实无水印产品页已全部完成（`T-008` / `T-009` / `T-014`）**：
-     - 全局升级为**路线 B 明暗交替工程风 + `smartfilm.com` 富媒体节奏**，首页 `/` 及全部 24 个 Active Hub（L1 7 个 + 3 产品页 + 3 B端 + 3 应用 + 3 技术 + 5 博客 Hybrid 专题 Hub）均已上线并支持移动端折叠菜单。
-     - `/for-business/oem-custom-supply/` 严格保持 Gated 锁定（无页面、无 sitemap）。
-     - 已通过本机 **Codex CLI（`gpt-6-luna` / `high`）** 只读独立审查（0 P0），并修复了其指出的 2 项 P1（收紧驾驶视野法规措辞、补齐移动端折叠导航菜单）和 1 项 P2（媒体卡视频增加 `controls` 并尊重 `prefers-reduced-motion`）。
-  2. **双模式构建与在线预览**：
-     - `build:test`（43 页，0 断链，0 sitemap URL，全 `noindex`）与 `build:prod`（27 页，26 sitemap URL，0 测试泄漏，0 断链）全通过。
-     - 已推送至 `https://github.com/gasslerweismandh932-creator/tscdrive-demo`（`main` 分支），自动部署预览：`https://gasslerweismandh932-creator.github.io/tscdrive-demo/`。
-- **下一新会话首要任务（`T-011`）**：
-  - 执行 **Batch 3**：接入首批 Month 1 P0 博客文章（`Day 001`–`Day 030`）、Cloudflare Worker + Turnstile 真实询盘接口，以及正式域名 + Cloudflare Workers Static Assets 生产上线。
+  1. **「去 AI 味」工业编辑风重构 + 「源头产线直供（隐藏价格、询价留邮件）」升级全部完成（`T-018`）**：
+     - 资产治理：`工厂素材/` 已加入 `.gitignore`；9 张 SKU 产品图已彻底裁净粉红边框与未实测 VLT 冲突文字（`public/images/clean-v3/`）；从 `工厂素材/` 安全提取无尘车间单图、珍珠棉防震出厂打包实拍与 4 条无水印产线/通电老化全检短视频（`public/images/factory/` & `public/videos/factory/`，严格剔除第三方厂名图与模糊 CPST 拼图）；替换带烧录字幕的首页 Hero 视频与带笑脸贴纸的施工视频。
+     - 视觉与组件升级：全面去盒化、去 4px 彩色粗边框、去药丸海、去 `GEO`/`CHECK 01` 内部词，采用 1px 极细分割线 + 不对称编辑排版 + 点击加载播放视频封面 + 6px 素色状态点；新增 `FactoryLineProof.astro` 与 `FactoryTierStrip.astro`（全站隐藏公开价格，引导留企业邮箱索取厂价表）；修复 Hero 副标题对比度、`&amp;` 字面量与漏空格 Bug。
+     - 定位边界：采用「源头产线直供（Factory-Direct Supply）」，`/for-business/oem-custom-supply/` 继续保持 **Gated 锁定**。
+     - 二次实机复核与构建校验：`astro check` 0 error/0 warning/0 hint，双模式构建全通过（生产 27 页、26 sitemap URL、1,466 内链 0 断链），浏览器二次截图确认脱胎换骨。
+- **下一优先任务**：
+  - 用户在本机 `http://127.0.0.1:4321/` 刷新复核这 6 个改版后的标杆页；
+  - 确认最终满意后，反向修订 `docs/PAGE_TEMPLATE_STANDARDS.md` 升级为 **v1.0 定稿**（固化去 AI 味工业编辑风 + 源头产线直供规范）；
+  - 按 v1.0 标准批量升级其余 18 个 Active Hub，随后推进 Batch 3（`T-011`）。

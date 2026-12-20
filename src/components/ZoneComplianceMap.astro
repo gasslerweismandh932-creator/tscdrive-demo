@@ -1,0 +1,76 @@
+---
+import { withBase } from '../lib/url';
+
+export interface Props {
+  compact?: boolean;
+  heading?: string;
+}
+
+const {
+  compact = false,
+  heading = 'Vehicle Glass Zone Suitability & Compliance Boundaries',
+} = Astro.props;
+
+const zones = [
+  {
+    dot: 'ed-dot-green',
+    status: 'Priority Application',
+    title: 'Panoramic Sunroofs, Fixed Glass Roofs & Van Partitions',
+    summary:
+      'Fixed overhead glazing and interior cabin partitions avoid door-regulator friction and sit outside primary forward driving sightlines.',
+    recommended: '75 × 150 cm Large-Format Kit or Independent MODEL-D',
+    href: '/applications/sunroof-panoramic-roof/',
+    cta: 'Read Roof & Partition Guide',
+  },
+  {
+    dot: 'ed-dot-amber',
+    status: 'Jurisdiction Dependent',
+    title: 'Rear Side Windows & Rear Windshield (Parked Privacy)',
+    summary:
+      'Commonly specified for rear passenger privacy and parked cabin concealment. Installers must verify local VLT rules and glass curvature before quoting.',
+    recommended: 'Independent Control (MODEL-D) or Synchronous 1-to-4 Kit',
+    href: '/applications/rear-side-privacy-windows/',
+    cta: 'Review Rear Privacy Notes',
+  },
+  {
+    dot: 'ed-dot-red',
+    status: 'Restricted Driving Zone',
+    title: 'Front Windshield & Required Driver-Vision Side Glass',
+    summary:
+      'Do not install on required driver-vision glazing or switch to frosted state while driving without verified local legal compliance, fail-safe evaluation, and certified optical lab data.',
+    recommended: 'Verify target state or national glazing code prior to installation',
+    href: '/blog/legality-vehicle-fitment/',
+    cta: 'Regional Legality Framework',
+  },
+];
+---
+
+<div class:list={['ed-split-block', compact && 'ed-split-compact']}>
+  <div class="ed-split-left">
+    <p class="ed-kicker">GLAZING SUITABILITY</p>
+    <h2>{heading}</h2>
+    <p class="ed-sub">
+      Aftermarket automotive PDLC film is prioritized by mechanical reliability and road-visibility
+      compliance rather than blanket whole-vehicle promises.
+    </p>
+  </div>
+
+  <div class="ed-split-right">
+    <div class="ed-ruled-list">
+      {zones.map((z) => (
+        <article class="ed-ruled-row">
+          <div class="ed-row-meta">
+            <span class="ed-status-inline">
+              <span class:list={['ed-dot', z.dot]}></span>
+              {z.status}
+            </span>
+            <a href={withBase(z.href)} class="ed-text-link">{z.cta}</a>
+          </div>
+          <h3>{z.title}</h3>
+          <p class="ed-row-body">{z.summary}</p>
+          <p class="ed-row-foot"><strong>Typical Pairing:</strong> {z.recommended}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</div>

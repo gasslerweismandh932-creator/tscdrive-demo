@@ -12,9 +12,9 @@ publishedAt: "2026-12-20"
 updatedAt: "2026-12-20"
 canonical: null
 images:
-  - "/images/demo-v2/sync-grey.jpg"
-  - "/images/demo-v2/sync-white.jpg"
-  - "/images/demo-v2/sync-black.jpg"
+  - "/images/clean-v3/sync-grey.jpg"
+  - "/images/clean-v3/sync-white.jpg"
+  - "/images/clean-v3/sync-black.jpg"
   - "/images/demo-v2/size-side-window.jpg"
 variants:
   - id: "PRD-002-2D-WH"

@@ -1,0 +1,89 @@
+---
+import { withBase } from '../lib/url';
+
+export interface Props {
+  title: string;
+  caption: string;
+  img: string;
+  alt?: string;
+  video?: string;
+  kicker?: string;
+  bullets?: string[];
+  aspect?: 'landscape' | 'portrait' | 'square';
+}
+
+const {
+  title,
+  caption,
+  img,
+  alt = title,
+  video,
+  kicker,
+  bullets = [],
+  aspect = 'landscape',
+} = Astro.props;
+---
+
+<figure class:list={['ed-media-item', `ed-aspect-${aspect}`]}>
+  <div class="ed-media-frame" data-click-video-frame={video ? withBase(video) : undefined}>
+    <img
+      src={withBase(img)}
+      alt={alt}
+      loading="lazy"
+      decoding="async"
+      class="ed-media-img"
+    />
+    {video && (
+      <button
+        type="button"
+        class="ed-play-trigger"
+        data-play-btn
+        aria-label={`Play video: ${title}`}
+      >
+        <span class="ed-play-circle" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+            <polygon points="8,5 19,12 8,19" />
+          </svg>
+        </span>
+        <span class="ed-play-label">Play footage</span>
+      </button>
+    )}
+  </div>
+  <figcaption class="ed-media-meta">
+    {kicker && <span class="ed-media-kicker">{kicker}</span>}
+    <h3>{title}</h3>
+    <p class="ed-media-caption">{caption}</p>
+    {bullets.length > 0 && (
+      <ul class="ed-media-bullets">
+        {bullets.map((line) => (
+          <li>{line}</li>
+        ))}
+      </ul>
+    )}
+  </figcaption>
+</figure>
+
+<script>
+  document.querySelectorAll('[data-click-video-frame]').forEach((frame) => {
+    const el = frame as HTMLElement;
+    if (el.dataset.videoBound === '1') return;
+    el.dataset.videoBound = '1';
+    const btn = el.querySelector('[data-play-btn]');
+    const src = el.dataset.clickVideoFrame;
+    if (!btn || !src) return;
+
+    btn.addEventListener('click', () => {
+      const video = document.createElement('video');
+      video.controls = true;
+      video.autoplay = true;
+      video.playsInline = true;
+      video.className = 'ed-media-img';
+      const source = document.createElement('source');
+      source.src = src;
+      source.type = 'video/mp4';
+      video.appendChild(source);
+      el.innerHTML = '';
+      el.appendChild(video);
+    });
+  });
+</script>

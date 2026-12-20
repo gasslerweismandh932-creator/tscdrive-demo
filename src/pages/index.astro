@@ -3,6 +3,91 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ShowcaseEditorialV2 from '../components/ShowcaseEditorialV2.astro';
 import siteData from '../data/site.json';
 import { isProductionBuild } from '../lib/content';
+import {
+  buildCollectionPageSchema,
+  buildFaqSchema,
+  buildOrganizationSchema,
+  buildVideoSchema,
+  buildWebPageSchema,
+  buildWebSiteSchema,
+  wrapGraph,
+} from '../lib/schema';
+
+const homeFaqs = [
+  {
+    q: 'Are the videos and photos on this page real or CGI?',
+    a: 'All product kits, cleanroom line photos, copper busbar fabrication footage, pre-shipment burn-in test racks, and cabin switching videos on this page are real photography and workshop footage—zero 3D renders.',
+  },
+  {
+    q: 'Why are prices hidden on the website, and how do I get factory-direct pricing?',
+    a: 'Public prices are hidden to protect our partner tint shops and distributors. Leave your business email via any quote button with your preferred kit architecture and order tier to receive the current factory-direct price sheet.',
+  },
+  {
+    q: 'What happens to the film when the car is turned off?',
+    a: 'PDLC smart film defaults to its frosted privacy state when unpowered (Power OFF) and turns clear when powered through the dedicated DC 12V to AC 60V controller (Power ON).',
+  },
+  {
+    q: 'Can this be installed on front windshields or front side windows?',
+    a: 'No universal driving-visibility or legality claim is made. TSCDRIVE prioritizes fixed panoramic roofs, rear glazing, luxury van partitions, and parked privacy applications. Always check target jurisdiction glazing regulations before installing on driving-visibility glass.',
+  },
+  {
+    q: 'Why do you recommend dry-fit installation instead of wet tint solution?',
+    a: 'Moisture and soapy slip solutions can compromise the conductive ITO layer and copper busbar edges. Always dry-fit onto thoroughly cleaned, dry glass at 10°C–35°C and seal exposed edges with neutral-cure silicone.',
+  },
+  {
+    q: 'Is the remote battery included in international shipping?',
+    a: 'No. Due to international air-freight safety rules, remotes ship without the CR2032 3V coin battery. Install a standard local CR2032 cell before pairing.',
+  },
+];
+
+const jsonLd = wrapGraph([
+  buildOrganizationSchema(),
+  buildWebSiteSchema(),
+  buildWebPageSchema({
+    title: siteData.defaultTitle,
+    description: siteData.defaultDescription,
+    pathname: '/',
+    imagePath: '/images/demo-v2/hero-car.jpg',
+    dateModified: '2026-12-20',
+  }),
+  buildCollectionPageSchema({
+    name: 'TSCDRIVE Factory-Direct Automotive Smart Film Kit Lineup',
+    description: 'Three zero-overlap aftermarket automotive PDLC smart film kit architectures dispatched directly from production lines.',
+    pathname: '/',
+    items: [
+      {
+        name: 'Independent Control Smart Film Kit (MODEL-D)',
+        urlPath: '/products/independent-control-kit/',
+        description: 'Individual DC 12V to AC 60V controller per window with 10-key multi-channel remote.',
+      },
+      {
+        name: 'Synchronous Control Smart Film Kit (1-to-4)',
+        urlPath: '/products/synchronous-control-kit/',
+        description: 'Centralized 1-to-4 power supply with streamlined 3-key wireless remote.',
+      },
+      {
+        name: 'Large-Format Rear & Panoramic Roof Smart Film Kit (75 × 150 cm)',
+        urlPath: '/products/large-format-rear-roof-kit/',
+        description: 'Single oversized 75 × 150 cm PDLC sheet for panoramic roofs, rear glass, and van partitions.',
+      },
+    ],
+  }),
+  buildVideoSchema({
+    name: 'TSCDRIVE 3-Tone Automotive PDLC Smart Film Live Comparison',
+    description:
+      'Side-by-side comparison of White, Light Black, and Deep Black automotive smart film switching on demo glass.',
+    thumbnailPath: '/images/demo-v2/poster-3tone.jpg',
+    contentPath: '/videos/demo-v2/demo-3tone-compare.mp4',
+  }),
+  buildVideoSchema({
+    name: 'TSCDRIVE Pre-Shipment Burn-In & Voltage QC Bench Test',
+    description:
+      'Unwatermarked workshop footage showing powered burn-in and voltage monitoring of automotive PDLC smart film sheets prior to dispatch.',
+    thumbnailPath: '/images/factory/poster-qc-burnin-test.jpg',
+    contentPath: '/videos/factory/qc-burnin-test.mp4',
+  }),
+  buildFaqSchema(homeFaqs, '/'),
+]);
 ---
 
 <BaseLayout
@@ -10,6 +95,9 @@ import { isProductionBuild } from '../lib/content';
   description={siteData.defaultDescription}
   pathname="/"
   indexable={isProductionBuild()}
+  ogImage="/images/demo-v2/hero-car.jpg"
+  ogImageAlt="TSCDRIVE factory-direct aftermarket automotive PDLC smart film"
+  jsonLd={jsonLd}
 >
   <ShowcaseEditorialV2 standalone={false} />
 </BaseLayout>

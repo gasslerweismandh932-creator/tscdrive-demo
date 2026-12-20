@@ -1,6 +1,423 @@
 ---
-import HubPageShell from '../components/HubPageShell.astro';
-import { HUBS } from '../data/hubs';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AnswerCapsule from '../components/AnswerCapsule.astro';
+import EvidenceMediaCard from '../components/EvidenceMediaCard.astro';
+import StructuredFaq from '../components/StructuredFaq.astro';
+import ContextualCta from '../components/ContextualCta.astro';
+import siteData from '../data/site.json';
+import { isProductionBuild } from '../lib/content';
+import { withBase } from '../lib/url';
+import {
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildHowToSchema,
+  buildOrganizationSchema,
+  buildVideoSchema,
+  buildWebPageSchema,
+  buildWebSiteSchema,
+  wrapGraph,
+} from '../lib/schema';
+
+const pathname = '/installation/';
+const pageTitle = `Smart Tint Installation & Dry-Fit Electrical Guide | ${siteData.brandName}`;
+const pageDesc =
+  'Factory-direct engineering SOP for automotive PDLC smart tint installation: dry-fit prep (10°C–35°C), 2–3 mm neutral silicone sealing, DC 12V to AC 60V wiring safety, CR2032 pairing, and diagnostics.';
+
+const installSteps = [
+  {
+    name: 'Measure Glass & Deep-Clean Dry Surface',
+    text: 'Measure the interior clear glass opening and verify dimensions against your kit sheet (50 × 100 cm or 75 × 150 cm). Clean the interior glass thoroughly until dust-free and 100% bone dry inside a 10°C–35°C bay.',
+  },
+  {
+    name: 'Pre-Trim Non-Busbar Edges with 2–3 mm Clearance',
+    text: 'Test-fit the 0.45 mm film before removing the release liner. Trim only non-busbar edges, maintaining a 2–3 mm perimeter clearance from window gaskets or frit edges so moisture cannot wick into the ITO layer.',
+  },
+  {
+    name: 'Dry-Fit Application (Zero Soapy Water)',
+    text: 'Peel back the adhesive liner gradually and squeegee the film onto dry glass with steady, overlapping strokes. Never spray soapy slip solution—water trapped near conductive edges causes shorting or edge delamination.',
+  },
+  {
+    name: 'Seal Exposed Edges with Neutral-Cure Silicone',
+    text: 'Apply a clean, thin bead of neutral-cure (non-acidic) silicone sealant along vulnerable perimeter edges and near the busbar transition. Avoid acidic acetoxy sealants that corrode conductive ITO coatings.',
+  },
+  {
+    name: 'Wire DC 12V Fused Input & Insulate AC 60V Output',
+    text: 'Mount the controller box away from heat or water intrusion. Connect controller input to a fused switched DC 12V circuit (rated DC 10V–18V), route the AC 60V output cleanly to the copper busbar leads, and insulate all junctions.',
+  },
+  {
+    name: 'Insert Local CR2032 Battery, Pair Remote & Final Bench Test',
+    text: 'Install a locally sourced CR2032 3V coin battery into the 10-key or 3-key wireless remote, complete pairing per the kit instructions, and cycle Power ON (clear) and Power OFF (frosted) multiple times before reassembling trim.',
+  },
+];
+
+const faqs = [
+  {
+    q: 'Can automotive PDLC smart film be installed as a DIY weekend project?',
+    a: 'Only for experienced automotive DIYers comfortable with both dry-fit film handling and fused DC 12V / insulated AC 60V interior wiring. Because mistakes with soapy water, busbar cutting, or acidic sealant permanently damage the film, TSCDRIVE recommends professional tint and automotive electrical shops for most builds.',
+  },
+  {
+    q: 'Why is soapy slip solution strictly forbidden on PDLC smart tint?',
+    a: 'Unlike passive polyester solar tint, PDLC film contains conductive ITO layers and a copper busbar carrying AC 60V. Moisture introduced during wet installation can migrate into the edges, cause electrical shorts, and create irreversible clouding or delamination.',
+  },
+  {
+    q: 'What sealant should installers use around smart film edges?',
+    a: 'Use neutral-cure (alkali/oxime neutral) silicone only. Standard acidic (acetoxy) household silicone releases acetic acid while curing, which attacks the conductive ITO layer and copper busbar.',
+  },
+  {
+    q: 'My remote does not trigger the film right out of the box—is the kit defective?',
+    a: 'First check the battery compartment. International air-freight rules require removing the CR2032 3V coin cell prior to shipping. Install a fresh CR2032 battery, confirm DC 12V power reaches the controller, and re-run remote pairing.',
+  },
+  {
+    q: 'How long does a smart film installation take in a professional shop?',
+    a: 'Exact bay hours depend on vehicle trim complexity, glass curvature, number of panes, and whether you install a centralized 1-to-4 Synchronous Kit or per-window MODEL-D Independent Control boxes. TSCDRIVE does not publish fixed universal labor-hour guarantees.',
+  },
+  {
+    q: 'Should installers apply smart film to front windshields or front driver-side glass?',
+    a: 'No universal driving-visibility or legality claim is made. Prioritize fixed panoramic roofs, VIP van partitions, and parked rear privacy, and verify local state or national glazing regulations before quoting any driver-vision glass.',
+  },
+];
+
+const jsonLd = wrapGraph([
+  buildOrganizationSchema(),
+  buildWebSiteSchema(),
+  buildWebPageSchema({
+    title: pageTitle,
+    description: pageDesc,
+    pathname,
+    imagePath: '/images/demo-v2/poster-install-dryfit.jpg',
+    dateModified: '2026-12-20',
+  }),
+  buildBreadcrumbSchema([{ label: 'Home', href: '/' }, { label: 'Installation' }], pathname),
+  buildHowToSchema({
+    name: 'How to Dry-Fit and Wire Automotive PDLC Smart Film (DC 12V to AC 60V)',
+    description: pageDesc,
+    pathname,
+    tools: [
+      'Precision trim blade & measuring tape',
+      'Hard tint squeegee & lint-free dry wipes',
+      'Automotive trim removal tools & multimeter',
+    ],
+    supplies: [
+      'TSCDRIVE 0.45 mm PDLC smart film kit',
+      'Neutral-cure (non-acidic) silicone sealant',
+      'CR2032 3V coin cell battery (sourced locally)',
+      'Automotive fuse tap & electrical insulation tape/heat-shrink',
+    ],
+    steps: installSteps,
+  }),
+  buildVideoSchema({
+    name: 'Automotive PDLC Smart Film Full Dry-Fit Installation Demo',
+    description: 'Real workshop footage showing dry-fit glass prep and application without soapy slip solution.',
+    thumbnailPath: '/images/demo-v2/poster-install-dryfit.jpg',
+    contentPath: '/videos/demo-v2/install-dryfit-full.mp4',
+  }),
+  buildVideoSchema({
+    name: 'Copper Busbar Electrode Bonding & Protection Reference',
+    description: 'Unwatermarked production-line footage showing conductive copper foil busbar fabrication along the PDLC film edge.',
+    thumbnailPath: '/images/factory/poster-qc-copper-busbar.jpg',
+    contentPath: '/videos/factory/qc-copper-busbar.mp4',
+  }),
+  buildVideoSchema({
+    name: 'Measuring & Bench Trimming Automotive PDLC Smart Film',
+    description: 'Real shop preparation showing accurate measuring and trimming before dry-fit installation.',
+    thumbnailPath: '/images/demo-v2/poster-reel-04.jpg',
+    contentPath: '/videos/demo-v2/reel-04-cutting-install.mp4',
+  }),
+  buildFaqSchema(faqs, pathname),
+]);
 ---
 
-<HubPageShell hub={HUBS['installation']} />
+<BaseLayout
+  title={pageTitle}
+  description={pageDesc}
+  pathname={pathname}
+  indexable={isProductionBuild()}
+  ogImage="/images/demo-v2/poster-install-dryfit.jpg"
+  ogImageAlt="Workshop dry-fit installation of automotive PDLC smart film"
+  jsonLd={jsonLd}
+>
+  <!-- S1: Dark Workshop Hero -->
+  <section class="hub-hero">
+    <div class="hub-hero-bg" aria-hidden="true">
+      <img src={withBase('/images/demo-v2/poster-install-dryfit.jpg')} alt="" />
+      <div class="hub-hero-scrim"></div>
+    </div>
+
+    <div class="container hub-hero-inner">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href={withBase('/')}>Home</a>
+        <span>/</span>
+        <span aria-current="page">Installation</span>
+      </nav>
+
+      <p class="ed-kicker ed-kicker-dark">ENGINEERING SOP · SMART TINT INSTALLATION</p>
+      <h1>Automotive Smart Tint Dry-Fit Installation &amp; Electrical Guide</h1>
+      <p class="lead">
+        Production-line technical guide for tint technicians and automotive electrical installers—covering
+        dry-fit application, neutral silicone edge sealing, DC 12V to AC 60V safety, and bench diagnostics.
+      </p>
+
+      <div class="ed-hero-specs">
+        <span>Dry-Fit Only · Zero Soapy Water</span>
+        <span>Bay Temp: 10°C–35°C</span>
+        <span>2–3 mm Perimeter Gap</span>
+        <span>DC 12V Input to AC 60V Output</span>
+      </div>
+
+      <div class="actions">
+        <a class="btn btn-primary" href="#step-by-step">Read 6-Step SOP</a>
+        <a class="btn btn-glass" href="#workshop-videos">Workshop Footage</a>
+        <a class="btn btn-glass" href="#troubleshooting">Diagnostics Table</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- S2: Paper — Specification Brief + Pro Shop vs DIY Ruled Assessment -->
+  <section class="section surface-paper">
+    <div class="container">
+      <div style="margin-bottom: 3rem;">
+        <AnswerCapsule
+          eyebrow="INSTALLATION SUMMARY"
+          heading="How aftermarket automotive PDLC smart tint is installed"
+          answer="Automotive PDLC smart film is installed completely dry onto clean interior glass at 10°C–35°C—never with soapy water—leaving a 2–3 mm edge clearance sealed with neutral-cure silicone. The pre-attached copper busbar connects to a dedicated DC 12V-to-AC 60V controller box paired with a wireless remote requiring a locally sourced CR2032 3V coin battery."
+          verifiedDate="2026-12-20"
+          scope="SOP aligned with physical sample kit manuals, busbar fabrication practices, and real workshop installation footage."
+          tags={[
+            { label: 'Film Stack', value: '0.45 mm Dry-Fit Self-Adhesive PDLC' },
+            { label: 'Edge Sealant', value: 'Neutral-Cure Silicone Only' },
+            { label: 'Remote Power', value: 'CR2032 3V (Not Included in Air-Freight)' },
+          ]}
+        />
+      </div>
+
+      <p class="ed-kicker">PRO SHOP VS. DIY SMART TINT</p>
+      <h2 style="margin-bottom: 1.5rem;">Honest assessment: Professional studio vs. first-time DIY</h2>
+      <div class="ed-dual-ruled">
+        <div class="ed-dual-col">
+          <span class="ed-status-inline"><span class="ed-dot ed-dot-green"></span>Recommended Path</span>
+          <h3>Tint, PPF &amp; Auto-Electrical Studios</h3>
+          <ul class="ed-clean-list">
+            <li>Dust-controlled indoor bay maintained steadily within 10°C–35°C.</li>
+            <li>Experienced trim removal for concealed headliner, pillar, or door-panel wire routing.</li>
+            <li>Multimeter verification of fused switched DC 12V feeds and insulated AC 60V output.</li>
+            <li>Controlled dry-fit squeegee technique without creasing the 0.45 mm PET/ITO stack.</li>
+          </ul>
+        </div>
+        <div class="ed-dual-col">
+          <span class="ed-status-inline"><span class="ed-dot ed-dot-amber"></span>Common DIY Risks</span>
+          <h3>What Trips Up First-Time DIY Builds</h3>
+          <ul class="ed-clean-list">
+            <li>Spraying soapy water out of traditional tint habit—permanently ruins the conductive busbar.</li>
+            <li>Accidentally trimming across the copper busbar edge or stressing the soldered lead tab.</li>
+            <li>Using hardware-store acidic acetoxy silicone that corrodes the ITO edge over time.</li>
+            <li>Leaving AC 60V connectors uninsulated inside damp door cavities.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S3: White — 3 Clean Workshop & Production Videos (Click-to-Play, Zero Emoji Stickers) -->
+  <section class="section surface-white" id="workshop-videos">
+    <div class="container">
+      <p class="ed-kicker">REAL WORKSHOP &amp; LINE FOOTAGE · ZERO CGI</p>
+      <h2 style="margin-bottom: 1.75rem;">Dry-fit application, busbar handling &amp; bench trimming</h2>
+      <div class="grid grid-3" style="gap: 1.75rem;">
+        <EvidenceMediaCard
+          kicker="01 / Dry-Fit Application"
+          title="Full Dry-Fit Glass Application"
+          caption="Complete workshop pass demonstrating bone-dry glass alignment and bubble-free squeegee control."
+          img="/images/demo-v2/poster-install-dryfit.jpg"
+          video="/videos/demo-v2/install-dryfit-full.mp4"
+          bullets={[
+            'Zero slip solution—interior glass must be completely dry and lint-free.',
+            'Maintain 10°C–35°C bay temperature for predictable adhesive tack.',
+            'Leave 2–3 mm clearance around the glass perimeter.',
+          ]}
+        />
+        <EvidenceMediaCard
+          kicker="02 / Busbar Fabrication"
+          title="Copper Busbar & Edge Protection"
+          caption="Cleanroom electrode bonding footage showing why the copper busbar edge must never be cut or wetted."
+          img="/images/factory/poster-qc-copper-busbar.jpg"
+          video="/videos/factory/qc-copper-busbar.mp4"
+          bullets={[
+            'Copper foil busbar carries AC 60V evenly across the ITO layer.',
+            'Trim only non-busbar sides and keep moisture completely away from leads.',
+            'Seal vulnerable edges exclusively with neutral-cure silicone.',
+          ]}
+        />
+        <EvidenceMediaCard
+          kicker="03 / Bench Preparation"
+          title="Measuring & Trimming Full-Size Film"
+          caption="Pre-measuring and cutting full-size smart film sheets cleanly before entering the vehicle cabin."
+          img="/images/demo-v2/poster-reel-04.jpg"
+          video="/videos/demo-v2/reel-04-cutting-install.mp4"
+          bullets={[
+            'Verify sheet sizes: 50 × 100 cm (19.69 × 39.37 in) or 75 × 150 cm.',
+            'Bench-test switching on 12V before peeling the full adhesive liner.',
+            'Inspect pre-shipment burn-in continuity before panel reassembly.',
+          ]}
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- S4: Paper — Asymmetric 6-Step Engineering Timeline + Minimalist Technical Schematic -->
+  <section class="section surface-paper" id="step-by-step">
+    <div class="container">
+      <div class="ed-split-block" style="margin-bottom: 3rem;">
+        <div class="ed-split-left">
+          <p class="ed-kicker">STANDARD OPERATING PROCEDURE</p>
+          <h2>Six-step dry-fit &amp; electrical workflow</h2>
+          <p class="ed-sub">
+            Follow each sequence in order to protect the conductive ITO layer, maintain clean
+            electrical isolation, and verify switching before closing interior trim.
+          </p>
+        </div>
+
+        <div class="ed-split-right">
+          <div class="ed-timeline">
+            {installSteps.map((step, idx) => (
+              <article class="ed-timeline-row" id={`step-${idx + 1}`}>
+                <span class="ed-step-index">0{idx + 1}</span>
+                <div>
+                  <h3>{step.name}</h3>
+                  <p>{step.text}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div class="diagram-card">
+        <p class="ed-kicker ed-kicker-dark" style="margin-bottom: 0.35rem;">ELECTRICAL SCHEMATIC</p>
+        <h3 style="margin: 0 0 1.4rem; color: #ffffff; font-weight: 600;">
+          DC 12V Vehicle Supply → Dedicated Drive Controller → AC 60V PDLC Smart Film
+        </h3>
+        <svg viewBox="0 0 960 205" role="img" aria-label="Technical schematic from fused DC 12V vehicle supply to dedicated controller box to AC 60V insulated copper busbar and PDLC film, paired with CR2032 wireless remote">
+          <defs>
+            <marker id="arrowLine" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8" />
+            </marker>
+          </defs>
+          <rect x="16" y="28" width="196" height="114" rx="2" fill="#131720" stroke="#334155" stroke-width="1" />
+          <text x="32" y="56" fill="#94a3b8" font-size="10" font-family="monospace">01 / INPUT</text>
+          <text x="32" y="84" fill="#ffffff" font-size="15" font-weight="700">Vehicle DC 12V</text>
+          <text x="32" y="106" fill="#9ba6b8" font-size="11">Fused Switched ACC</text>
+          <text x="32" y="124" fill="#9ba6b8" font-size="11">Rated DC 10V–18V</text>
+
+          <line x1="212" y1="85" x2="274" y2="85" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrowLine)" />
+
+          <rect x="282" y="20" width="228" height="130" rx="2" fill="#131720" stroke="#2189f5" stroke-width="1.5" />
+          <text x="298" y="48" fill="#60b3ff" font-size="10" font-family="monospace">02 / CONTROLLER</text>
+          <text x="298" y="76" fill="#ffffff" font-size="15" font-weight="700">DC 12V → AC 60V Box</text>
+          <text x="298" y="99" fill="#cbd5e1" font-size="11">MODEL-D: 1 Box / Window</text>
+          <text x="298" y="117" fill="#cbd5e1" font-size="11">Sync Kit: 1-to-4 Central Box</text>
+          <text x="298" y="135" fill="#94a3b8" font-size="10.5">Mount in dry interior cavity</text>
+
+          <line x1="510" y1="85" x2="572" y2="85" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrowLine)" />
+          <text x="541" y="74" fill="#cbd5e1" font-size="10" font-family="monospace" text-anchor="middle">AC 60V</text>
+
+          <rect x="580" y="28" width="176" height="114" rx="2" fill="#131720" stroke="#334155" stroke-width="1" />
+          <text x="596" y="56" fill="#94a3b8" font-size="10" font-family="monospace">03 / BUSBAR</text>
+          <text x="596" y="84" fill="#ffffff" font-size="15" font-weight="700">Copper Electrode</text>
+          <text x="596" y="106" fill="#9ba6b8" font-size="11">Zero Water Exposure</text>
+          <text x="596" y="124" fill="#9ba6b8" font-size="11">Neutral Silicone Seal</text>
+
+          <line x1="756" y1="85" x2="800" y2="85" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrowLine)" />
+
+          <rect x="808" y="28" width="136" height="114" rx="2" fill="#131720" stroke="#334155" stroke-width="1" />
+          <text x="824" y="56" fill="#94a3b8" font-size="10" font-family="monospace">04 / FILM</text>
+          <text x="824" y="84" fill="#ffffff" font-size="15" font-weight="700">0.45 mm PDLC</text>
+          <text x="824" y="106" fill="#cbd5e1" font-size="11">Power ON = Clear</text>
+          <text x="824" y="124" fill="#cbd5e1" font-size="11">Power OFF = Frosted</text>
+
+          <line x1="396" y1="150" x2="396" y2="172" stroke="#475569" stroke-width="1" stroke-dasharray="3,3" />
+          <text x="396" y="190" fill="#cbd5e1" font-size="11" font-family="monospace" text-anchor="middle">
+            RF Wireless Remote · Local CR2032 3V Coin Cell Required
+          </text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- S5: White — Diagnostics Matrix -->
+  <section class="section surface-white" id="troubleshooting">
+    <div class="container">
+      <p class="ed-kicker">BENCH DIAGNOSTICS</p>
+      <h2>Common installation issues &amp; safe corrective steps</h2>
+      <div class="table-wrap ed-table" style="margin-top: 1.25rem;">
+        <table>
+          <thead>
+            <tr>
+              <th>Observed Symptom</th>
+              <th>Most Likely Root Cause</th>
+              <th>Safe Diagnostic &amp; Corrective Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Remote presses do nothing out of the box</strong></td>
+              <td>Missing <code>CR2032</code> coin battery (removed for air-freight) or unpaired remote</td>
+              <td>Install a fresh local CR2032 3V battery (check polarity), verify DC 12V reaches controller, then pair remote.</td>
+            </tr>
+            <tr>
+              <td><strong>Film stays frosted when commanded ON</strong></td>
+              <td>No DC 12V input, blown inline fuse, or loose AC 60V busbar connector</td>
+              <td>Disconnect power before inspecting connectors; verify fused DC 12V input with a multimeter and confirm intact busbar continuity.</td>
+            </tr>
+            <tr>
+              <td><strong>Cloudy or delaminating perimeter edge</strong></td>
+              <td>Accidental soapy slip solution used during install, or acidic acetoxy silicone</td>
+              <td>Never spray water on PDLC film; ensure 2–3 mm gap and switch exclusively to neutral-cure silicone sealant.</td>
+            </tr>
+            <tr>
+              <td><strong>One window fails on MODEL-D 4-door kit</strong></td>
+              <td>Isolated channel wiring or unpaired single channel on 10-key remote</td>
+              <td>Because MODEL-D uses independent per-window boxes, swap-test the suspect controller on a known-good channel to isolate box vs. wiring.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="actions" style="margin-top: 2rem;">
+        <a class="btn btn-secondary" href={withBase('/technology/how-pdlc-smart-film-works/')}>How PDLC Smart Film Works</a>
+        <a class="btn btn-secondary" href={withBase('/blog/installation-wiring/')}>Installation &amp; Wiring Guides</a>
+        <a class="btn btn-secondary" href={withBase('/products/')}>Compare All 3 Kit Systems</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- S6: Paper — Safety Notice + Editorial FAQ -->
+  <section class="section surface-paper">
+    <div class="container">
+      <div class="ed-notice-line" style="margin-bottom: 2.75rem;">
+        <strong>Electrical &amp; Road-Safety Boundary:</strong> Always disconnect vehicle power before
+        handling AC 60V output leads and insulate every conductive terminal. TSCDRIVE prioritizes
+        fixed panoramic roofs, interior van partitions, and parked rear privacy; verify local
+        jurisdiction laws before applying any aftermarket film to required driver-vision glazing.
+      </div>
+
+      <StructuredFaq
+        faqs={faqs}
+        eyebrow="INSTALLATION & WIRING FAQ"
+        heading="Technical answers for shop installers"
+      />
+    </div>
+  </section>
+
+  <!-- S7: Dark — Technical & Sample Email CTA -->
+  <ContextualCta
+    eyebrow="TECHNICAL DOCUMENTATION & BENCH SAMPLES"
+    heading="Leave your email for wiring specs or a sample evaluation quote"
+    lead="Tell us your target glazing zone and kit architecture—we email full technical support notes alongside factory-direct sample pricing."
+    primaryLabel="Request Support & Sample Quote"
+    intent="technical"
+    tier="sample-1-kit"
+    source={pathname}
+    secondaryLabel="View Installer Program"
+    secondaryHref="/for-business/installer-program/"
+  />
+</BaseLayout>

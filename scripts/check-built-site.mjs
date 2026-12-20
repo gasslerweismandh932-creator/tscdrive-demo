@@ -64,12 +64,17 @@ for (const file of htmlFiles) {
   const rel = path.relative(distDir, file).replaceAll('\\', '/');
   const html = fs.readFileSync(file, 'utf8');
   const is404 = rel === '404.html' || rel === '404/index.html';
+  const isDemoRoute = rel.startsWith('demo/');
 
   const titleMatch = html.match(/<title>([\s\S]*?)<\/title>/i);
   const descMatch = html.match(/<meta\s+name="description"\s+content="([^"]*)"/i);
   const robotsMatch = html.match(/<meta\s+name="robots"\s+content="([^"]*)"/i);
   const canonicalMatch = html.match(/<link\s+rel="canonical"\s+href="([^"]*)"/i);
+  const ogImageMatch = html.match(/<meta\s+property="og:image"\s+content="([^"]*)"/i);
   const h1Matches = html.match(/<h1\b[^>]*>[\s\S]*?<\/h1>/gi) || [];
+  const jsonLdMatches = [
+    ...html.matchAll(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/gi),
+  ];
 
   if (!titleMatch || !titleMatch[1].trim()) {
     errors.push(`${rel}: missing or empty <title>`);
@@ -84,6 +89,28 @@ for (const file of htmlFiles) {
     errors.push(`${rel}: missing canonical link`);
   } else if (/localhost|127\.0\.0\.1/i.test(canonicalMatch[1])) {
     errors.push(`${rel}: canonical points to localhost (${canonicalMatch[1]})`);
+  }
+  if (!is404 && !isDemoRoute && (!ogImageMatch || !ogImageMatch[1].trim())) {
+    errors.push(`${rel}: missing og:image meta tag`);
+  }
+  if (!is404 && !isDemoRoute) {
+    if (jsonLdMatches.length === 0) {
+      errors.push(`${rel}: missing application/ld+json structured data`);
+    } else {
+      for (const jm of jsonLdMatches) {
+        try {
+          JSON.parse(jm[1]);
+        } catch {
+          errors.push(`${rel}: invalid JSON-LD syntax`);
+        }
+      }
+    }
+  }
+  if (/no impact on normal driving/i.test(html)) {
+    errors.push(`${rel}: contains prohibited compliance phrase "no impact on normal driving"`);
+  }
+  if (/\/for-business\/oem-custom-supply\b/i.test(rel)) {
+    errors.push(`${rel}: gated OEM route must not be generated`);
   }
 
   if (!robotsMatch) {
@@ -155,6 +182,20 @@ if (!fs.existsSync(sitemapPath)) {
     if (/\/test-/i.test(url)) {
       errors.push(`sitemap.xml contains test URL: ${url}`);
     }
+    if (/\/for-business\/oem-custom-supply/i.test(url)) {
+      errors.push(`sitemap.xml contains gated OEM URL: ${url}`);
+    }
+  }
+}
+
+// Check llms.txt
+const llmsPath = path.join(distDir, 'llms.txt');
+if (!fs.existsSync(llmsPath)) {
+  errors.push('dist/llms.txt is missing');
+} else {
+  const llmsTxt = fs.readFileSync(llmsPath, 'utf8');
+  if (/oem-custom-supply/i.test(llmsTxt)) {
+    errors.push('llms.txt must not list gated OEM route');
   }
 }
 

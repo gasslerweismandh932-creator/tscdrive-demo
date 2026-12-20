@@ -1,0 +1,51 @@
+---
+export interface CapsuleTag {
+  label: string;
+  value: string;
+}
+
+export interface Props {
+  eyebrow?: string;
+  heading?: string;
+  answer: string;
+  verifiedDate?: string;
+  scope?: string;
+  tags?: CapsuleTag[];
+}
+
+const {
+  eyebrow = 'SPECIFICATION BRIEF',
+  heading,
+  answer,
+  verifiedDate = '2026-12-20',
+  scope,
+  tags = [],
+} = Astro.props;
+---
+
+<aside class="ed-brief" data-geo-capsule aria-label={heading ?? eyebrow}>
+  <div class="ed-brief-main">
+    <div class="ed-brief-meta">
+      <span class="ed-kicker">{eyebrow}</span>
+      <span class="ed-mono-note">Verified {verifiedDate}</span>
+    </div>
+    {heading && <h2 class="ed-brief-title">{heading}</h2>}
+    <p class="ed-brief-body">{answer}</p>
+    {tags.length > 0 && (
+      <dl class="ed-fact-strip">
+        {tags.map((item) => (
+          <div class="ed-fact-cell">
+            <dt>{item.label}</dt>
+            <dd>{item.value}</dd>
+          </div>
+        ))}
+      </dl>
+    )}
+    {scope && <p class="ed-brief-scope">{scope}</p>}
+  </div>
+  {Astro.slots.has('side') && (
+    <div class="ed-brief-side">
+      <slot name="side" />
+    </div>
+  )}
+</aside>

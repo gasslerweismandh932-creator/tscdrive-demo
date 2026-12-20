@@ -12,9 +12,9 @@ publishedAt: "2026-12-20"
 updatedAt: "2026-12-20"
 canonical: null
 images:
-  - "/images/demo-v2/rear-grey.jpg"
-  - "/images/demo-v2/rear-white.jpg"
-  - "/images/demo-v2/rear-black.jpg"
+  - "/images/clean-v3/rear-grey.jpg"
+  - "/images/clean-v3/rear-white.jpg"
+  - "/images/clean-v3/rear-black.jpg"
   - "/images/demo-v2/real-busbar.jpg"
 variants:
   - id: "PRD-003-1P-WH"

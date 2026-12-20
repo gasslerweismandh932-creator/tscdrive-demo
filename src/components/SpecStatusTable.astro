@@ -1,0 +1,73 @@
+---
+export interface SpecItem {
+  label: string;
+  value: string | null;
+  unit?: string | null;
+  verified: boolean;
+  note?: string | null;
+}
+
+export interface Props {
+  specs: SpecItem[];
+  eyebrow?: string;
+  heading?: string;
+  intro?: string;
+}
+
+const {
+  specs,
+  eyebrow = 'SPECIFICATION LEDGER',
+  heading = 'Technical Specifications & Verification Status',
+  intro = 'Hardware dimensions, thickness, and electrical architecture are confirmed on physical kit samples. Optical VLT, haze, and solar rejection values remain pending controlled laboratory measurement.',
+} = Astro.props;
+
+const verifiedCount = specs.filter((s) => s.verified).length;
+const pendingCount = specs.length - verifiedCount;
+---
+
+<div class="ed-spec-ledger">
+  <div class="ed-ledger-head">
+    <div>
+      <p class="ed-kicker">{eyebrow}</p>
+      <h2>{heading}</h2>
+      {intro && <p class="ed-sub">{intro}</p>}
+    </div>
+    <p class="ed-ledger-counts">
+      <span class="ed-dot ed-dot-green"></span>{verifiedCount} Verified
+      <span class="ed-sep">/</span>
+      <span class="ed-dot ed-dot-amber"></span>{pendingCount} Pending Lab Test
+    </p>
+  </div>
+
+  <div class="table-wrap ed-table">
+    <table>
+      <thead>
+        <tr>
+          <th>Parameter</th>
+          <th>Recorded Value</th>
+          <th>Status</th>
+          <th>Engineering Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        {specs.map((spec) => (
+          <tr>
+            <td><strong>{spec.label}</strong></td>
+            <td class="ed-mono-cell">
+              {spec.value !== null
+                ? `${spec.value}${spec.unit ? ` ${spec.unit}` : ''}`
+                : 'Pending measurement'}
+            </td>
+            <td class="nowrap">
+              <span class="ed-status-inline">
+                <span class:list={['ed-dot', spec.verified ? 'ed-dot-green' : 'ed-dot-amber']}></span>
+                {spec.verified ? 'Verified' : 'Pending'}
+              </span>
+            </td>
+            <td>{spec.note ?? '—'}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</div>

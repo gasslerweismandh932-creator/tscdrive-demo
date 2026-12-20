@@ -1,6 +1,443 @@
 ---
-import HubPageShell from '../../components/HubPageShell.astro';
-import { HUBS } from '../../data/hubs';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AnswerCapsule from '../../components/AnswerCapsule.astro';
+import EvidenceMediaCard from '../../components/EvidenceMediaCard.astro';
+import FactoryTierStrip from '../../components/FactoryTierStrip.astro';
+import StructuredFaq from '../../components/StructuredFaq.astro';
+import ContextualCta from '../../components/ContextualCta.astro';
+import siteData from '../../data/site.json';
+import { getVisibleBlogPosts, isProductionBuild } from '../../lib/content';
+import { withBase } from '../../lib/url';
+import {
+  buildBreadcrumbSchema,
+  buildCollectionPageSchema,
+  buildFaqSchema,
+  buildOrganizationSchema,
+  buildWebPageSchema,
+  buildWebSiteSchema,
+  wrapGraph,
+} from '../../lib/schema';
+
+const pathname = '/blog/cost-buying-guides/';
+const pageTitle = `Smart Tint Cost & Factory-Direct Buying Guide | ${siteData.brandName}`;
+const pageDesc =
+  'Transparent breakdown of what drives automotive smart tint cost: controller architecture (MODEL-D vs. 1-to-4 vs. 75×150 cm), glazing area, dry-fit wiring labor, and factory-direct email quoting.';
+
+const allVisiblePosts = await getVisibleBlogPosts();
+const clusterPosts = allVisiblePosts.filter((p) =>
+  /cost|buying|price|roi|comparison/i.test(`${p.data.category} ${p.data.slug} ${p.data.tags.join(' ')}`)
+);
+
+const upcomingTopics = [
+  {
+    kicker: 'Month 1 Schedule',
+    title: 'Panoramic Roof vs. Multi-Door Smart Tint Budget Breakdown',
+    desc: 'Why single-zone 75 × 150 cm overhead builds carry simpler labor and lower electrical complexity than 4-door independent builds.',
+  },
+  {
+    kicker: 'Month 1 Schedule',
+    title: 'Independent MODEL-D vs. 1-to-4 Synchronous Kit: Cost & Labor Trade-Offs',
+    desc: 'Comparing controller hardware count, bay routing hours, and customer perceived value for tint shops.',
+  },
+  {
+    kicker: 'Month 1 Schedule',
+    title: 'Aftermarket PDLC Smart Film vs. OEM SPD Smart Glass Pricing Logic',
+    desc: 'Why factory switchable panoramic roofs cost thousands at vehicle purchase versus aftermarket dry-fit retrofit kits.',
+  },
+];
+
+const faqs = [
+  {
+    q: 'Why does automotive smart tint cost more than traditional ceramic window tint?',
+    a: 'Traditional ceramic tint is a passive optical film applied wet with no electrical hardware. Automotive PDLC smart film is an active 0.45 mm optoelectronic stack (PET/ITO/PDLC) requiring dedicated DC 12V-to-AC 60V drive controllers, wireless remotes, dry-fit handling, neutral silicone edge sealing, and automotive electrical wiring labor.',
+  },
+  {
+    q: 'Why are prices hidden on TSCDRIVE, and how is factory-direct pricing different?',
+    a: 'Public prices are withheld to protect partner tint shops and distributors. Buying factory-direct removes regional reseller and retail-brand markups; leave your email with your target kit and order volume to receive the direct-from-line price sheet.',
+  },
+  {
+    q: 'Which TSCDRIVE kit is the lowest-complexity entry point for a first project?',
+    a: 'For fixed glass roofs, rear windshields, or van partitions, the single-sheet 75 × 150 cm Large-Format Kit uses one controller and avoids door-jamb wiring. For 2-door or 4-door builds, the centralized 1-to-4 Synchronous Kit requires fewer controller boxes than per-window MODEL-D Independent Control.',
+  },
+  {
+    q: 'Are there hidden consumable costs shops should factor into quotes?',
+    a: 'Yes—factor in neutral-cure silicone edge sealant, automotive fuse taps and wire looms, clean dry-fit prep consumables, and locally sourced CR2032 3V coin cells (remotes ship without batteries per air-freight rules).',
+  },
+  {
+    q: 'Does choosing White, Light Black, or Deep Black change installation complexity?',
+    a: 'All three tones share the same 0.45 mm dry-fit installation process and DC 12V to AC 60V drive architecture. Buyers should verify tone preference with physical sample swatches rather than relying on screen photos or unverified VLT claims.',
+  },
+  {
+    q: 'How can tint shops get wholesale or multi-kit factory pricing?',
+    a: 'Select your order tier below and leave your business email via the TSCDRIVE quote desk with your preferred kit lineup and destination country.',
+  },
+];
+
+const jsonLd = wrapGraph([
+  buildOrganizationSchema(),
+  buildWebSiteSchema(),
+  buildWebPageSchema({
+    title: pageTitle,
+    description: pageDesc,
+    pathname,
+    imagePath: '/images/factory/dispatch-shockproof-kits.jpg',
+    dateModified: '2026-12-20',
+  }),
+  buildBreadcrumbSchema(
+    [
+      { label: 'Home', href: '/' },
+      { label: 'Blog', href: '/blog/' },
+      { label: 'Cost & Buying Guides' },
+    ],
+    pathname
+  ),
+  buildCollectionPageSchema({
+    name: 'Automotive Smart Tint Cost & Buying Guides',
+    description: pageDesc,
+    pathname,
+    items:
+      clusterPosts.length > 0
+        ? clusterPosts.map((p) => ({
+            name: p.data.title,
+            urlPath: `/blog/${p.data.slug}/`,
+            description: p.data.description,
+          }))
+        : [
+            {
+              name: 'Independent Control Kit (MODEL-D)',
+              urlPath: '/products/independent-control-kit/',
+              description: 'Per-window independent control architecture for 2-door or 4-door builds.',
+            },
+            {
+              name: 'Synchronous Control Kit (1-to-4)',
+              urlPath: '/products/synchronous-control-kit/',
+              description: 'Centralized 1-to-4 controller kit for streamlined shop installation.',
+            },
+            {
+              name: 'Large-Format Rear & Panoramic Roof Kit (75 × 150 cm)',
+              urlPath: '/products/large-format-rear-roof-kit/',
+              description: 'Single oversized sheet for fixed panoramic roofs and van partitions.',
+            },
+          ],
+  }),
+  buildFaqSchema(faqs, pathname),
+]);
 ---
 
-<HubPageShell hub={HUBS['blog/cost-buying-guides']} />
+<BaseLayout
+  title={pageTitle}
+  description={pageDesc}
+  pathname={pathname}
+  indexable={isProductionBuild()}
+  ogImage="/images/factory/dispatch-shockproof-kits.jpg"
+  ogImageAlt="TSCDRIVE factory-direct smart film rolls and kit boxes prepared for cost-effective export"
+  jsonLd={jsonLd}
+>
+  <!-- S1: Dark Topic Pillar Hero -->
+  <section class="hub-hero">
+    <div class="hub-hero-bg" aria-hidden="true">
+      <img src={withBase('/images/demo-v2/kit-flatlay.jpg')} alt="" />
+      <div class="hub-hero-scrim"></div>
+    </div>
+
+    <div class="container hub-hero-inner">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href={withBase('/')}>Home</a>
+        <span>/</span>
+        <a href={withBase('/blog/')}>Blog</a>
+        <span>/</span>
+        <span aria-current="page">Cost &amp; Buying Guides</span>
+      </nav>
+
+      <p class="ed-kicker ed-kicker-dark">BUYING &amp; PRICING FRAMEWORK · SMART TINT COST</p>
+      <h1>Automotive Smart Tint Cost: Real Drivers &amp; Factory-Direct Sourcing</h1>
+      <p class="lead">
+        A transparent framework explaining why retail electric window tint quotes vary widely, how
+        direct-from-line sourcing eliminates reseller markups, and what to verify before paying.
+      </p>
+
+      <div class="ed-hero-specs">
+        <span>4 Measurable Cost Drivers</span>
+        <span>3 Hardware Complexity Tiers</span>
+        <span>5-Point Supplier Audit</span>
+        <span>Factory Price Sheet via Email</span>
+      </div>
+
+      <div class="actions">
+        <a
+          class="btn btn-primary"
+          href={`${withBase('/contact/')}?intent=quote&tier=sample-1-kit&source=${encodeURIComponent(pathname)}`}
+        >
+          Request Factory Price Sheet by Email
+        </a>
+        <a class="btn btn-glass" href="#cost-drivers">4 Cost Drivers</a>
+        <a class="btn btn-glass" href="#buyer-checklist">Supplier Audit</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- S2: Paper — Specification Brief -->
+  <section class="section surface-paper">
+    <div class="container">
+      <AnswerCapsule
+        eyebrow="COST ARCHITECTURE SUMMARY"
+        heading="What actually determines automotive smart tint cost?"
+        answer="Total automotive smart tint cost is governed by four measurable factors: (1) controller architecture—single-zone 75 × 150 cm roof sheet, centralized 1-to-4 synchronous box, or per-window MODEL-D independent controllers; (2) total sheet count (1, 2, or 4 panes); (3) professional dry-fit and DC 12V-to-AC 60V electrical wiring labor; and (4) channel markup—sourcing factory-direct avoids regional distributor tiers. Leave your email to receive current direct-from-line pricing."
+        verifiedDate="2026-12-20"
+        scope="Public prices are withheld to protect partner shop margins; exact hardware quotes are emailed by SKU, tier, and destination."
+        tags={[
+          { label: 'Lowest Complexity', value: 'Single-Sheet 75 × 150 cm Roof / Partition' },
+          { label: 'Mid Complexity', value: 'Centralized 1-to-4 Synchronous (2/4-Door)' },
+          { label: 'Flagship Control', value: 'Per-Window MODEL-D Independent (2/4-Door)' },
+        ]}
+      />
+    </div>
+  </section>
+
+  <!-- S3: White — 4-Factor TCO Matrix + 3-Kit Budget/Complexity Table -->
+  <section class="section surface-white" id="cost-drivers">
+    <div class="container">
+      <div style="margin-bottom: 3.25rem;">
+        <p class="ed-kicker">TOTAL COST OF OWNERSHIP</p>
+        <h2>Four cost drivers behind every smart film quote</h2>
+        <div class="table-wrap ed-table" style="margin-top: 1rem;">
+          <table>
+            <thead>
+              <tr>
+                <th>Cost Driver</th>
+                <th>What Moves the Total Budget</th>
+                <th>How Shops &amp; Buyers Optimize It</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Controller &amp; Remote Architecture</strong></td>
+                <td>Per-window independent boxes + 10-key remote (MODEL-D) require more electronics than a single <span class="nowrap">1-to-4</span> box or single-zone roof controller.</td>
+                <td>Specify independent control when passengers genuinely need per-pane toggling; otherwise choose centralized <span class="nowrap">1-to-4</span> switching.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Film Area &amp; Sheet Count</strong></td>
+                <td>1 oversized 75 × 150 cm sheet vs. 2-door vs. 4-door 50 × 100 cm sets scales raw PDLC material and trim allowance.</td>
+                <td>Measure exact interior clear glass dimensions first (50 × 100 cm equals 19.69 × 39.37 in) to prevent wrong-size reorders.</td>
+              </tr>
+              <tr>
+                <td><strong>3. Dry-Fit &amp; 12V→60V Wiring Labor</strong></td>
+                <td>Fixed panoramic roofs and flat van partitions take less trim disassembly than wiring four operable passenger doors.</td>
+                <td>Launch shop service packages on fixed glass roofs and cabin partitions before quoting complex multi-door custom harness builds.</td>
+              </tr>
+              <tr>
+                <td><strong>4. Channel Markup &amp; Freight Logistics</strong></td>
+                <td>Retail automotive brands often stack two to three reseller margins on top of ex-line hardware cost, plus air-freight overhead.</td>
+                <td>Source factory-direct across multi-kit allocations and stock neutral silicone and local CR2032 batteries in-house.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 3.25rem;">
+        <p class="ed-kicker">KIT COMPLEXITY COMPARISON</p>
+        <h2>Compare the 3 TSCDRIVE architectures by complexity &amp; use case</h2>
+        <div class="table-wrap ed-table" style="margin-top: 1rem;">
+          <table>
+            <thead>
+              <tr>
+                <th>Kit System</th>
+                <th>Hardware Included</th>
+                <th>Relative Wiring Labor</th>
+                <th>Best Value Application</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a href={withBase('/products/large-format-rear-roof-kit/')} class="ed-text-link">Large-Format Rear &amp; Roof (75 × 150 cm)</a></td>
+                <td>1 oversized sheet + 1 controller + 3-key remote</td>
+                <td>Lowest (single fixed zone)</td>
+                <td>Panoramic sunroofs, rear glass, Sprinter/RV partitions</td>
+              </tr>
+              <tr>
+                <td><a href={withBase('/products/synchronous-control-kit/')} class="ed-text-link">Synchronous Control <span class="nowrap">(1-to-4)</span></a></td>
+                <td>2 or 4 sheets (50 × 100 cm) + 1 central box + 3-key remote</td>
+                <td>Moderate (centralized hub)</td>
+                <td>Streamlined multi-window shop installs with one-button control</td>
+              </tr>
+              <tr>
+                <td><a href={withBase('/products/independent-control-kit/')} class="ed-text-link">Independent Control (MODEL-D)</a></td>
+                <td>2 or 4 sheets (50 × 100 cm) + 1 box/window + 10-key remote</td>
+                <td>Higher (per-window boxes)</td>
+                <td>Executive MPVs &amp; luxury custom builds demanding individual control</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <FactoryTierStrip source={pathname} />
+    </div>
+  </section>
+
+  <!-- S4: Paper — 5-Point Supplier Audit Timeline + Real Packing Proof -->
+  <section class="section surface-paper" id="buyer-checklist">
+    <div class="container">
+      <p class="ed-kicker">SUPPLIER VERIFICATION AUDIT</p>
+      <h2 style="margin-bottom: 1.75rem;">Five checks before paying any smart tint supplier</h2>
+
+      <div class="dual-split">
+        <div class="ed-timeline">
+          <div class="ed-timeline-row">
+            <span class="ed-step-index">01</span>
+            <div>
+              <h3>Verify exact controller count &amp; remote type</h3>
+              <p>
+                Confirm in writing whether you are buying per-window independent boxes (10-key
+                remote) or a single 1-to-4 synchronous box (3-key remote)—marketplace listings
+                frequently mix titles and hardware photos.
+              </p>
+            </div>
+          </div>
+          <div class="ed-timeline-row">
+            <span class="ed-step-index">02</span>
+            <div>
+              <h3>Audit centimeter-to-inch conversions</h3>
+              <p>
+                Check actual sheet size: 50 × 100 cm equals <strong>19.69 × 39.37 inches</strong>
+                (not 19.69 × 19.69 in as misprinted on older factory graphics), and 75 × 150 cm
+                equals 29.53 × 59.06 in.
+              </p>
+            </div>
+          </div>
+          <div class="ed-timeline-row">
+            <span class="ed-step-index">03</span>
+            <div>
+              <h3>Confirm dry-fit SOP &amp; silicone requirement</h3>
+              <p>
+                A credible direct supplier discloses upfront: dry-fit only at 10°C–35°C, zero soapy
+                water, and neutral-cure silicone edge sealing.
+              </p>
+            </div>
+          </div>
+          <div class="ed-timeline-row">
+            <span class="ed-step-index">04</span>
+            <div>
+              <h3>Distinguish verified hardware from unmeasured optical claims</h3>
+              <p>
+                Question conflicting &ldquo;99% heat rejection&rdquo; graphics without a real lab
+                meter report. Test physical sample swatches in person before committing to bulk stock.
+              </p>
+            </div>
+          </div>
+          <div class="ed-timeline-row">
+            <span class="ed-step-index">05</span>
+            <div>
+              <h3>Check air-freight battery exclusion</h3>
+              <p>
+                Confirm whether CR2032 3V coin cells are removed for air-freight safety so bench
+                testing is not stalled when samples arrive.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: grid; gap: 1.5rem;">
+          <EvidenceMediaCard
+            kicker="Direct Export Packing"
+            title="Shockproof Roll & Kit Dispatch"
+            caption="Real export preparation showing insulated film rolls boxed alongside matched controllers and 10-key remotes."
+            img="/images/factory/dispatch-shockproof-kits.jpg"
+            alt="Shockproof insulated smart film rolls boxed with controllers and 10-key remotes"
+            bullets={[
+              'Confirm roll protection and matched controller count match your PO.',
+              'Pre-shipment burn-in testing verifies switching before export boxing.',
+            ]}
+          />
+          <EvidenceMediaCard
+            kicker="Air-Freight Disclosure"
+            title="CR2032 3V Coin Cell Policy"
+            caption="Remotes ship without lithium coin cells per international air-freight regulations."
+            img="/images/demo-v2/remote-cr2032.jpg"
+            alt="Wireless remote CR2032 coin battery air-freight notice"
+            bullets={[
+              'Standard CR2032 cells are widely available locally.',
+              'Stocking spares prevents false dead-remote bench delays.',
+            ]}
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S5: White — Cluster Articles Aggregation -->
+  <section class="section surface-white">
+    <div class="container">
+      <p class="ed-kicker">TOPIC CLUSTER ARCHIVE</p>
+      <h2 style="margin-bottom: 1.5rem;">Cost &amp; Buying Articles ({clusterPosts.length})</h2>
+
+      {clusterPosts.length > 0 ? (
+        <div class="ed-ruled-list">
+          {clusterPosts.map((post) => (
+            <article class="ed-ruled-row">
+              <div class="ed-row-meta">
+                <span class="ed-mono-note">
+                  {post.data.status === 'test' ? 'TEST FIXTURE · ' : ''}{post.data.category} · {post.data.id}
+                </span>
+                <a href={withBase(`/blog/${post.data.slug}/`)} class="ed-text-link">Read analysis</a>
+              </div>
+              <h3>
+                <a href={withBase(`/blog/${post.data.slug}/`)} style="color: inherit; text-decoration: none;">
+                  {post.data.title}
+                </a>
+              </h3>
+              <p class="ed-row-body">{post.data.description}</p>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <div>
+          <p class="ed-sub" style="margin-top: 0; margin-bottom: 2rem;">
+            Deep-dive cost and ROI articles in this topic cluster roll out in our Month 1 editorial
+            schedule. Use the verified hardware matrices above or request the factory price sheet directly.
+          </p>
+          <div class="ed-col-3">
+            {upcomingTopics.map((topic) => (
+              <article class="ed-col-item">
+                <span class="ed-mono-note">{topic.kicker}</span>
+                <h3>{topic.title}</h3>
+                <p>{topic.desc}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div class="actions" style="margin-top: 2.25rem;">
+        <a class="btn btn-secondary" href={withBase('/blog/')}>All 5 Blog Topic Hubs</a>
+        <a class="btn btn-secondary" href={withBase('/for-business/wholesale/')}>Wholesale &amp; Bulk Supply</a>
+        <a class="btn btn-secondary" href={withBase('/technology/pdlc-vs-spd-smart-glass/')}>PDLC Film vs. SPD Glass</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- S6: Paper — Editorial FAQ -->
+  <section class="section surface-paper">
+    <div class="container">
+      <StructuredFaq
+        faqs={faqs}
+        eyebrow="COST & BUYING FAQ"
+        heading="Direct answers on smart tint pricing & factory-direct purchasing"
+      />
+    </div>
+  </section>
+
+  <!-- S7: Dark — Context-Aware Email Quote CTA -->
+  <ContextualCta
+    eyebrow="CONFIDENTIAL FACTORY PRICE SHEET"
+    heading="Leave your email for current direct-from-line kit pricing"
+    lead="Share your target kit architecture, preferred film tone, and destination country—we email transparent factory-direct quotes without fabricated retail averages."
+    primaryLabel="Request Factory Price Sheet by Email"
+    intent="quote"
+    tier="sample-1-kit"
+    source={pathname}
+    secondaryLabel="Compare All 3 Kits"
+    secondaryHref="/products/"
+  />
+</BaseLayout>

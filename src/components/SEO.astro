@@ -1,6 +1,7 @@
 ---
 import siteData from '../data/site.json';
 import { buildCanonicalUrl, resolveRobotsDirective } from '../lib/seo';
+import { toAbsoluteAssetUrl, wrapGraph } from '../lib/schema';
 
 export interface Props {
   title: string;
@@ -11,7 +12,9 @@ export interface Props {
   type?: 'website' | 'article';
   publishedAt?: string | null;
   updatedAt?: string | null;
-  jsonLd?: Record<string, unknown> | null;
+  ogImage?: string | null;
+  ogImageAlt?: string | null;
+  jsonLd?: Record<string, unknown> | Array<Record<string, unknown>> | null;
 }
 
 const {
@@ -23,11 +26,16 @@ const {
   type = 'website',
   publishedAt = null,
   updatedAt = null,
+  ogImage = null,
+  ogImageAlt = null,
   jsonLd = null,
 } = Astro.props;
 
 const canonicalUrl = buildCanonicalUrl(pathname, canonical);
 const robots = resolveRobotsDirective(indexable);
+const resolvedOgImage = toAbsoluteAssetUrl(ogImage ?? '/images/demo-v2/hero-car.jpg');
+const resolvedOgAlt = ogImageAlt ?? title;
+const normalizedJsonLd = Array.isArray(jsonLd) ? wrapGraph(jsonLd) : jsonLd;
 ---
 
 <title>{title}</title>
@@ -40,12 +48,17 @@ const robots = resolveRobotsDirective(indexable);
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonicalUrl} />
+<meta property="og:image" content={resolvedOgImage} />
+<meta property="og:image:alt" content={resolvedOgAlt} />
 
-<meta name="twitter:card" content="summary" />
+<meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={resolvedOgImage} />
 
 {publishedAt && <meta property="article:published_time" content={publishedAt} />}
 {updatedAt && <meta property="article:modified_time" content={updatedAt} />}
 
-{jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+{normalizedJsonLd && (
+  <script type="application/ld+json" set:html={JSON.stringify(normalizedJsonLd)} />
+)}

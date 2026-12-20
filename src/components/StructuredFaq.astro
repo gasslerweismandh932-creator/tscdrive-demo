@@ -1,0 +1,41 @@
+---
+export interface FaqItem {
+  q: string;
+  a: string;
+}
+
+export interface Props {
+  faqs: FaqItem[];
+  eyebrow?: string;
+  heading?: string;
+  intro?: string;
+  openFirst?: boolean;
+}
+
+const {
+  faqs,
+  eyebrow = 'QUESTIONS & ANSWERS',
+  heading = 'Straight Engineering Answers',
+  intro = 'Direct operational answers on hardware architecture, dry-fit handling, shipping rules, and factory-direct pricing inquiries.',
+  openFirst = true,
+} = Astro.props;
+---
+
+<div class="ed-split-block">
+  <div class="ed-split-left">
+    <p class="ed-kicker">{eyebrow}</p>
+    <h2>{heading}</h2>
+    {intro && <p class="ed-sub">{intro}</p>}
+  </div>
+
+  <div class="ed-split-right">
+    <div class="ed-faq-list">
+      {faqs.map((faq, idx) => (
+        <details class="ed-faq-row" open={openFirst && idx === 0}>
+          <summary>{faq.q}</summary>
+          <p>{faq.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</div>

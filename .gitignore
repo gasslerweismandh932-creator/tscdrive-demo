@@ -28,6 +28,7 @@ Thumbs.db
 # Local raw media assets (preserve locally, exclude from Git)
 防窥膜/
 视频/
+工厂素材/
 product-assets/
 
 # Local planning spreadsheets, Office lock files & scratch notes

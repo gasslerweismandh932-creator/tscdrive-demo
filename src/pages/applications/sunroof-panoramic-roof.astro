@@ -1,6 +1,460 @@
 ---
-import HubPageShell from '../../components/HubPageShell.astro';
-import { HUBS } from '../../data/hubs';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AnswerCapsule from '../../components/AnswerCapsule.astro';
+import EvidenceMediaCard from '../../components/EvidenceMediaCard.astro';
+import ZoneComplianceMap from '../../components/ZoneComplianceMap.astro';
+import FactoryTierStrip from '../../components/FactoryTierStrip.astro';
+import StructuredFaq from '../../components/StructuredFaq.astro';
+import ContextualCta from '../../components/ContextualCta.astro';
+import siteData from '../../data/site.json';
+import { isProductionBuild } from '../../lib/content';
+import { withBase } from '../../lib/url';
+import {
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildOrganizationSchema,
+  buildVideoSchema,
+  buildWebPageSchema,
+  buildWebSiteSchema,
+  wrapGraph,
+} from '../../lib/schema';
+
+const pathname = '/applications/sunroof-panoramic-roof/';
+const pageTitle = `Smart Film for Car Sunroof & Panoramic Glass Roofs | ${siteData.brandName}`;
+const pageDesc =
+  'Factory-direct aftermarket PDLC smart film for fixed panoramic roofs and sunroof glass. Covers 75 × 150 cm sheet sizing, headliner DC 12V to AC 60V routing, dry-fit rules, and email quote access.';
+
+const faqs = [
+  {
+    q: 'Why is a fixed panoramic roof the top recommended zone for aftermarket automotive smart film?',
+    a: 'Fixed glass roofs have no window-regulator friction, stay clear of forward driving sightlines, and allow neat headliner routing for the DC 12V to AC 60V controller box—making them the lowest-risk, highest-satisfaction aftermarket zone.',
+  },
+  {
+    q: 'Will a single 75 × 150 cm sheet cover every panoramic sunroof?',
+    a: 'No single sheet covers every SUV or EV roof automatically. 75 × 150 cm equals 29.53 × 59.06 inches; always measure the interior clear glass opening and allow a 2–3 mm edge clearance before ordering. Dual-panel roofs should be measured per section.',
+  },
+  {
+    q: 'Can smart film be installed on a sliding or tilting mechanical sunroof?',
+    a: 'Only if the installer verifies that the 0.45 mm film, copper busbar lead exit, and wiring harness have zero pinch points or track interference across the full mechanical travel. Fixed panoramic glass panels are strongly preferred.',
+  },
+  {
+    q: 'What are the verified UV and heat rejection (TSER) numbers for sunroof smart film?',
+    a: 'TSCDRIVE marks UVR, IRR, TSER, VLT, and haze as pending measurement until controlled meter tests are published. While frosted PDLC diffuses direct overhead glare when Power OFF, we do not publish unverified solar heat-rejection percentages.',
+  },
+  {
+    q: 'How do I get pricing for the 75 × 150 cm roof kit?',
+    a: 'Public prices are intentionally hidden to protect partner shops. Select your preferred tone below and leave your email via the quote desk to receive factory-direct sample or wholesale pricing.',
+  },
+  {
+    q: 'What happens to the sunroof film when the vehicle ignition is turned off?',
+    a: 'When vehicle power turns off, PDLC smart film automatically returns to its frosted Power OFF state, giving parked cabins instant overhead privacy without drawing continuous battery current.',
+  },
+];
+
+const jsonLd = wrapGraph([
+  buildOrganizationSchema(),
+  buildWebSiteSchema(),
+  buildWebPageSchema({
+    title: pageTitle,
+    description: pageDesc,
+    pathname,
+    imagePath: '/images/demo-v2/hero-car.jpg',
+    dateModified: '2026-12-20',
+  }),
+  buildBreadcrumbSchema(
+    [
+      { label: 'Home', href: '/' },
+      { label: 'Applications', href: '/applications/' },
+      { label: 'Sunroof & Panoramic Roof' },
+    ],
+    pathname
+  ),
+  buildVideoSchema({
+    name: 'Real Sedan Sunroof & Side Glass Electric Smart Film Demo',
+    description:
+      'Real installed vehicle footage demonstrating switchable PDLC smart film toggling on automotive roof and cabin glass.',
+    thumbnailPath: '/images/demo-v2/poster-reel-01.jpg',
+    contentPath: '/videos/demo-v2/reel-01-car-sunroof.mp4',
+  }),
+  buildFaqSchema(faqs, pathname),
+]);
 ---
 
-<HubPageShell hub={HUBS['applications/sunroof-panoramic-roof']} />
+<BaseLayout
+  title={pageTitle}
+  description={pageDesc}
+  pathname={pathname}
+  indexable={isProductionBuild()}
+  ogImage="/images/demo-v2/hero-car.jpg"
+  ogImageAlt="Aftermarket PDLC smart film installed on a vehicle panoramic glass roof"
+  jsonLd={jsonLd}
+>
+  <!-- S1: Dark Architectural Roof Hero -->
+  <section class="hub-hero">
+    <div class="hub-hero-bg" aria-hidden="true">
+      <img src={withBase('/images/demo-v2/hero-car.jpg')} alt="" />
+      <div class="hub-hero-scrim"></div>
+    </div>
+
+    <div class="container hub-hero-inner">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href={withBase('/')}>Home</a>
+        <span>/</span>
+        <a href={withBase('/applications/')}>Applications</a>
+        <span>/</span>
+        <span aria-current="page">Sunroof &amp; Panoramic Roof</span>
+      </nav>
+
+      <p class="ed-kicker ed-kicker-dark">PRIORITY COMPLIANT ZONE · SMART FILM FOR CAR SUNROOF</p>
+      <h1>Switchable Smart Film for Car Sunroofs &amp; Panoramic Glass Roofs</h1>
+      <p class="lead">
+        Replace mechanical fabric sunshades on fixed overhead glass with instant clear-to-frosted
+        PDLC control—supplied factory-direct in our 75 × 150 cm single-sheet kit.
+      </p>
+
+      <div class="ed-hero-specs">
+        <span>75 × 150 cm (29.53 × 59.06 in)</span>
+        <span>Zero Window-Regulator Friction</span>
+        <span>Concealed Headliner DC 12V to AC 60V</span>
+        <span>Power OFF = Frosted Privacy</span>
+      </div>
+
+      <div class="actions">
+        <a
+          class="btn btn-primary"
+          href={`${withBase('/contact/')}?intent=quote&tier=sample-1-kit&kit=large-format-rear-roof-kit&source=${encodeURIComponent(pathname)}`}
+        >
+          Request Roof Kit Price by Email
+        </a>
+        <a class="btn btn-glass" href={withBase('/products/large-format-rear-roof-kit/')}>
+          Full 75 × 150 cm Specifications
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- S2: Paper — Specification Brief -->
+  <section class="section surface-paper">
+    <div class="container">
+      <AnswerCapsule
+        eyebrow="APPLICATION BRIEF"
+        heading="Can you install aftermarket smart film on a car sunroof or panoramic glass roof?"
+        answer="Yes—fixed panoramic glass roofs and stationary sunroof panels are the highest-priority aftermarket application for TSCDRIVE 0.45 mm PDLC smart film. Because fixed overhead glazing has no moving window tracks and sits outside forward driving sightlines, shops can dry-fit a single 75 × 150 cm sheet, conceal the DC 12V-to-AC 60V controller in the headliner, and switch cleanly between clear sky view and frosted glare diffusion."
+        verifiedDate="2026-12-20"
+        scope="Always measure interior clear glass width × height before ordering. Optical TSER, UVR, and VLT values remain pending controlled lab verification."
+        tags={[
+          { label: 'Recommended Kit', value: 'Large-Format Rear & Roof Kit (75 × 150 cm)' },
+          { label: 'Default Parked State', value: 'Power OFF = Frosted Privacy' },
+          { label: 'Pricing Access', value: 'Factory-Direct Quote via Email' },
+        ]}
+      />
+    </div>
+  </section>
+
+  <!-- S3: White — Real Vehicle Footage + Architectural Engineering Value -->
+  <section class="section surface-white">
+    <div class="container">
+      <p class="ed-kicker">REAL VEHICLE FOOTAGE · ZERO CGI</p>
+      <h2 style="margin-bottom: 1.75rem;">Overhead switching in real lighting</h2>
+
+      <div class="dual-split">
+        <div class="grid grid-2" style="gap: 1.5rem;">
+          <EvidenceMediaCard
+            kicker="Installed Sedan Roof"
+            title="Roof & Cabin Remote Switch"
+            caption="Real installed vehicle switching overhead roof glass and cabin glazing via wireless remote."
+            img="/images/demo-v2/poster-reel-01.jpg"
+            video="/videos/demo-v2/reel-01-car-sunroof.mp4"
+            bullets={[
+              'Instant clear-to-frosted toggle with zero headroom loss.',
+              'Defaults to frosted privacy automatically when ignition turns off.',
+            ]}
+            aspect="portrait"
+          />
+          <EvidenceMediaCard
+            kicker="Handheld ON / OFF"
+            title="Power OFF Frosted vs. Power ON Clear"
+            caption="Unedited real-film comparison showing frosted light diffusion versus clear transparency."
+            img="/images/demo-v2/real-handheld.jpg"
+            alt="Real handheld automotive PDLC smart film comparing frosted Power OFF and clear Power ON states"
+            bullets={[
+              '0.45 mm dry-fit self-adhesive stack applied to clean dry interior glass.',
+              'Supplied in White, Light Black, and Deep Black.',
+            ]}
+            aspect="portrait"
+          />
+        </div>
+
+        <div class="ed-ruled-list">
+          <div class="ed-ruled-row">
+            <span class="ed-mono-note">01 / Cabin Headroom</span>
+            <h3>Instant privacy without mechanical fabric shades</h3>
+            <p class="ed-row-body">
+              Modern EVs and SUVs frequently omit sliding sunshades to maximize cabin headroom.
+              A 0.45 mm dry-fit PDLC layer preserves full panoramic sky openness when powered ON and
+              diffuses direct overhead sunlight when powered OFF.
+            </p>
+          </div>
+          <div class="ed-ruled-row">
+            <span class="ed-mono-note">02 / Clean Electrical Routing</span>
+            <h3>Concealed headliner DC 12V to AC 60V installation</h3>
+            <p class="ed-row-body">
+              Unlike rolling door glass that requires flexible door-jamb loops, fixed roof glazing
+              lets installers route the copper busbar lead neatly beneath the perimeter trim to a
+              fused switched 12V feed inside the headliner or pillar.
+            </p>
+          </div>
+          <div class="ed-ruled-row">
+            <span class="ed-mono-note">03 / Honest Optical Scope</span>
+            <h3>Transparent boundary on heat &amp; VLT figures</h3>
+            <p class="ed-row-body">
+              Frosted diffusion visibly softens overhead glare, while laboratory VLT, haze, UVR, and
+              TSER measurements remain <strong>Pending measurement</strong>. Shops can request
+              physical sample swatches to evaluate optical feel against factory roof glass first.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S4: Paper — 4 Overhead Engineering Checks + Glazing Zone Comparison -->
+  <section class="section surface-paper">
+    <div class="container">
+      <div class="ed-split-block" style="margin-bottom: 3.5rem;">
+        <div class="ed-split-left">
+          <p class="ed-kicker">PRE-QUOTE CHECKLIST</p>
+          <h2>Four engineering checks before quoting a glass roof</h2>
+          <p class="ed-sub">
+            Verify panel dimensions, curvature, busbar exit, and dry-fit temperature before cutting
+            into a 75 × 150 cm sheet.
+          </p>
+        </div>
+        <div class="ed-split-right">
+          <div class="ed-timeline">
+            <div class="ed-timeline-row">
+              <span class="ed-step-index">01</span>
+              <div>
+                <h3>Measure Clear Interior Glass vs. 75 × 150 cm</h3>
+                <p>
+                  Measure visible interior glass width and length along the frit border. Confirm the
+                  panel fits within 75 × 150 cm (29.53 × 59.06 in) with a 2–3 mm perimeter gap.
+                </p>
+              </div>
+            </div>
+            <div class="ed-timeline-row">
+              <span class="ed-step-index">02</span>
+              <div>
+                <h3>Inspect Glass Curvature &amp; Track Clearance</h3>
+                <p>
+                  Fixed gently curved panels install cleanly. Avoid extreme compound curves or
+                  sliding tracks where the copper busbar lead could pinch during roof motion.
+                </p>
+              </div>
+            </div>
+            <div class="ed-timeline-row">
+              <span class="ed-step-index">03</span>
+              <div>
+                <h3>Plan Busbar Exit &amp; Fused DC 12V Tap</h3>
+                <p>
+                  Position the copper busbar along the trim-covered edge closest to the headliner
+                  harness. Connect controller input to a fused switched DC 12V circuit and insulate
+                  AC 60V leads.
+                </p>
+              </div>
+            </div>
+            <div class="ed-timeline-row">
+              <span class="ed-step-index">04</span>
+              <div>
+                <h3>Dry-Fit (10°C–35°C) &amp; Seal with Neutral Silicone</h3>
+                <p>
+                  Never spray soapy slip solution. Squeegee smoothly onto bone-dry glass and apply
+                  neutral-cure silicone along exposed edges to block condensation moisture.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <p class="ed-kicker">APPLICATION COMPARISON</p>
+        <h2>How panoramic roofs compare to other vehicle glazing zones</h2>
+        <div class="table-wrap ed-table" style="margin-top: 1rem;">
+          <table>
+            <thead>
+              <tr>
+                <th>Glazing Zone</th>
+                <th>Compliance Priority</th>
+                <th>Mechanical &amp; Wiring Profile</th>
+                <th>Best-Fit TSCDRIVE Kit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Fixed Panoramic Roof / Sunroof</strong></td>
+                <td class="nowrap"><span class="ed-status-inline"><span class="ed-dot ed-dot-green"></span>Priority Zone</span></td>
+                <td>Fixed glass, concealed headliner harness, zero regulator wear</td>
+                <td><a href={withBase('/products/large-format-rear-roof-kit/')} class="ed-text-link">Large-Format 75 × 150 cm</a></td>
+              </tr>
+              <tr>
+                <td><a href={withBase('/applications/rv-van-commercial-vehicles/')} class="ed-text-link">VIP Van / RV Partition</a></td>
+                <td class="nowrap"><span class="ed-status-inline"><span class="ed-dot ed-dot-green"></span>Interior Zone</span></td>
+                <td>Flat or gently curved divider, ample cabinet space for controller</td>
+                <td><a href={withBase('/products/large-format-rear-roof-kit/')} class="ed-text-link">Large-Format 75 × 150 cm</a></td>
+              </tr>
+              <tr>
+                <td><a href={withBase('/applications/rear-side-privacy-windows/')} class="ed-text-link">Rear Side &amp; Parked Privacy</a></td>
+                <td class="nowrap"><span class="ed-status-inline"><span class="ed-dot ed-dot-amber"></span>Verify Local Code</span></td>
+                <td>Door-panel wiring and edge protection for operable windows</td>
+                <td>
+                  <a href={withBase('/products/independent-control-kit/')} class="ed-text-link">MODEL-D</a> /{' '}
+                  <a href={withBase('/products/synchronous-control-kit/')} class="ed-text-link">Sync <span class="nowrap">(1-to-4)</span></a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S5: White — Clean 75×150 cm Kit Tone Preview + Factory Tiers + Zone Compliance -->
+  <section class="section surface-white">
+    <div class="container">
+      <div class="configurator-box" style="padding: 2rem; margin-bottom: 3.5rem;" data-roof-kit-preview>
+        <div class="dual-split" style="align-items: center;">
+          <div>
+            <p class="ed-kicker">RECOMMENDED SYSTEM · PRD-002</p>
+            <h2 style="margin-bottom: 0.65rem;">Large-Format Rear &amp; Panoramic Roof Kit (75 × 150 cm)</h2>
+            <p class="ed-sub" style="margin-top: 0;">
+              One oversized 75 × 150 cm (29.53 × 59.06 in) 0.45 mm PDLC sheet paired with a dedicated
+              single-zone DC 12V to AC 60V controller, extension leads, and 3-key wireless remote
+              (CR2032 coin battery excluded for air-freight).
+            </p>
+
+            <div style="margin: 1.4rem 0;">
+              <p class="config-group-label">Preview Film Tone</p>
+              <div class="config-options">
+                <button
+                  type="button"
+                  class="config-btn is-active"
+                  data-roof-tone="light-black"
+                  data-roof-img={withBase('/images/clean-v3/rear-grey.jpg')}
+                  aria-pressed="true"
+                >
+                  <span class="swatch-dot" style="background:#525b68"></span>
+                  Light Black
+                </button>
+                <button
+                  type="button"
+                  class="config-btn"
+                  data-roof-tone="white"
+                  data-roof-img={withBase('/images/clean-v3/rear-white.jpg')}
+                  aria-pressed="false"
+                >
+                  <span class="swatch-dot" style="background:#eef2f6"></span>
+                  White
+                </button>
+                <button
+                  type="button"
+                  class="config-btn"
+                  data-roof-tone="deep-black"
+                  data-roof-img={withBase('/images/clean-v3/rear-black.jpg')}
+                  aria-pressed="false"
+                >
+                  <span class="swatch-dot" style="background:#141820"></span>
+                  Deep Black
+                </button>
+              </div>
+            </div>
+
+            <div class="actions">
+              <a
+                class="btn btn-primary"
+                data-roof-cta
+                href={`${withBase('/contact/')}?intent=quote&tier=sample-1-kit&kit=large-format-rear-roof-kit&tone=light-black&doors=single-sheet&source=${encodeURIComponent(pathname)}`}
+              >
+                Leave Email for Roof Kit Factory Price
+              </a>
+              <a class="btn btn-secondary" href={withBase('/products/large-format-rear-roof-kit/')}>
+                Full Kit Specifications
+              </a>
+            </div>
+          </div>
+
+          <div style="background: #ffffff; border: 1px solid #d4d7de; border-radius: var(--radius); padding: 0.85rem;">
+            <img
+              src={withBase('/images/clean-v3/rear-grey.jpg')}
+              alt="TSCDRIVE 75 by 150 cm Light Black panoramic roof smart film kit"
+              data-roof-main-img
+              loading="lazy"
+              decoding="async"
+              style="width: 100%;"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 3.5rem;">
+        <FactoryTierStrip source={pathname} kit="large-format-rear-roof-kit" />
+      </div>
+
+      <ZoneComplianceMap compact={true} />
+    </div>
+  </section>
+
+  <!-- S6: Paper — Editorial FAQ -->
+  <section class="section surface-paper">
+    <div class="container">
+      <StructuredFaq
+        faqs={faqs}
+        eyebrow="SUNROOF & PANORAMIC ROOF FAQ"
+        heading="Key answers before measuring & quoting"
+      />
+    </div>
+  </section>
+
+  <!-- S7: Dark — Context-Aware Email Quote CTA -->
+  <ContextualCta
+    eyebrow="FACTORY-DIRECT ROOF KIT QUOTE"
+    heading="Leave your email for 75 × 150 cm roof kit factory pricing"
+    lead="Include your measured interior roof glass dimensions and preferred tone (White, Light Black, or Deep Black) for sample or wholesale pricing."
+    primaryLabel="Request Roof Kit Quote by Email"
+    intent="quote"
+    tier="sample-1-kit"
+    kit="large-format-rear-roof-kit"
+    tone="light-black"
+    doors="single-sheet"
+    source={pathname}
+    secondaryLabel="Read Dry-Fit Install Guide"
+    secondaryHref="/installation/"
+  />
+</BaseLayout>
+
+<script>
+  const preview = document.querySelector('[data-roof-kit-preview]');
+  if (preview) {
+    const img = preview.querySelector('[data-roof-main-img]') as HTMLImageElement | null;
+    const cta = preview.querySelector('[data-roof-cta]') as HTMLAnchorElement | null;
+    const btns = Array.from(preview.querySelectorAll('[data-roof-tone]'));
+
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const tone = btn.getAttribute('data-roof-tone') || 'light-black';
+        const nextImg = btn.getAttribute('data-roof-img');
+        if (img && nextImg) img.src = nextImg;
+        btns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        if (cta) {
+          const url = new URL(cta.href, window.location.origin);
+          url.searchParams.set('tone', tone);
+          cta.href = `${url.pathname}${url.search}`;
+        }
+      });
+    });
+  }
+</script>

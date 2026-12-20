@@ -1,0 +1,69 @@
+---
+import { withBase } from '../lib/url';
+
+export interface Props {
+  eyebrow?: string;
+  heading: string;
+  lead: string;
+  primaryLabel: string;
+  intent?: string;
+  kit?: string;
+  tone?: string;
+  doors?: string;
+  tier?: string;
+  source?: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
+  ctaDataHook?: string;
+}
+
+const {
+  eyebrow = 'FACTORY-DIRECT PRICING INQUIRY',
+  heading,
+  lead,
+  primaryLabel = 'Request Factory Price Sheet by Email',
+  intent = 'sample-kit',
+  kit,
+  tone,
+  doors,
+  tier,
+  source,
+  secondaryLabel = 'Compare All 3 Kits',
+  secondaryHref = '/products/',
+  ctaDataHook,
+} = Astro.props;
+
+const params = new URLSearchParams();
+if (intent) params.set('intent', intent);
+if (kit) params.set('kit', kit);
+if (tone) params.set('tone', tone);
+if (doors) params.set('doors', doors);
+if (tier) params.set('tier', tier);
+if (source) params.set('source', source);
+
+const contactHref = `${withBase('/contact/')}${params.toString() ? `?${params.toString()}` : ''}`;
+---
+
+<section class="section surface-dark ed-cta-band">
+  <div class="container contextual-cta">
+    <div class="contextual-cta-copy">
+      <p class="ed-kicker ed-kicker-dark">{eyebrow}</p>
+      <h2>{heading}</h2>
+      <p class="lead" style="margin-bottom: 0;">{lead}</p>
+    </div>
+    <div class="actions">
+      <a
+        class="btn btn-primary"
+        href={contactHref}
+        data-contextual-cta={ctaDataHook}
+      >
+        {primaryLabel}
+      </a>
+      {secondaryLabel && secondaryHref && (
+        <a class="btn btn-glass" href={withBase(secondaryHref)}>
+          {secondaryLabel}
+        </a>
+      )}
+    </div>
+  </div>
+</section>
