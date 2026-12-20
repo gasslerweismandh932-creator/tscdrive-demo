@@ -34,20 +34,21 @@
 | `T-011` | Phase 2 | 执行 Batch 3（首批 Month 1 P0 博客 + Cloudflare Worker 询盘 + Cloudflare Workers Static Assets 上线） | `todo` | — | 待用户确认域名、仓库与账号授权后领取 |
 | `T-012` | Phase 2 | 按路线 B（Phase Glass 明暗交替风）+ 真实无水印素材 + 25 Hub 正式架构重新设计高保真首页 Demo v2 | `done` | 2026-12-19 | `src/components/ShowcaseEditorialV2.astro`, `public/images/demo-v2/` (12 张无水印图), `/demo/v2/` |
 | `T-013` | Phase 2 | 完成本地首次 Git 提交，将当前 Demo 推送至用户指定 GitHub 仓库并生成可给朋友预览的链接（保持 `noindex` 防收录） | `done` | 2026-12-19 | 已推送至 `github.com/gasslerweismandh932-creator/tscdrive-demo`（`main` 分支），配置 `.github/workflows/deploy-preview.yml` 自动部署 GitHub Pages 预览（`build:test` + `noindex` + 子路径 `/tscdrive-demo` 兼容） |
+| `T-014` | Phase 2 | 参考 `smartfilm.com` 富媒体视觉节奏，在前几屏大幅强化实拍图片与无水印视频展示，重做 Demo v2 并更新在线预览 | `done` | 2026-12-20 | 重写 `ShowcaseEditorialV2.astro`（全屏 MPV 实车视频 Hero + 50/50 互动视频/点玻璃切换舞台 + 3 列多色切换产品卡 + 深色 4 列原生竖屏实拍视频墙 + 4×2 实拍大图网格），转码 8 条轻量 H.264 视频并推送自动更新 GitHub Pages 预览 |
 | `T-010` | Phase 2 | 将三款拟上架产品的全部文字、SKU、规格、图片抽取参数与纠错清单合并输出至单份 Markdown 文档 | `done` | 2026-12-19 | `product-assets/ALL_PRODUCTS_DETAIL.md` |
+| `T-014` | Phase 2 | 排查本地 `视频/` 全部视频素材：识别内容分类、厂家水印（SK/Shuangke）与联系方式并输出本地清单（不动原文件） | `done` | 2026-12-20 | `视频/视频素材分类与水印排查表.md`（84 个视频全部排查完毕：59 直接可用 / 19 需裁剪或注意 / 6 建议弃用） |
+| `T-015` | Phase 2 | 根据排查表在本地 `视频/` 下创建分类文件夹并归档全部 84 个视频 | `done` | 2026-12-20 | 已归档至 `视频/01-直接可用-*` ~ `07-建议弃用` 共 7 个文件夹（84/84，无遗漏） |
 
 ---
 
 ## 3. 最新交接备忘（Next Session Handoff）
 
-- **更新时间**：2026-12-19 22:15
+- **更新时间**：2026-12-20 08:46
 - **当前已完成与已确认**：
-  1. **视觉方向已定稿**：**路线 B — Phase Glass 明暗交替工程风**（深色全幅实景 Hero/对比区/底部毛玻璃询盘 + 亮白/浅灰工程正文区 + `#2189F5` 品牌蓝）。
-  2. **新版真实素材首页 Demo v2 已完成**：`/demo/v2/`（`src/components/ShowcaseEditorialV2.astro`），全部 12 张图片均来自用户本地 `防窥膜/` 无水印原图（已复制至 `public/images/demo-v2/`），校验 0 错误。
-  3. **站内 SEO 架构已定稿**：`docs/SITE_ARCHITECTURE_AND_SEO.md`（25 个核心 Hub + 180 天博客日更表）。
-  4. **GitHub 仓库与在线预览已就绪（`T-013`）**：
-     - 已完成首次 Git 提交并推送至 `https://github.com/gasslerweismandh932-creator/tscdrive-demo`（`main` 分支）。
-     - `.gitignore` 已排除 `防窥膜/`、`product-assets/`、`*.xlsx`、`~$*.xlsx`、`参考网址.txt`、`dist/`、`node_modules/`。
-     - 已新增 `.github/workflows/deploy-preview.yml` 与 `src/lib/url.ts`（`withBase`），使用 `TSCDRIVE_BUILD_MODE=test` + `TSCDRIVE_BASE_PATH=/tscdrive-demo` 自动部署 GitHub Pages 预览（全程 `noindex` + `Disallow: /`），朋友预览链接为 `https://gasslerweismandh932-creator.github.io/tscdrive-demo/demo/v2/`。
+  1. **视觉方向与富媒体升级已完成（`T-014`）**：融合路线 B 明暗交替工程风 + `smartfilm.com` 前几屏高密度视频/实拍节奏，重做 `/demo/v2/`（`src/components/ShowcaseEditorialV2.astro`），接入 8 条转码后的轻量 H.264 0 水印实拍视频（MPV 天窗/侧窗、手持遥控、三色同屏对比、白色轿车、夜间车内、裁膜施工）及全套多色无水印产品与工艺实拍图，393 项资源 0 断链。
+  2. **站内 SEO 架构已定稿**：`docs/SITE_ARCHITECTURE_AND_SEO.md`（25 个核心 Hub + 180 天博客日更表）。
+  3. **GitHub 仓库与自动预览已就绪（`T-013` / `T-014`）**：
+     - 仓库 `https://github.com/gasslerweismandh932-creator/tscdrive-demo`（`main` 分支），`.gitignore` 已排除 `防窥膜/`、`视频/`、`product-assets/`、`*.xlsx`、`~$*.xlsx`、`参考网址.txt`。
+     - 每次 `git push` 自动触发 GitHub Pages 部署（`TSCDRIVE_BUILD_MODE=test` + `noindex`），预览链接：https://gasslerweismandh932-creator.github.io/tscdrive-demo/demo/v2/。
 - **下一新会话首要任务（`T-008`）**：
   - 待朋友看完 Demo 确认无视觉大改后，正式启动 **`T-008`（Batch 1）**：按路线 B 搭建全局正式站布局 + 14 个 P0 Hub + 3 款真实无水印产品页。

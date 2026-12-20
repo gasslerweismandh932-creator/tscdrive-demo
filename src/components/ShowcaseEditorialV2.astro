@@ -2,333 +2,563 @@
 import siteData from '../data/site.json';
 import { withBase } from '../lib/url';
 
+const heroStats = [
+  { value: 'DC 12V → AC 60V', label: 'Dedicated vehicle drive architecture' },
+  { value: '0.45 mm', label: 'Measured smart film thickness' },
+  { value: 'Dry-Fit Only', label: 'No soapy water · 10°C–35°C install' },
+  { value: '3 Film Tones', label: 'White · Light Black · Deep Black' },
+];
+
+const stageTabs = [
+  { id: 'video', label: '▷ Remote Demo Video' },
+  { id: 'tones', label: '▷ 3-Tone Comparison' },
+  { id: 'tap', label: 'Tap to Switch · Glass' },
+  { id: 'split', label: 'Drag Compare' },
+  { id: 'cabin', label: 'Cabin View' },
+  { id: 'white', label: 'White Edition' },
+];
+
 const products = [
   {
     id: 'independent-control-kit',
-    badge: 'MODEL-D · INDEPENDENT CONTROL',
-    title: 'Independent Control Smart Film Kit',
-    subtitle: 'Per-window control boxes + 10-key multi-channel remote',
-    image: withBase('/images/demo-v2/prod-01-indep.jpg'),
-    imageAlt: 'TSCDRIVE MODEL-D independent control automotive smart film kit with 4 individual controllers and 10-key remote',
-    specs: ['50 × 100 cm / sheet (2-Door or 4-Door)', 'Individual DC 12V box per window', 'Sync or single-window switching'],
-    audience: 'Best for luxury customization shops, VIP MPVs & executive builds',
-    href: '#configurator',
+    eyebrow: '01 · MODEL-D INDEPENDENT CONTROL',
+    title: 'Independent Control Kit',
+    desc: 'Individual DC 12V control box per window + 10-key multi-channel remote. Switch one pane or all panes together.',
+    callout: '50 × 100 cm / sheet · 2-Door or 4-Door sets',
     presetKit: 'Independent Control Kit (MODEL-D)',
+    ctaStyle: 'dark',
+    ctaLabel: 'Configure Independent Kit',
+    tones: [
+      { key: 'grey', label: 'Light Black', swatch: '#525b68', img: withBase('/images/demo-v2/indep-grey.jpg') },
+      { key: 'white', label: 'White', swatch: '#eef2f6', img: withBase('/images/demo-v2/indep-white.jpg') },
+      { key: 'black', label: 'Deep Black', swatch: '#141820', img: withBase('/images/demo-v2/indep-black.jpg') },
+    ],
   },
   {
     id: 'synchronous-control-kit',
-    badge: 'SYNC CONTROL · 1-TO-4 BOX',
-    title: 'Synchronous Control Smart Film Kit',
-    subtitle: 'Centralized 1-to-4 power supply + 3-key remote',
-    image: withBase('/images/demo-v2/prod-03-sync.jpg'),
-    imageAlt: 'TSCDRIVE synchronous control smart film kit with centralized 1-to-4 power supply and 3-key remote',
-    specs: ['50 × 100 cm / sheet (2-Door or 4-Door)', '1 centralized DC 12V→AC 60V box', 'Streamlined wiring & faster bay time'],
-    audience: 'Best for volume tint shops, fleets & streamlined 2/4-window upgrades',
-    href: '#configurator',
+    eyebrow: '02 · 1-TO-4 SYNCHRONOUS CONTROL',
+    title: 'Synchronous Control Kit',
+    desc: 'Centralized 1-to-4 power supply + streamlined 3-key remote. Built for faster shop bay time and fleet installs.',
+    callout: '50 × 100 cm / sheet · Centralized 1-to-4 box',
     presetKit: 'Synchronous Control Kit (1-to-4)',
+    ctaStyle: 'dark',
+    ctaLabel: 'Configure Sync Kit',
+    tones: [
+      { key: 'grey', label: 'Light Black', swatch: '#525b68', img: withBase('/images/demo-v2/sync-grey.jpg') },
+      { key: 'white', label: 'White', swatch: '#eef2f6', img: withBase('/images/demo-v2/sync-white.jpg') },
+      { key: 'black', label: 'Deep Black', swatch: '#141820', img: withBase('/images/demo-v2/sync-black.jpg') },
+    ],
   },
   {
     id: 'large-format-rear-roof-kit',
-    badge: '75 × 150 CM · LARGE FORMAT',
-    title: 'Large-Format Rear & Roof Smart Film',
-    subtitle: 'Single oversized sheet for panoramic roofs, rear glass & partitions',
-    image: withBase('/images/demo-v2/prod-02-rear.jpg'),
-    imageAlt: 'TSCDRIVE 75 by 150 cm large format rear windshield and panoramic roof smart film kit',
-    specs: ['75 × 150 cm (29.53 × 59.06 in)', 'Dedicated single-zone power box', 'Zero mechanical blinds or rattles'],
-    audience: 'Best for panoramic sunroofs, rear windshields & Sprinter/RV partitions',
-    href: '#configurator',
+    eyebrow: '03 · 75 × 150 CM LARGE FORMAT',
+    title: 'Rear & Panoramic Roof Kit',
+    desc: 'Single oversized smart film sheet with dedicated single-zone controller for panoramic roofs, rear windshields & van partitions.',
+    callout: '75 × 150 cm (29.53 × 59.06 in) · Single sheet',
     presetKit: 'Large-Format Rear & Roof Kit (75×150 cm)',
+    ctaStyle: 'accent',
+    ctaLabel: 'Request Large-Format Quote →',
+    tones: [
+      { key: 'grey', label: 'Light Black', swatch: '#525b68', img: withBase('/images/demo-v2/rear-grey.jpg') },
+      { key: 'white', label: 'White', swatch: '#eef2f6', img: withBase('/images/demo-v2/rear-white.jpg') },
+      { key: 'black', label: 'Deep Black', swatch: '#141820', img: withBase('/images/demo-v2/rear-black.jpg') },
+    ],
   },
 ];
 
-const realGallery = [
+const videoReels = [
   {
-    img: withBase('/images/demo-v2/real-handheld.jpg'),
-    tag: 'UNMOUNTED FILM TEST',
-    title: 'Power OFF vs. Power ON — Raw Film',
-    caption: 'Handheld large-format film demonstrating instant scattering-to-clear transition before glass mounting.',
+    id: 'reel-1',
+    src: withBase('/videos/demo-v2/reel-01-car-sunroof.mp4'),
+    poster: withBase('/images/demo-v2/poster-reel-01.jpg'),
+    badge: 'REAL CAR · SUNROOF',
+    title: 'White Sedan Side & Roof Glass',
+    caption: 'Real installed sedan switching side windows and sunroof on camera.',
   },
   {
-    img: withBase('/images/demo-v2/real-cabin.jpg'),
-    tag: 'INTERIOR PERSPECTIVE',
-    title: 'Cabin View — Clear to Frosted',
-    caption: 'Same interior seating position showing daytime outward visibility when powered on and frosted privacy when powered off.',
+    id: 'reel-2',
+    src: withBase('/videos/demo-v2/reel-02-remote-hd.mp4'),
+    poster: withBase('/images/demo-v2/poster-reel-02.jpg'),
+    badge: '1080P REMOTE',
+    title: 'Handheld Wireless Remote Toggle',
+    caption: 'High-definition vertical close-up of instant wireless remote control.',
   },
   {
-    img: withBase('/images/demo-v2/real-garage.jpg'),
-    tag: 'LOW-LIGHT REMOTE DEMO',
-    title: 'Garage Remote Switching Check',
-    caption: 'Wireless remote activation toggling a dark-tone side glass panel between clear interior view and private frosted state.',
+    id: 'reel-3',
+    src: withBase('/videos/demo-v2/reel-03-night-cabin.mp4'),
+    poster: withBase('/images/demo-v2/poster-reel-03.jpg'),
+    badge: 'NIGHT CABIN',
+    title: 'Nighttime Interior Outward View',
+    caption: 'Filmed from inside a real vehicle cabin at night to show clarity.',
   },
   {
-    img: withBase('/images/demo-v2/real-busbar.jpg'),
-    tag: 'CRAFT & ELECTRODE DETAIL',
-    title: 'Copper Busbar & Lead Assembly',
-    caption: 'Close-up of the conductive copper busbar strip and pre-soldered power leads prepared for concealed trim routing.',
+    id: 'reel-4',
+    src: withBase('/videos/demo-v2/reel-04-cutting-install.mp4'),
+    poster: withBase('/images/demo-v2/poster-reel-04.jpg'),
+    badge: 'BENCH TRIMMING',
+    title: 'Measuring & Trimming Smart Film',
+    caption: 'Shop preparation: measuring and cutting full-size white PDLC film.',
   },
 ];
 
-const applications = [
+const photoGrid = [
   {
-    badge: 'P0 · PRIMARY COMPLIANCE ZONE',
-    title: 'Panoramic Roofs & Sunroofs',
-    desc: 'Fixed overhead glazing with zero movable track wear. Instant glare relief without mechanical sunshades.',
-    defaultState: 'frosted',
+    title: 'Panoramic Roofs & Overhead Glazing',
+    tag: 'PRIMARY ZONE',
     img: withBase('/images/demo-v2/hero-car.jpg'),
+    caption: 'Fixed overhead glass with instant glare and privacy control without mechanical sunshades.',
   },
   {
-    badge: 'P1 · HIGH-TICKET B2B',
-    title: 'Luxury Vans, Sprinters & RVs',
-    desc: 'Switchable executive cabin partitions and camper living-zone privacy without rattling blinds or curtains.',
-    defaultState: 'clear',
+    title: 'Showroom & Tint Shop Demo Panels',
+    tag: 'B2B DISPLAY',
     img: withBase('/images/demo-v2/real-showroom.jpg'),
+    caption: 'Mounted dual-panel shop demonstration glass converting walk-in tint and PPF clients.',
   },
   {
-    badge: 'P1 · PARKED & REAR PRIVACY',
-    title: 'Rear Cabin Privacy Zones',
-    desc: 'On-demand rear passenger and parked-vehicle privacy, evaluated strictly against local glazing regulations.',
-    defaultState: 'frosted',
-    img: withBase('/images/demo-v2/hero-privacy.jpg'),
+    title: 'Interior Cabin Clear vs. Frosted',
+    tag: 'REAL PHOTO',
+    img: withBase('/images/demo-v2/real-cabin.jpg'),
+    caption: 'Same interior seating perspective showing outward clarity when powered on and frosted privacy when powered off.',
   },
   {
-    badge: 'STUDIO & SHOWROOM',
-    title: 'Tint Shop Demos & Show Cars',
-    desc: '12V tabletop demo glass and show-vehicle builds that convert walk-in ceramic tint and PPF customers.',
-    defaultState: 'clear',
+    title: 'Low-Light Garage Remote Demo',
+    tag: 'REMOTE TEST',
     img: withBase('/images/demo-v2/real-garage.jpg'),
+    caption: 'Wireless remote activation toggling dark-tone automotive glass in a dim garage.',
+  },
+  {
+    title: 'White Edition Cabin Switching',
+    tag: 'WHITE TONE',
+    img: withBase('/images/demo-v2/real-white-cabin.jpg'),
+    caption: 'White film edition photographed from the cabin showing bright daylight diffusion when powered off.',
+  },
+  {
+    title: 'Raw Film Power OFF vs. ON',
+    tag: 'BENCH PROOF',
+    img: withBase('/images/demo-v2/real-handheld.jpg'),
+    caption: 'Handheld large-format PDLC sheet demonstrating instant transition prior to glass mounting.',
+  },
+  {
+    title: 'Copper Busbar & Lead Craft',
+    tag: 'HARDWARE',
+    img: withBase('/images/demo-v2/real-busbar.jpg'),
+    caption: 'Close-up of the conductive copper busbar strip and pre-soldered leads for concealed trim routing.',
+  },
+  {
+    title: 'Complete 0.45 mm Kit Flat-Lay',
+    tag: 'IN THE BOX',
+    img: withBase('/images/demo-v2/kit-flatlay.jpg'),
+    caption: 'Full kit reference including film sheets, controller, harnesses, and wireless remote.',
   },
 ];
 
-const layers = [
+const nichePills = [
+  'Panoramic Sunroofs',
+  'Luxury Vans & Sprinters',
+  'RV & Camper Partitions',
+  'Rear Cabin Privacy',
+  'Show Cars & Studios',
+  'Tint Shop Demo Stands',
+  '50 × 100 cm Side Kits',
+  '75 × 150 cm Oversized',
+  'Independent 4-Zone',
+  '1-to-4 Sync Kits',
+];
+
+const steps = [
   {
     num: '01',
-    name: 'Outer PET Protective Layer',
-    detail: 'Durable polyester outer skin protecting the active film stack during interior cabin care.',
-    active: false,
+    title: 'Pick your kit & film tone',
+    desc: 'Choose Independent (MODEL-D), Synchronous (1-to-4), or Large-Format (75 × 150 cm), then select White, Light Black, or Deep Black.',
   },
   {
     num: '02',
-    name: 'Transparent ITO Conductive Layer',
-    detail: 'Indium Tin Oxide conductive coating distributing uniform electrical field across the film.',
-    active: false,
+    title: 'Dry-fit film & wire 12V → 60V',
+    desc: 'Apply onto clean, dry glass at 10°C–35°C with zero soapy water. Keep a 2–3 mm edge gap, protect the copper busbar, and seal edges with neutral silicone.',
   },
   {
     num: '03',
-    name: 'Active PDLC Liquid Crystal Core',
-    detail: 'Disordered when unpowered (frosted privacy); aligned under controlled AC drive (transparent view).',
-    active: true,
-  },
-  {
-    num: '04',
-    name: 'Second ITO + Copper Busbar',
-    detail: 'Paired conductive electrode with edge busbar connected to the dedicated DC 12V→AC 60V controller.',
-    active: false,
-  },
-  {
-    num: '05',
-    name: 'Self-Adhesive Dry-Fit Backing (0.45 mm Total)',
-    detail: 'Dry-application adhesive layer installed without soapy slip water to protect electrical edges.',
-    active: false,
+    title: 'Insert CR2032 & pair remote',
+    desc: 'Install a locally sourced CR2032 3V coin cell into the wireless remote, test switching continuity, and deliver instant privacy.',
   },
 ];
 
 const faqs = [
   {
-    q: 'What is the real hardware difference between the Independent Control Kit and Synchronous Control Kit?',
-    a: 'The Independent Control Kit (MODEL-D) includes an individual DC 12V control box for each window (2 boxes for 2-door, 4 boxes for 4-door) plus a 10-key multi-channel remote, allowing each glass pane to switch independently or together. The Synchronous Control Kit uses one centralized 1-to-4 power supply with a 3-key remote so all connected windows switch together with simpler wiring.',
+    q: 'Are the videos and photos on this page real or CGI?',
+    a: 'All product kits, bench tests, cabin photos, copper busbar close-ups, and vertical switching videos on this page are unedited real photography and shop footage—zero 3D renders.',
   },
   {
-    q: 'What happens when the vehicle is turned off or loses 12V power?',
-    a: 'Standard automotive PDLC film defaults to its unpowered frosted (opaque) state when power is cut, and becomes clear when powered on. Exact fail-safe behavior and optical measurements are verified on physical samples prior to commercial claims.',
+    q: 'What happens to the film when the car is turned off?',
+    a: 'PDLC smart film defaults to its frosted privacy state when unpowered (Power OFF) and turns clear when powered through the dedicated DC 12V → AC 60V controller (Power ON).',
   },
   {
-    q: 'Is automotive smart film legal on front windshields or front side windows?',
-    a: 'Vehicle glazing laws vary strictly by state and country. TSCDRIVE does not make global legality claims and does not recommend installation on forward driving-visibility glass. Always prioritize panoramic roofs, sunroofs, rear partitions, and jurisdiction-verified rear glazing.',
+    q: 'Can this be installed on front windshields or front side windows?',
+    a: 'No universal driving-visibility or legality claim is made. TSCDRIVE prioritizes fixed panoramic roofs, rear glazing, luxury van partitions, and parked privacy applications. Always check target jurisdiction glazing regulations before installing on driving-visibility glass.',
   },
   {
-    q: 'Does installation use standard wet window-tint slip solution?',
-    a: 'No. Self-adhesive PDLC film is dry-applied onto thoroughly cleaned, dry glass with a 2–3 mm perimeter gap and neutral-cure edge sealing. Using soapy water near the conductive busbar can cause delamination or electrical shorts.',
+    q: 'Why do you recommend dry-fit installation instead of wet tint solution?',
+    a: 'Moisture and soapy slip solutions can compromise the conductive ITO layer and copper busbar edges. Always dry-fit onto thoroughly cleaned, dry glass at 10°C–35°C and seal exposed edges with neutral-cure silicone.',
   },
   {
-    q: 'Why is the CR2032 remote battery not included in international shipments?',
-    a: 'Due to international air-freight aviation safety regulations, the wireless remote controller ships without its CR2032 3V lithium coin cell. Installers and buyers should source a standard CR2032 battery locally before testing.',
+    q: 'Are optical VLT, Haze, or UV rejection percentages certified yet?',
+    a: 'No unverified optical numbers are published. Exact VLT, haze, and UV figures will be added only after controlled physical meter verification on production samples.',
+  },
+  {
+    q: 'Is the remote battery included in international shipping?',
+    a: 'No. Due to international air-freight safety rules, remotes ship without the CR2032 3V coin battery. Install a standard local CR2032 cell before pairing.',
   },
 ];
 ---
 
-<div class="v2-root" data-v2-root>
-  <!-- Top Demo Switcher Bar -->
-  <div class="v2-demo-bar" role="region" aria-label="Demo version switcher">
-    <div class="v2-container v2-demo-bar-inner">
+<div class="mf-root" data-mf-root>
+  <!-- Top Compact Demo Switcher -->
+  <div class="mf-demo-bar" role="region" aria-label="Demo version switcher">
+    <div class="mf-container mf-demo-bar-inner">
       <span>
-        <strong>TSCDRIVE V2 PREVIEW</strong> · Option B (Phase Glass Editorial) + Real Clean Media + 25-Hub Architecture
+        <strong>TSCDRIVE V2 MEDIA-FIRST</strong> · Reference: SmartFilm Rhythm + Real Clean Videos &amp; Photos
       </span>
-      <div class="v2-demo-pills">
-        <a href={withBase('/demo/v2/')} class="v2-pill v2-pill-active" aria-current="page">V2 Redesign (Active)</a>
-        <a href={withBase('/demo/editorial/')} class="v2-pill">Old Option B</a>
-        <a href={withBase('/demo/dark/')} class="v2-pill">Option A (Dark)</a>
-        <a href={withBase('/')} class="v2-pill v2-pill-ghost">Phase 1 Baseline</a>
+      <div class="mf-demo-pills">
+        <a href={withBase('/demo/v2/')} class="mf-pill mf-pill-active" aria-current="page">V2 Media-First (Active)</a>
+        <a href={withBase('/demo/editorial/')} class="mf-pill">Old Option B</a>
+        <a href={withBase('/demo/dark/')} class="mf-pill">Option A (Dark)</a>
+        <a href={withBase('/')} class="mf-pill mf-pill-ghost">Baseline</a>
       </div>
     </div>
   </div>
 
-  <!-- Sticky Frosted Navigation (Aligned with 25-Hub Final SEO Architecture) -->
-  <header class="v2-header">
-    <div class="v2-container v2-header-inner">
-      <a href={withBase('/demo/v2/')} class="v2-brand">
-        <span class="v2-brand-icon" aria-hidden="true"></span>
-        <span class="v2-brand-name">{siteData.brandName}</span>
-        <span class="v2-brand-sub">AUTOMOTIVE SMART FILM</span>
-      </a>
+  <!-- Sticky Dark Navigation Bar (SmartFilm-inspired) -->
+  <header class="mf-header">
+    <div class="mf-container mf-header-inner">
+      <div class="mf-brand-group">
+        <a href={withBase('/demo/v2/')} class="mf-brand">
+          <span class="mf-brand-mark" aria-hidden="true"></span>
+          <span class="mf-brand-name">{siteData.brandName}</span>
+        </a>
+        <span class="mf-brand-badge">Aftermarket PDLC</span>
+      </div>
 
-      <nav class="v2-nav" aria-label="Primary navigation">
-        <a href="#products">Products</a>
-        <a href="#proof">Real Demos</a>
-        <a href="#applications">Applications</a>
-        <a href="#technology">Technology</a>
-        <a href="#installation">Installation</a>
-        <a href="#configurator" class="v2-nav-b2b">For Business</a>
+      <nav class="mf-nav" aria-label="Primary navigation">
+        <a href="#live-demo">Live Demo</a>
+        <a href="#kits">Kits</a>
+        <a href="#real-videos">Real Videos</a>
+        <a href="#gallery">Applications</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#faq">FAQ</a>
       </nav>
 
-      <div class="v2-header-cta">
-        <a href="#inquiry" class="v2-btn v2-btn-primary v2-btn-sm">Request Sample</a>
+      <div class="mf-header-ctas">
+        <a href="#configurator" class="mf-btn mf-btn-white mf-btn-sm">Configure Kit</a>
+        <a href="#inquiry" class="mf-btn mf-btn-accent mf-btn-sm">Request Sample</a>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- 1. FULL-BLEED PHOTO HERO WITH INTERACTIVE ROCKER SWITCH -->
-    <section class="v2-hero" data-hero-root data-state="clear" data-tone="light-black">
-      <div class="v2-hero-media" aria-hidden="true">
-        <img
-          src={withBase('/images/demo-v2/hero-car.jpg')}
-          alt=""
-          class="v2-hero-img v2-hero-img-clear"
-        />
-        <img
-          src={withBase('/images/demo-v2/hero-privacy.jpg')}
-          alt=""
-          class="v2-hero-img v2-hero-img-frosted"
-        />
-        <div class="v2-hero-scrim"></div>
+    <!-- SCREEN 1: FULL-BLEED LOOPING VIDEO HERO -->
+    <section class="mf-hero">
+      <div class="mf-hero-media">
+        <video
+          class="mf-hero-video"
+          data-hero-video
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+          poster={withBase('/images/demo-v2/poster-hero-mpv.jpg')}
+        >
+          <source src={withBase('/videos/demo-v2/hero-mpv-loop.mp4')} type="video/mp4" />
+        </video>
+        <div class="mf-hero-scrim" aria-hidden="true"></div>
       </div>
 
-      <div class="v2-container v2-hero-grid">
-        <div class="v2-hero-copy">
-          <span class="v2-eyebrow v2-eyebrow-light">SMART TINT FOR CARS · AFTERMARKET PDLC</span>
-          <h1>Switchable Smart Tint for Cars, Built for Modern Auto Shops.</h1>
-          <p class="v2-hero-lead">
-            Instant clear-to-frosted privacy for panoramic roofs, rear windshields, and luxury van
-            partitions. Engineered around 0.45 mm self-adhesive PDLC kits for window tint shops,
-            detailing studios, and vehicle upfitters.
+      <div class="mf-container mf-hero-content">
+        <div class="mf-hero-copy">
+          <button
+            type="button"
+            class="mf-hero-pill"
+            data-video-trigger
+            data-video-src={withBase('/videos/demo-v2/demo-mpv-full.mp4')}
+            data-video-title="TSCDRIVE MPV Panoramic Roof & Side Glass — Real Vehicle Demo"
+          >
+            <span class="mf-hero-pill-dot" aria-hidden="true">▷</span>
+            <span>Real MPV Sunroof Footage · Watch Full Video →</span>
+          </button>
+
+          <p class="mf-eyebrow">AUTOMOTIVE SMART FILM · AFTERMARKET PDLC</p>
+          <h1>Switchable Smart Tint at the Touch of a Button.</h1>
+          <p class="mf-hero-lead">
+            Instant clear-to-frosted privacy for panoramic roofs, rear glass, and luxury van
+            partitions. Engineered for tint shops, upfitters, and wholesale partners.
           </p>
 
-          <div class="v2-hero-actions">
-            <a href="#inquiry" class="v2-btn v2-btn-primary">Request Installer Sample Kit</a>
-            <a href="#products" class="v2-btn v2-btn-glass">Compare the 3 Kits</a>
-          </div>
-
-          <div class="v2-hero-trust">
-            <span>3 Dedicated Kit Architectures</span>
-            <span>·</span>
-            <span>DC 12V to AC 60V Drive</span>
-            <span>·</span>
-            <span>B2B &amp; Shop Support</span>
-          </div>
-
-          <div class="v2-status-strip" aria-live="polite">
-            <div class="v2-stat">
-              <strong data-hero-state>POWER ON · CLEAR</strong>
-              <span>FILM STATE</span>
-            </div>
-            <div class="v2-stat-sep"></div>
-            <div class="v2-stat">
-              <strong data-hero-tone>LIGHT BLACK</strong>
-              <span>CANDIDATE TONE</span>
-            </div>
-            <div class="v2-stat-sep"></div>
-            <div class="v2-stat">
-              <strong data-hero-privacy>OPEN VIEW</strong>
-              <span>CABIN PRIVACY</span>
-            </div>
+          <div class="mf-hero-actions">
+            <a href="#inquiry" class="mf-btn mf-btn-accent mf-btn-lg">Request Sample Quote →</a>
+            <a href="#live-demo" class="mf-btn mf-btn-glass mf-btn-lg">Tap the Glass Demo</a>
           </div>
         </div>
 
-        <!-- Physical Rocker Switch Card -->
-        <div class="v2-switch-col">
-          <div class="v2-switch-card">
-            <div class="v2-switch-badge">
-              <span class="v2-live-dot"></span>
-              <span>LIVE DEMO · TRY THE SWITCH</span>
+        <div class="mf-hero-controls">
+          <button type="button" class="mf-video-ctrl" data-hero-toggle aria-pressed="false">
+            ❚❚ Pause background video
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom 4-Column Verified Fact Strip -->
+      <div class="mf-hero-strip">
+        <div class="mf-container mf-hero-strip-grid">
+          {heroStats.map((stat) => (
+            <div class="mf-stat-item">
+              <strong>{stat.value}</strong>
+              <span>{stat.label}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: 50/50 INTERACTIVE STAGE ("WATCH IT SWITCH. TAP THE GLASS.") -->
+    <section class="mf-section mf-surface-paper" id="live-demo">
+      <div class="mf-container mf-split-stage">
+        <!-- Left: Large Media Stage + Pill Tabs -->
+        <div class="mf-stage-col">
+          <div class="mf-stage-frame" data-stage-root data-active-tab="video">
+            <!-- Panel 1: Looping Remote Switching Video -->
+            <div class="mf-stage-panel is-active" data-stage-panel="video">
+              <video
+                class="mf-stage-video"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                poster={withBase('/images/demo-v2/poster-remote-stage.jpg')}
+              >
+                <source src={withBase('/videos/demo-v2/demo-remote-stage.mp4')} type="video/mp4" />
+              </video>
+              <button
+                type="button"
+                class="mf-stage-pill-bl"
+                data-video-trigger
+                data-video-src={withBase('/videos/demo-v2/demo-remote-stage.mp4')}
+                data-video-title="Wireless Remote Switching — Real Glass Bench Demo"
+              >
+                ▷ Watch full video with controls
+              </button>
             </div>
 
-            <button
-              type="button"
-              class="v2-rocker"
-              data-hero-toggle
-              aria-pressed="false"
-              aria-label="Toggle hero smart tint between clear and frosted privacy state"
+            <!-- Panel 1B: 3-Tone Side-by-Side Comparison Video -->
+            <div class="mf-stage-panel" data-stage-panel="tones">
+              <video
+                class="mf-stage-video"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                poster={withBase('/images/demo-v2/poster-3tone.jpg')}
+              >
+                <source src={withBase('/videos/demo-v2/demo-3tone-compare.mp4')} type="video/mp4" />
+              </video>
+              <button
+                type="button"
+                class="mf-stage-pill-bl"
+                data-video-trigger
+                data-video-src={withBase('/videos/demo-v2/demo-3tone-compare.mp4')}
+                data-video-title="3 Film Tones Side-by-Side Live Switching Comparison"
+              >
+                ▷ Watch 3-tone video with controls
+              </button>
+            </div>
+
+            <!-- Panel 2: Tap-to-Switch Photo Stage -->
+            <div
+              class="mf-stage-panel mf-tap-panel"
+              data-stage-panel="tap"
+              data-tap-state="clear"
+              role="button"
+              tabindex="0"
+              aria-label="Tap glass to switch between clear and frosted privacy"
             >
-              <span class="v2-rocker-label v2-rocker-top">ON · CLEAR</span>
-              <span class="v2-rocker-mid">TSCDRIVE</span>
-              <span class="v2-rocker-label v2-rocker-bot">OFF · PRIVATE</span>
-            </button>
-
-            <div class="v2-tone-bar" role="group" aria-label="Select candidate film tone">
-              <button type="button" class="v2-tone-btn" data-set-tone="white">White</button>
-              <button type="button" class="v2-tone-btn is-active" data-set-tone="light-black">Light Black</button>
-              <button type="button" class="v2-tone-btn" data-set-tone="deep-black">Deep Black</button>
+              <img
+                src={withBase('/images/demo-v2/hero-car.jpg')}
+                alt="Clear powered-on automotive smart film"
+                class="mf-tap-img mf-tap-clear"
+              />
+              <img
+                src={withBase('/images/demo-v2/hero-privacy.jpg')}
+                alt="Frosted powered-off automotive smart film privacy"
+                class="mf-tap-img mf-tap-frosted"
+              />
+              <span class="mf-stage-pill-tr">Tap glass to switch</span>
+              <span class="mf-stage-pill-bl mf-tap-status" data-tap-label>
+                <span class="mf-status-dot"></span> Power ON · Clear View
+              </span>
             </div>
 
-            <p class="v2-switch-note">
-              Visual switching preview · Optical VLT &amp; haze readings confirmed via sample testing
-            </p>
+            <!-- Panel 3: Drag Split Slider -->
+            <div class="mf-stage-panel mf-drag-panel" data-stage-panel="split" style="--pos: 50%;">
+              <div class="mf-drag-pane">
+                <img src={withBase('/images/demo-v2/hero-car.jpg')} alt="Clear state smart tint" />
+                <span class="mf-drag-tag mf-drag-l">POWER ON · CLEAR</span>
+              </div>
+              <div class="mf-drag-pane mf-drag-clip">
+                <img src={withBase('/images/demo-v2/hero-privacy.jpg')} alt="Frosted privacy smart tint" />
+                <span class="mf-drag-tag mf-drag-r">POWER OFF · PRIVACY</span>
+              </div>
+              <div class="mf-drag-divider" aria-hidden="true">
+                <div class="mf-drag-line"></div>
+                <div class="mf-drag-knob">◂ ▸</div>
+              </div>
+              <input
+                type="range"
+                min="8"
+                max="92"
+                value="50"
+                class="mf-drag-range"
+                aria-label="Drag to compare clear and frosted smart film"
+                data-drag-range
+              />
+            </div>
+
+            <!-- Panel 4: Cabin View -->
+            <div
+              class="mf-stage-panel mf-photo-panel"
+              data-stage-panel="cabin"
+              data-lightbox-trigger
+              data-src={withBase('/images/demo-v2/real-cabin.jpg')}
+              data-title="Interior Cabin View — Clear vs. Frosted"
+              data-caption="Same interior seating perspective showing outward visibility when powered on and frosted privacy when powered off."
+            >
+              <img src={withBase('/images/demo-v2/real-cabin.jpg')} alt="Interior cabin smart film ON and OFF real photo" />
+              <span class="mf-stage-pill-tr">Click to zoom ↗</span>
+              <span class="mf-stage-pill-bl">Real Cabin Interior Photo</span>
+            </div>
+
+            <!-- Panel 5: White Edition -->
+            <div
+              class="mf-stage-panel mf-photo-panel"
+              data-stage-panel="white"
+              data-lightbox-trigger
+              data-src={withBase('/images/demo-v2/real-white-cabin.jpg')}
+              data-title="White Film Edition — Cabin Daylight Switching"
+              data-caption="Unedited cabin photograph demonstrating the high-daylight White smart film edition."
+            >
+              <img src={withBase('/images/demo-v2/real-white-cabin.jpg')} alt="White edition automotive smart film cabin photo" />
+              <span class="mf-stage-pill-tr">Click to zoom ↗</span>
+              <span class="mf-stage-pill-bl">White Film Edition · Real Photo</span>
+            </div>
+          </div>
+
+          <!-- Stage Selector Pills -->
+          <div class="mf-stage-tabs" role="tablist" aria-label="Interactive demo views">
+            {stageTabs.map((tab, idx) => (
+              <button
+                type="button"
+                role="tab"
+                class:list={['mf-tab-chip', idx === 0 && 'is-active']}
+                aria-selected={idx === 0 ? 'true' : 'false'}
+                data-stage-tab={tab.id}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <!-- Right: Crisp Copy + 3 Green Check Bullets -->
+        <div class="mf-stage-copy">
+          <p class="mf-eyebrow">TRY IT LIVE</p>
+          <h2>Watch real glass switch. Tap to test it yourself.</h2>
+          <p class="mf-lead-text">
+            No computer renders or stock illusions. Switch between live footage, tap-to-toggle glass,
+            and real interior photographs captured on actual automotive film sheets.
+          </p>
+
+          <ul class="mf-check-list">
+            <li>
+              <span class="mf-check-icon" aria-hidden="true">✓</span>
+              <span><strong>Unpowered privacy by default:</strong> frosted when power is off, clear when driven via DC 12V → AC 60V controller.</span>
+            </li>
+            <li>
+              <span class="mf-check-icon" aria-hidden="true">✓</span>
+              <span><strong>Three distinct film tones:</strong> White, Light Black, and Deep Black available across all three kit architectures.</span>
+            </li>
+            <li>
+              <span class="mf-check-icon" aria-hidden="true">✓</span>
+              <span><strong>Zero mechanical blinds:</strong> clean dry-fit retrofit built for panoramic roofs, rear glass, and VIP van cabins.</span>
+            </li>
+          </ul>
+
+          <div class="mf-copy-actions">
+            <a href="#kits" class="mf-btn mf-btn-dark">Compare 3 Kit Systems</a>
+            <a href="#real-videos" class="mf-btn mf-btn-outline">Watch Site Videos</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. THREE DEDICATED PRODUCT KITS (CRISP WHITE ENGINEERING SECTION) -->
-    <section class="v2-section v2-bg-white" id="products">
-      <div class="v2-container">
-        <div class="v2-head-split">
-          <div>
-            <span class="v2-eyebrow">THREE ZERO-OVERLAP PRODUCT ARCHITECTURES</span>
-            <h2>Choose the right kit for the glass zone and control style.</h2>
-            <p class="v2-sub">
-              Every TSCDRIVE kit is separated by real hardware architecture—so installers never
-              confuse independent per-window control boxes with centralized 1-to-4 kits or
-              oversized roof/rear sheets.
-            </p>
-          </div>
-          <a href="#configurator" class="v2-link-arrow">Not sure which kit? Use the Kit Selector →</a>
+    <!-- SCREEN 3: THREE CORE KIT CARDS WITH LIVE TONE IMAGE SWITCHING -->
+    <section class="mf-section mf-surface-white" id="kits">
+      <div class="mf-container">
+        <div class="mf-section-head mf-head-center">
+          <p class="mf-eyebrow">THREE WAYS TO BUILD</p>
+          <h2>Pick the kit architecture that fits your vehicle</h2>
+          <p class="mf-sub-text">
+            Every product line has a distinct controller and sheet format. Tap the color dots on any
+            card to preview real unwatermarked kit photos.
+          </p>
         </div>
 
-        <div class="v2-product-grid">
-          {products.map((p) => (
-            <article class="v2-product-card">
-              <div class="v2-product-img-wrap">
-                <span class="v2-product-badge">{p.badge}</span>
-                <img src={p.image} alt={p.imageAlt} loading="lazy" />
-              </div>
-              <div class="v2-product-body">
-                <h3>{p.title}</h3>
-                <p class="v2-product-sub">{p.subtitle}</p>
-                <ul class="v2-check-list">
-                  {p.specs.map((s) => (
-                    <li>{s}</li>
+        <div class="mf-kit-grid">
+          {products.map((prod) => (
+            <article class="mf-kit-card" data-kit-card>
+              <div class="mf-kit-media">
+                <img
+                  src={prod.tones[0].img}
+                  alt={`${prod.title} — ${prod.tones[0].label}`}
+                  data-kit-img
+                  data-lightbox-trigger
+                  data-src={prod.tones[0].img}
+                  data-title={`${prod.title} (${prod.tones[0].label})`}
+                  data-caption={prod.callout}
+                  loading="lazy"
+                />
+                <div class="mf-tone-bar" role="group" aria-label={`Preview film tones for ${prod.title}`}>
+                  {prod.tones.map((t, tIdx) => (
+                    <button
+                      type="button"
+                      class:list={['mf-tone-btn', tIdx === 0 && 'is-active']}
+                      data-tone-img={t.img}
+                      data-tone-label={t.label}
+                      data-prod-title={prod.title}
+                      title={t.label}
+                    >
+                      <span class="mf-tone-dot" style={`background:${t.swatch};`}></span>
+                      <span>{t.label}</span>
+                    </button>
                   ))}
-                </ul>
-                <p class="v2-product-audience">{p.audience}</p>
-                <div class="v2-product-foot">
-                  <button
-                    type="button"
-                    class="v2-btn v2-btn-outline v2-btn-full"
-                    data-pick-kit={p.presetKit}
-                  >
-                    Select for Sample Inquiry →
-                  </button>
                 </div>
+              </div>
+
+              <div class="mf-kit-body">
+                <p class="mf-eyebrow mf-eyebrow-sm">{prod.eyebrow}</p>
+                <h3>{prod.title}</h3>
+                <p class="mf-kit-desc">{prod.desc}</p>
+                <div class="mf-kit-callout">{prod.callout}</div>
+                <a
+                  href="#configurator"
+                  class:list={[
+                    'mf-btn',
+                    'mf-btn-full',
+                    prod.ctaStyle === 'accent' ? 'mf-btn-accent' : 'mf-btn-dark',
+                  ]}
+                  data-preset-kit={prod.presetKit}
+                >
+                  {prod.ctaLabel}
+                </a>
               </div>
             </article>
           ))}
@@ -336,1815 +566,2096 @@ const faqs = [
       </div>
     </section>
 
-    <!-- 3. REAL PHOTO DRAG COMPARISON + 4-CARD UNWATERMARKED PROOF GALLERY (COOL GRAY SECTION) -->
-    <section class="v2-section v2-bg-gray" id="proof">
-      <div class="v2-container">
-        <div class="v2-head-split">
+    <!-- SCREEN 4: DARK PORTRAIT REAL-WORLD VIDEO REEL ("REAL GLASS. FILMED ON SITE.") -->
+    <section class="mf-section mf-surface-dark" id="real-videos">
+      <div class="mf-container">
+        <div class="mf-head-row">
           <div>
-            <span class="v2-eyebrow">ONE GLASS · TWO STATES</span>
-            <h2>See the clear-to-frosted transition in real automotive environments.</h2>
-            <p class="v2-sub">
-              Drag the divider to compare transparent vs. frosted privacy, then inspect unedited
-              bench, cabin, and low-light remote switching photographs below.
+            <p class="mf-eyebrow">REAL FOOTAGE · ZERO CGI</p>
+            <h2>Real glass. Filmed on site.</h2>
+            <p class="mf-sub-text mf-sub-dark">
+              Raw vertical clips captured on actual smart film sheets, cabin windows, and wireless
+              remotes. Click any video to open the full player.
             </p>
           </div>
+          <button
+            type="button"
+            class="mf-link-btn"
+            data-video-trigger
+            data-video-src={withBase('/videos/demo-v2/demo-mpv-full.mp4')}
+            data-video-title="TSCDRIVE MPV Panoramic Roof & Side Glass — Full Real Demo"
+          >
+            Watch full MPV roof demo ▷
+          </button>
         </div>
 
-        <!-- Photo Drag Split Slider -->
-        <div class="v2-split-box" data-split-box style="--pos: 50%;">
-          <div class="v2-split-pane">
-            <img src={withBase('/images/demo-v2/hero-car.jpg')} alt="Clear state smart tint preview" />
-            <span class="v2-split-tag v2-split-tag-l">POWER ON · CLEAR</span>
-          </div>
-          <div class="v2-split-pane v2-split-clip">
-            <img src={withBase('/images/demo-v2/hero-privacy.jpg')} alt="Frosted private state smart tint preview" />
-            <span class="v2-split-tag v2-split-tag-r">POWER OFF · PRIVACY</span>
-          </div>
-          <div class="v2-split-bar" aria-hidden="true">
-            <div class="v2-split-line"></div>
-            <div class="v2-split-knob">◂ ▸</div>
-          </div>
-          <input
-            type="range"
-            min="8"
-            max="92"
-            value="50"
-            class="v2-split-input"
-            data-split-input
-            aria-label="Drag to compare clear and frosted smart tint states"
-          />
-        </div>
-
-        <!-- 4 Real Unwatermarked Photos -->
-        <div class="v2-proof-grid">
-          {realGallery.map((item) => (
-            <figure class="v2-proof-card">
-              <button type="button" class="v2-proof-thumb" data-lightbox-src={item.img} data-lightbox-title={item.title}>
-                <img src={item.img} alt={item.title} loading="lazy" />
-                <span class="v2-zoom-chip">Inspect ↗</span>
-              </button>
-              <figcaption>
-                <span class="v2-proof-tag">{item.tag}</span>
-                <h3>{item.title}</h3>
-                <p>{item.caption}</p>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. INTERACTIVE APPLICATION CARDS (CRISP WHITE SECTION) -->
-    <section class="v2-section v2-bg-white" id="applications">
-      <div class="v2-container">
-        <div class="v2-head-split">
-          <div>
-            <span class="v2-eyebrow">TAP ANY CARD TO TOGGLE PRIVACY</span>
-            <h2>Prioritized around compliant, high-demand vehicle glass zones.</h2>
-            <p class="v2-sub">
-              Click any card below to toggle its glass state. TSCDRIVE evaluates panoramic roofs,
-              interior partitions, and rear glazing separately—never making blanket driving-window
-              promises.
-            </p>
-          </div>
-        </div>
-
-        <div class="v2-app-grid">
-          {applications.map((app) => (
-            <button
-              type="button"
-              class="v2-app-card"
-              data-app-toggle
-              data-state={app.defaultState}
-              aria-pressed={app.defaultState === 'frosted' ? 'true' : 'false'}
-            >
-              <img src={app.img} alt="" class="v2-app-img" loading="lazy" />
-              <div class="v2-app-frost"></div>
-              <div class="v2-app-top">
-                <span class="v2-app-badge">{app.badge}</span>
-                <span class="v2-app-pill" data-app-label>
-                  {app.defaultState === 'frosted' ? 'PRIVATE' : 'CLEAR'}
-                </span>
-              </div>
-              <div class="v2-app-bottom">
-                <h3>{app.title}</h3>
-                <p>{app.desc}</p>
-                <span class="v2-app-hint">Tap card to switch →</span>
-              </div>
-            </button>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. FIVE LAYERS & REAL HARDWARE / INSTALLATION TRANSPARENCY (COOL GRAY SECTION) -->
-    <section class="v2-section v2-bg-gray" id="technology">
-      <div class="v2-container">
-        <div class="v2-head-split">
-          <div>
-            <span class="v2-eyebrow">ENGINEERING &amp; INSTALLATION TRANSPARENCY</span>
-            <h2>Five layers. 0.45 mm profile. Built for dry-fit 12V integration.</h2>
-            <p class="v2-sub">
-              Hover or tap any layer to inspect the PDLC stack. Below, inspect the real flat-lay
-              hardware kit and essential shop electrical notes.
-            </p>
-          </div>
-        </div>
-
-        <div class="v2-tech-grid" data-layers-root>
-          <div class="v2-layer-list">
-            {layers.map((layer, idx) => (
+        <div class="mf-reel-grid">
+          {videoReels.map((reel) => (
+            <article class="mf-reel-card">
               <button
                 type="button"
-                class:list={['v2-layer-btn', layer.active && 'is-active']}
-                data-layer-idx={idx}
+                class="mf-reel-media"
+                data-video-trigger
+                data-video-src={reel.src}
+                data-video-title={reel.title}
+                aria-label={`Play ${reel.title}`}
               >
-                <span class="v2-layer-num">{layer.num}</span>
-                <div>
-                  <strong>{layer.name}</strong>
-                  <p>{layer.detail}</p>
-                </div>
+                <video
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                  poster={reel.poster}
+                >
+                  <source src={reel.src} type="video/mp4" />
+                </video>
+                <span class="mf-reel-badge">{reel.badge}</span>
+                <span class="mf-reel-play" aria-hidden="true">▷</span>
               </button>
-            ))}
-          </div>
-
-          <div class="v2-tech-visuals">
-            <div class="v2-iso-card">
-              <div class="v2-iso-stack">
-                {layers.map((layer, idx) => (
-                  <div class:list={['v2-iso-plate', layer.active && 'is-active']} data-plate-idx={idx}>
-                    {layer.num} · {layer.name}
-                  </div>
-                ))}
+              <div class="mf-reel-meta">
+                <h3>{reel.title}</h3>
+                <p>{reel.caption}</p>
               </div>
-            </div>
-
-            <div class="v2-hardware-card" id="installation">
-              <img
-                src={withBase('/images/demo-v2/kit-flatlay.jpg')}
-                alt="Complete 0.45 mm automotive PDLC smart film kit flat-lay with controller, wiring harnesses, copper busbars, and remote"
-                loading="lazy"
-              />
-              <div class="v2-hardware-meta">
-                <strong>Complete Kit Hardware Reference</strong>
-                <span>50 × 100 cm sheet · 0.45 mm thickness · Dry-fit install (no soapy water)</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 3 Honest Shop & Shipping Callouts -->
-        <div class="v2-callout-grid">
-          <div class="v2-callout">
-            <span class="v2-callout-num">ELECTRICAL</span>
-            <h3>DC 12V Input → AC 60V Output</h3>
-            <p>
-              Controllers convert vehicle 12V DC to dedicated AC drive voltage for the PDLC film.
-              Always route wires clear of window tracks and verify continuity before final trim.
-            </p>
-          </div>
-          <div class="v2-callout">
-            <span class="v2-callout-num">INSTALLATION</span>
-            <h3>Dry-Fit Only · 2–3 mm Edge Gap</h3>
-            <p>
-              Apply onto clean, dry glass at 10°C–35°C without wet slip solution. Protect the
-              conductive copper busbar and seal exposed edges with neutral-cure silicone.
-            </p>
-          </div>
-          <div class="v2-callout v2-callout-media">
-            <div>
-              <span class="v2-callout-num">SHIPPING NOTICE</span>
-              <h3>CR2032 Battery Not Included</h3>
-              <p>
-                Per international air-freight safety rules, remotes ship without the CR2032 3V coin
-                cell. Install a local CR2032 battery prior to pairing.
-              </p>
-            </div>
-            <img
-              src={withBase('/images/demo-v2/remote-cr2032.jpg')}
-              alt="Wireless remote CR2032 battery compartment notice"
-              loading="lazy"
-            />
-          </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>
 
-    <!-- 6. B2B KIT CONFIGURATOR (CRISP WHITE SECTION) -->
-    <section class="v2-section v2-bg-white" id="configurator">
-      <div class="v2-container">
-        <div class="v2-head-split">
-          <div>
-            <span class="v2-eyebrow">FOR TINT SHOPS, DETAILERS &amp; DISTRIBUTORS</span>
-            <h2>Configure your evaluation kit in 30 seconds.</h2>
-            <p class="v2-sub">
-              Select the exact hardware kit, candidate tone, and business profile below. Your
-              selections load directly into the sample inquiry form.
-            </p>
-          </div>
+    <!-- SCREEN 5: 4×2 FULL-BLEED PHOTO GRID ("WHERE IT GOES & HARDWARE PROOF") -->
+    <section class="mf-section mf-surface-white" id="gallery">
+      <div class="mf-container">
+        <div class="mf-section-head">
+          <p class="mf-eyebrow">WHERE IT GOES &amp; HARDWARE PROOF</p>
+          <h2>Every angle, from panoramic glass to copper busbar</h2>
+          <p class="mf-sub-text">
+            Tap any tile to inspect full-resolution unwatermarked photography.
+          </p>
         </div>
 
-        <div class="v2-cfg-grid" data-cfg-root>
-          <div class="v2-cfg-left">
-            <div class="v2-cfg-block">
-              <span class="v2-cfg-label">01 · Hardware Kit Architecture</span>
-              <div class="v2-cfg-pills" data-cfg-key="kit">
-                <button type="button" class="v2-cfg-pill is-active" data-val="Independent Control Kit (MODEL-D)">
-                  Independent Control (MODEL-D)
-                </button>
-                <button type="button" class="v2-cfg-pill" data-val="Synchronous Control Kit (1-to-4)">
-                  Synchronous Control (1-to-4)
-                </button>
-                <button type="button" class="v2-cfg-pill" data-val="Large-Format Rear & Roof Kit (75×150 cm)">
-                  Large-Format Rear &amp; Roof (75×150 cm)
-                </button>
+        <div class="mf-photo-grid">
+          {photoGrid.map((item) => (
+            <button
+              type="button"
+              class="mf-photo-tile"
+              data-lightbox-trigger
+              data-src={item.img}
+              data-title={item.title}
+              data-caption={item.caption}
+            >
+              <img src={item.img} alt={item.title} loading="lazy" />
+              <div class="mf-photo-scrim" aria-hidden="true"></div>
+              <span class="mf-photo-tag">{item.tag}</span>
+              <div class="mf-photo-footer">
+                <h3>{item.title}</h3>
+                <span class="mf-photo-arrow" aria-hidden="true">↗</span>
               </div>
-            </div>
-
-            <div class="v2-cfg-block">
-              <span class="v2-cfg-label">02 · Coverage / Door Set</span>
-              <div class="v2-cfg-pills" data-cfg-key="size">
-                <button type="button" class="v2-cfg-pill" data-val="2-Door Set (2 × 50×100 cm)">2-Door Set</button>
-                <button type="button" class="v2-cfg-pill is-active" data-val="4-Door Set (4 × 50×100 cm)">4-Door Set</button>
-                <button type="button" class="v2-cfg-pill" data-val="Single Large Sheet (75×150 cm)">Rear / Roof (75×150 cm)</button>
-                <button type="button" class="v2-cfg-pill" data-val="Shop Demo Sample Pack">Shop Demo Pack</button>
-              </div>
-            </div>
-
-            <div class="v2-cfg-block">
-              <span class="v2-cfg-label">03 · Candidate Film Tone</span>
-              <div class="v2-cfg-pills" data-cfg-key="tone">
-                <button type="button" class="v2-cfg-pill" data-val="White">White</button>
-                <button type="button" class="v2-cfg-pill is-active" data-val="Light Black (Grey)">Light Black / Grey</button>
-                <button type="button" class="v2-cfg-pill" data-val="Deep Black">Deep Black</button>
-              </div>
-            </div>
-
-            <div class="v2-cfg-block">
-              <span class="v2-cfg-label">04 · Business Channel</span>
-              <div class="v2-cfg-pills" data-cfg-key="channel">
-                <button type="button" class="v2-cfg-pill is-active" data-val="Window Tint / Detailing Shop">Tint / Detailing Shop</button>
-                <button type="button" class="v2-cfg-pill" data-val="Van / RV Upfitter">Van / RV Upfitter</button>
-                <button type="button" class="v2-cfg-pill" data-val="Regional Distributor">Regional Distributor</button>
-                <button type="button" class="v2-cfg-pill" data-val="Vehicle Owner">Vehicle Owner</button>
-              </div>
-            </div>
-          </div>
-
-          <aside class="v2-cfg-summary">
-            <span class="v2-eyebrow">YOUR EVALUATION PROFILE</span>
-            <h3 data-out="kit">Independent Control Kit (MODEL-D)</h3>
-            <p class="v2-cfg-note">
-              Commercial wholesale tiers, sample lead times, and verified optical test sheets are
-              provided during B2B onboarding.
-            </p>
-            <dl class="v2-cfg-dl">
-              <div><dt>Coverage</dt><dd data-out="size">4-Door Set (4 × 50×100 cm)</dd></div>
-              <div><dt>Film Tone</dt><dd data-out="tone">Light Black (Grey)</dd></div>
-              <div><dt>Channel</dt><dd data-out="channel">Window Tint / Detailing Shop</dd></div>
-            </dl>
-            <button type="button" class="v2-btn v2-btn-primary v2-btn-full" data-apply-cfg>
-              Load into Sample Inquiry Form ↓
             </button>
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. THREE-STEP PROCESS + TRANSPARENT FAQ (COOL GRAY SECTION) -->
-    <section class="v2-section v2-bg-gray" id="faq">
-      <div class="v2-container">
-        <div class="v2-head-split">
-          <div>
-            <span class="v2-eyebrow">SIMPLE B2B ONBOARDING</span>
-            <h2>From sample evaluation to shop rollout, in three steps.</h2>
-          </div>
+          ))}
         </div>
 
-        <div class="v2-steps-grid">
-          <div class="v2-step">
-            <span>01</span>
-            <h3>Share Glass Zone &amp; Market</h3>
-            <p>Tell us your target vehicle glass zones, preferred tone, and country/state compliance context.</p>
-          </div>
-          <div class="v2-step">
-            <span>02</span>
-            <h3>Bench-Test a Physical Sample</h3>
-            <p>Verify clear-state optical clarity, frosted privacy, 12V→60V switching, and dry-fit handling in your bay.</p>
-          </div>
-          <div class="v2-step">
-            <span>03</span>
-            <h3>Launch &amp; Restock</h3>
-            <p>Offer switchable roof, partition, or rear privacy upgrades with predictable kit packaging and spare remotes.</p>
-          </div>
-        </div>
-
-        <div class="v2-faq-block">
-          <span class="v2-eyebrow">HONEST ANSWERS</span>
-          <h2>Frequently Asked Questions</h2>
-          <div class="v2-faq-list">
-            {faqs.map((f) => (
-              <details class="v2-faq-item">
-                <summary>
-                  <span>{f.q}</span>
-                  <span class="v2-faq-plus" aria-hidden="true">+</span>
-                </summary>
-                <p>{f.a}</p>
-              </details>
+        <!-- Secondary Discovery Pills (SmartFilm-inspired) -->
+        <div class="mf-niche-wrap">
+          <span class="mf-niche-label">Target applications &amp; formats:</span>
+          <div class="mf-niche-pills">
+            {nichePills.map((pill) => (
+              <a href="#inquiry" class="mf-niche-pill" data-niche-pill={pill}>{pill}</a>
             ))}
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 8. FULL-BLEED DARK PHOTO + CENTERED FROSTED-WHITE INQUIRY CARD -->
-    <section class="v2-inquiry-wrap" id="inquiry">
-      <div class="v2-inquiry-bg" aria-hidden="true">
-        <img src={withBase('/images/demo-v2/hero-privacy.jpg')} alt="" />
-        <div class="v2-inquiry-scrim"></div>
-      </div>
+    <!-- SCREEN 6: 3-STEP DRY-FIT PROCESS + KEY REFERENCE CARDS (WARM PAPER BREATHING ROOM) -->
+    <section class="mf-section mf-surface-paper" id="how-it-works">
+      <div class="mf-container">
+        <div class="mf-section-head">
+          <p class="mf-eyebrow">HOW IT WORKS</p>
+          <h2>From clean glass to instant privacy in three steps</h2>
+        </div>
 
-      <div class="v2-container v2-inquiry-inner">
-        <div class="v2-inquiry-card">
-          <span class="v2-eyebrow">LOCAL DESIGN PREVIEW · NO EXTERNAL SUBMISSION</span>
-          <h2>Request a TSCDRIVE Sample or Wholesale Quote</h2>
-          <p class="v2-inquiry-sub">
-            Built for window tint shops, detailing studios, van upfitters, and regional
-            distributors. Submissions here are intercepted locally for preview only.
+        <div class="mf-steps-grid">
+          {steps.map((s) => (
+            <div class="mf-step-item">
+              <div class="mf-step-rule"></div>
+              <span class="mf-step-num">{s.num}</span>
+              <h3>{s.title}</h3>
+              <p>{s.desc}</p>
+            </div>
+          ))}
+        </div>
+
+        <!-- Two High-Value Visual Reference Cards -->
+        <div class="mf-ref-grid">
+          <button
+            type="button"
+            class="mf-ref-card"
+            data-lightbox-trigger
+            data-src={withBase('/images/demo-v2/size-side-window.jpg')}
+            data-title="Standard Side Window Sheet Sizing (50 × 100 cm)"
+            data-caption="Reference sheet sizing for 2-door and 4-door automotive kits. Trim to match glass contour while leaving a 2–3 mm edge clearance."
+          >
+            <img src={withBase('/images/demo-v2/size-side-window.jpg')} alt="50 by 100 cm side window smart film sizing reference" loading="lazy" />
+            <div>
+              <span class="mf-eyebrow mf-eyebrow-sm">SIZING REFERENCE</span>
+              <h3>50 × 100 cm Side Sheets vs. 75 × 150 cm Oversized</h3>
+              <p>Inspect sheet dimensions before trimming. Leave 2–3 mm clearance around the glass perimeter.</p>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            class="mf-ref-card"
+            data-lightbox-trigger
+            data-src={withBase('/images/demo-v2/remote-cr2032.jpg')}
+            data-title="Air-Freight Battery Notice (CR2032 Not Included)"
+            data-caption="Per international air-freight safety regulations, wireless remotes ship without the CR2032 3V coin battery."
+          >
+            <img src={withBase('/images/demo-v2/remote-cr2032.jpg')} alt="Wireless remote CR2032 coin battery shipping notice" loading="lazy" />
+            <div>
+              <span class="mf-eyebrow mf-eyebrow-sm">SHIPPING NOTICE</span>
+              <h3>CR2032 3V Battery Not Included</h3>
+              <p>Remotes ship without coin cells for international air-freight compliance. Install locally before pairing.</p>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 7: B2B KIT CONFIGURATOR (PURE WHITE) -->
+    <section class="mf-section mf-surface-white" id="configurator">
+      <div class="mf-container mf-config-grid" data-config-root>
+        <div class="mf-config-controls">
+          <p class="mf-eyebrow">B2B KIT BUILDER</p>
+          <h2>Build a sample or wholesale spec sheet</h2>
+
+          <div class="mf-config-group">
+            <span class="mf-config-label">1. Kit Architecture</span>
+            <div class="mf-chip-row" data-config-group="kit">
+              <button type="button" class="mf-choice is-active" data-val="Independent Control Kit (MODEL-D)">Independent (MODEL-D)</button>
+              <button type="button" class="mf-choice" data-val="Synchronous Control Kit (1-to-4)">Synchronous (1-to-4)</button>
+              <button type="button" class="mf-choice" data-val="Large-Format Rear & Roof Kit (75×150 cm)">Large-Format (75×150 cm)</button>
+            </div>
+          </div>
+
+          <div class="mf-config-group">
+            <span class="mf-config-label">2. Film Tone</span>
+            <div class="mf-chip-row" data-config-group="tone">
+              <button type="button" class="mf-choice is-active" data-val="Light Black">Light Black</button>
+              <button type="button" class="mf-choice" data-val="White">White</button>
+              <button type="button" class="mf-choice" data-val="Deep Black">Deep Black</button>
+            </div>
+          </div>
+
+          <div class="mf-config-group">
+            <span class="mf-config-label">3. Primary Application</span>
+            <div class="mf-chip-row" data-config-group="zone">
+              <button type="button" class="mf-choice is-active" data-val="Panoramic Roof / Sunroof">Panoramic Roof</button>
+              <button type="button" class="mf-choice" data-val="Luxury Van / Sprinter Partition">VIP Van Partition</button>
+              <button type="button" class="mf-choice" data-val="Rear Cabin / Show Vehicle">Rear / Show Car</button>
+              <button type="button" class="mf-choice" data-val="Tint Shop Tabletop Demo">Shop Demo Stand</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="mf-config-summary">
+          <span class="mf-eyebrow mf-eyebrow-sm">SELECTED CONFIGURATION</span>
+          <h3 data-sum-kit>Independent Control Kit (MODEL-D)</h3>
+          <dl class="mf-sum-list">
+            <div><dt>Film Tone</dt><dd data-sum-tone>Light Black</dd></div>
+            <div><dt>Application</dt><dd data-sum-zone>Panoramic Roof / Sunroof</dd></div>
+            <div><dt>Drive Voltage</dt><dd>DC 12V Input → AC 60V Output</dd></div>
+            <div><dt>Install Spec</dt><dd>Dry-Fit Only · 0.45 mm · 2–3 mm gap</dd></div>
+          </dl>
+          <a href="#inquiry" class="mf-btn mf-btn-accent mf-btn-full" data-apply-config>
+            Send Spec to Sample Inquiry →
+          </a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SCREEN 8: 40/60 SPLIT FAQ ACCORDION (WARM PAPER) -->
+    <section class="mf-section mf-surface-paper" id="faq">
+      <div class="mf-container mf-faq-grid">
+        <div class="mf-faq-left">
+          <p class="mf-eyebrow">STRAIGHT ANSWERS</p>
+          <h2>Common questions from tint shops &amp; installers</h2>
+          <p class="mf-sub-text">
+            Honest engineering boundaries—no inflated specs or blanket legal claims.
+          </p>
+        </div>
+
+        <div class="mf-faq-list">
+          {faqs.map((item, idx) => (
+            <details class="mf-faq-item" open={idx === 0}>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 9: DARK SPLIT VIDEO + INQUIRY FORM -->
+    <section class="mf-section mf-surface-dark" id="inquiry">
+      <div class="mf-container mf-inquiry-grid">
+        <div class="mf-inquiry-left">
+          <p class="mf-eyebrow">PARTNER WITH TSCDRIVE</p>
+          <h2>Request a sample kit or wholesale quote</h2>
+          <p class="mf-sub-text mf-sub-dark">
+            Built for window tint shops, detailing studios, van upfitters, and regional distributors.
+            This preview form is intercepted locally and sends zero external data.
           </p>
 
-          <form class="v2-form" data-v2-form novalidate>
-            <div class="v2-form-2">
-              <div class="v2-field">
-                <label for="v2-name">Full Name</label>
-                <input id="v2-name" type="text" placeholder="Jordan Miller" />
+          <div class="mf-inquiry-video-box">
+            <video
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              poster={withBase('/images/demo-v2/poster-3tone.jpg')}
+            >
+              <source src={withBase('/videos/demo-v2/demo-3tone-compare.mp4')} type="video/mp4" />
+            </video>
+          </div>
+
+          <ul class="mf-check-list mf-check-dark">
+            <li><span class="mf-check-icon">✓</span><span>3 distinct kit options with real unwatermarked documentation</span></li>
+            <li><span class="mf-check-icon">✓</span><span>Dry-fit wiring &amp; remote pairing guide included</span></li>
+            <li><span class="mf-check-icon">✓</span><span>Transparent regional compliance guidance</span></li>
+          </ul>
+        </div>
+
+        <div class="mf-inquiry-card">
+          <span class="mf-eyebrow mf-eyebrow-sm">LOCAL PREVIEW ONLY · NO EXTERNAL SUBMISSION</span>
+          <h3>Get your sample quote</h3>
+
+          <form class="mf-form" data-mf-form novalidate>
+            <div class="mf-form-row">
+              <div class="mf-field">
+                <label for="mf-name">Full Name</label>
+                <input id="mf-name" type="text" placeholder="Jordan Miller" />
               </div>
-              <div class="v2-field">
-                <label for="v2-company">Shop / Company Name</label>
-                <input id="v2-company" type="text" placeholder="Apex Tint &amp; PPF Studio" />
+              <div class="mf-field">
+                <label for="mf-company">Shop / Company</label>
+                <input id="mf-company" type="text" placeholder="Apex Tint &amp; PPF Studio" />
               </div>
             </div>
 
-            <div class="v2-form-2">
-              <div class="v2-field">
-                <label for="v2-email">Business Email</label>
-                <input id="v2-email" type="email" placeholder="inquiries@example.invalid" />
+            <div class="mf-form-row">
+              <div class="mf-field">
+                <label for="mf-email">Business Email</label>
+                <input id="mf-email" type="email" placeholder="inquiries@example.invalid" />
               </div>
-              <div class="v2-field">
-                <label for="v2-region">Country / State</label>
-                <input id="v2-region" type="text" placeholder="California, USA / Dubai, UAE" />
+              <div class="mf-field">
+                <label for="mf-region">Country / State</label>
+                <input id="mf-region" type="text" placeholder="California, USA / Dubai, UAE" />
               </div>
             </div>
 
-            <div class="v2-field">
-              <label for="v2-notes">Selected Kit &amp; Project Notes</label>
+            <div class="mf-field">
+              <label for="mf-notes">Selected Kit &amp; Project Notes</label>
               <textarea
-                id="v2-notes"
+                id="mf-notes"
                 rows="3"
-                data-v2-notes
-                placeholder="Kit: Independent Control Kit (MODEL-D) | 4-Door Set | Light Black"
+                data-mf-notes
+                placeholder="Kit: Independent Control Kit (MODEL-D) | Tone: Light Black | Zone: Panoramic Roof"
               ></textarea>
             </div>
 
-            <button type="submit" class="v2-btn v2-btn-primary v2-btn-full">
-              Preview Sample Inquiry Submission (Local Demo)
+            <button type="submit" class="mf-btn mf-btn-accent mf-btn-full mf-btn-lg">
+              Preview Inquiry Submission (Local Demo)
             </button>
-            <div class="v2-form-status" data-v2-status role="status" aria-live="polite"></div>
+            <div class="mf-form-status" data-mf-status role="status" aria-live="polite"></div>
           </form>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="v2-footer">
-    <div class="v2-container v2-footer-grid">
+  <!-- Footer -->
+  <footer class="mf-footer">
+    <div class="mf-container mf-footer-inner">
       <div>
-        <div class="v2-footer-brand">{siteData.brandName}</div>
-        <p class="v2-footer-desc">
-          Aftermarket automotive PDLC smart film kits and technical documentation for professional
-          installers, upfitters, and regional distributors.
+        <strong class="mf-footer-brand">{siteData.brandName}</strong>
+        <p class="mf-footer-copy">
+          Aftermarket automotive PDLC smart film kits and technical guides for professional shops.
         </p>
       </div>
-      <div>
-        <h4>Products &amp; Solutions</h4>
-        <ul>
-          <li><a href="#products">Independent Control Kit (MODEL-D)</a></li>
-          <li><a href="#products">Synchronous Control Kit</a></li>
-          <li><a href="#products">Large-Format Rear &amp; Roof Kit</a></li>
-          <li><a href="#applications">Panoramic Roofs &amp; Vans</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Resources &amp; Preview</h4>
-        <ul>
-          <li><a href="#technology">5-Layer PDLC Architecture</a></li>
-          <li><a href="#installation">Dry-Fit Installation &amp; Safety</a></li>
-          <li><a href={withBase('/demo/editorial/')}>Compare Old Option B</a></li>
-          <li><a href={withBase('/')}>Phase 1 Baseline Home</a></li>
-        </ul>
+      <div class="mf-footer-links">
+        <a href="#live-demo">Live Demo</a>
+        <a href="#kits">Kits</a>
+        <a href="#real-videos">Real Videos</a>
+        <a href="#gallery">Applications</a>
+        <a href={withBase('/demo/editorial/')}>Old Option B</a>
+        <a href={withBase('/')}>Phase 1 Baseline</a>
       </div>
     </div>
-    <div class="v2-container v2-footer-bottom">
-      <span>TSCDRIVE · Option B V2 Design Preview (Local Test Mode Only)</span>
+    <div class="mf-container mf-footer-bottom">
+      <span>TSCDRIVE · V2 Media-First Preview (Test Mode · noindex)</span>
       <span>No unverified optical claims · Regional glazing laws apply</span>
     </div>
   </footer>
 
-  <!-- Lightbox Modal for Real Proof Photos -->
-  <div class="v2-lightbox" data-lightbox hidden>
-    <div class="v2-lightbox-backdrop" data-lightbox-close></div>
-    <div class="v2-lightbox-dialog" role="dialog" aria-modal="true" aria-label="Image preview">
-      <button type="button" class="v2-lightbox-close" data-lightbox-close aria-label="Close preview">✕</button>
-      <img src="" alt="" data-lightbox-img />
-      <p data-lightbox-caption></p>
+  <!-- Image Lightbox Modal -->
+  <div class="mf-modal" data-lightbox-modal hidden>
+    <div class="mf-modal-backdrop" data-modal-close></div>
+    <div class="mf-modal-dialog" role="dialog" aria-modal="true" aria-label="Full resolution photo preview">
+      <button type="button" class="mf-modal-close" data-modal-close aria-label="Close">✕</button>
+      <img src="" alt="" data-lb-img />
+      <div class="mf-modal-meta">
+        <h3 data-lb-title></h3>
+        <p data-lb-caption></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Video Player Modal -->
+  <div class="mf-modal" data-video-modal hidden>
+    <div class="mf-modal-backdrop" data-modal-close></div>
+    <div class="mf-modal-dialog mf-modal-video-dialog" role="dialog" aria-modal="true" aria-label="Video player">
+      <button type="button" class="mf-modal-close" data-modal-close aria-label="Close">✕</button>
+      <video controls playsinline data-modal-video></video>
+      <div class="mf-modal-meta">
+        <h3 data-modal-video-title></h3>
+      </div>
     </div>
   </div>
 </div>
 
 <style>
-  .v2-root {
+  .mf-root {
+    --bg-dark: #0d1016;
+    --bg-dark-2: #141923;
+    --bg-paper: #f5f4f0;
+    --bg-white: #ffffff;
+    --ink: #11151d;
+    --ink-muted: #555f70;
+    --line: #e4e6eb;
+    --line-dark: rgba(255, 255, 255, 0.13);
     --accent: #2189f5;
-    --accent-dark: #156fd1;
-    --ink: #0f172a;
-    --ink-soft: #475569;
-    --line: rgba(15, 23, 42, 0.1);
-    --white: #ffffff;
-    --gray: #f4f7fb;
-    --dark: #070c14;
-    --max: 1180px;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --accent-hover: #1374db;
+    --green: #16a34a;
+    --radius: 14px;
+    --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+    font-family: var(--font);
     color: var(--ink);
-    background: var(--white);
-    line-height: 1.6;
+    background: var(--bg-dark);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
   }
 
-  .v2-root *,
-  .v2-root *::before,
-  .v2-root *::after {
+  .mf-root *,
+  .mf-root *::before,
+  .mf-root *::after {
     box-sizing: border-box;
   }
 
-  .v2-container {
-    width: 100%;
-    max-width: var(--max);
+  .mf-container {
+    width: min(1240px, 100% - 2.5rem);
     margin: 0 auto;
-    padding: 0 1.25rem;
   }
 
-  /* Demo Bar */
-  .v2-demo-bar {
-    background: #060a12;
-    color: #cbd5e1;
-    font-size: 0.8rem;
-    padding: 0.5rem 0;
-    border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+  /* Demo Switcher Bar */
+  .mf-demo-bar {
+    background: #06080c;
+    border-bottom: 1px solid var(--line-dark);
+    color: #9ba6b8;
+    font-size: 0.78rem;
   }
-  .v2-demo-bar-inner {
+
+  .mf-demo-bar-inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
+    padding: 0.45rem 0;
     flex-wrap: wrap;
   }
-  .v2-demo-pills {
+
+  .mf-demo-bar strong {
+    color: #ffffff;
+  }
+
+  .mf-demo-pills {
     display: flex;
     gap: 0.4rem;
     flex-wrap: wrap;
   }
-  .v2-pill {
-    color: #cbd5e1;
+
+  .mf-pill {
+    color: #cfd6e3;
     text-decoration: none;
-    padding: 0.22rem 0.7rem;
+    padding: 0.2rem 0.65rem;
     border-radius: 999px;
-    border: 1px solid rgba(148, 163, 184, 0.28);
-    font-weight: 600;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    font-size: 0.74rem;
+    transition: background 0.15s, border-color 0.15s;
   }
-  .v2-pill-active {
+
+  .mf-pill:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .mf-pill-active {
     background: var(--accent);
     border-color: var(--accent);
     color: #ffffff;
-  }
-  .v2-pill-ghost {
-    border-style: dashed;
+    font-weight: 600;
   }
 
-  /* Sticky Header */
-  .v2-header {
+  .mf-pill-ghost {
+    border-color: transparent;
+    color: #94a3b8;
+  }
+
+  /* Sticky Dark Nav */
+  .mf-header {
     position: sticky;
     top: 0;
     z-index: 40;
-    background: rgba(255, 255, 255, 0.9);
-    backdrop-filter: blur(16px);
-    border-bottom: 1px solid var(--line);
+    background: rgba(13, 16, 22, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line-dark);
   }
-  .v2-header-inner {
-    min-height: 76px;
+
+  .mf-header-inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    flex-wrap: wrap;
-    padding: 0.5rem 0;
+    height: 70px;
   }
-  .v2-brand {
+
+  .mf-brand-group {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+
+  .mf-brand {
     display: inline-flex;
     align-items: center;
     gap: 0.55rem;
+    color: #ffffff;
     text-decoration: none;
-    color: var(--ink);
-  }
-  .v2-brand-icon {
-    width: 12px;
-    height: 12px;
-    border-radius: 3px;
-    background: linear-gradient(135deg, #2189f5, #60a5fa);
-  }
-  .v2-brand-name {
     font-weight: 800;
-    letter-spacing: 0.09em;
-    font-size: 1.06rem;
-  }
-  .v2-brand-sub {
-    font-size: 0.68rem;
-    letter-spacing: 0.12em;
-    color: var(--ink-soft);
-    border-left: 1px solid var(--line);
-    padding-left: 0.55rem;
-    font-weight: 600;
-  }
-  .v2-nav {
-    display: flex;
-    align-items: center;
-    gap: 1.35rem;
-    flex-wrap: wrap;
-  }
-  .v2-nav a {
-    text-decoration: none;
-    color: var(--ink-soft);
-    font-size: 0.9rem;
-    font-weight: 500;
-  }
-  .v2-nav a:hover {
-    color: var(--ink);
-  }
-  .v2-nav .v2-nav-b2b {
-    color: var(--accent);
-    font-weight: 700;
+    letter-spacing: 0.04em;
+    font-size: 1.08rem;
   }
 
-  /* Buttons & Headings */
-  .v2-btn {
+  .mf-brand-mark {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #2189f5 0%, #60b3ff 100%);
+    display: inline-block;
+  }
+
+  .mf-brand-badge {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #c8d3e3;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    padding: 0.18rem 0.55rem;
+    border-radius: 999px;
+  }
+
+  .mf-nav {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .mf-nav a {
+    color: #d6dde8;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.15s;
+  }
+
+  .mf-nav a:hover {
+    color: #ffffff;
+  }
+
+  .mf-header-ctas {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  /* Buttons */
+  .mf-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 0.82rem 1.5rem;
-    border-radius: 999px;
+    gap: 0.45rem;
+    font-family: inherit;
     font-weight: 600;
-    font-size: 0.93rem;
-    text-decoration: none;
+    font-size: 0.92rem;
+    padding: 0.72rem 1.35rem;
+    border-radius: 9px;
     border: 1px solid transparent;
+    text-decoration: none;
     cursor: pointer;
-    transition: all 0.16s ease;
+    transition: transform 0.14s, background 0.15s, border-color 0.15s;
   }
-  .v2-btn:hover {
+
+  .mf-btn:hover {
     transform: translateY(-1px);
   }
-  .v2-btn-sm {
-    padding: 0.54rem 1.15rem;
-    font-size: 0.85rem;
+
+  .mf-btn-sm {
+    padding: 0.5rem 0.95rem;
+    font-size: 0.84rem;
   }
-  .v2-btn-full {
+
+  .mf-btn-lg {
+    padding: 0.9rem 1.65rem;
+    font-size: 0.98rem;
+  }
+
+  .mf-btn-full {
     width: 100%;
   }
-  .v2-btn-primary {
+
+  .mf-btn-accent {
     background: var(--accent);
     color: #ffffff;
   }
-  .v2-btn-primary:hover {
-    background: var(--accent-dark);
+
+  .mf-btn-accent:hover {
+    background: var(--accent-hover);
   }
-  .v2-btn-glass {
-    background: rgba(15, 23, 42, 0.55);
+
+  .mf-btn-white {
+    background: #ffffff;
+    color: var(--ink);
+  }
+
+  .mf-btn-white:hover {
+    background: #eef2f7;
+  }
+
+  .mf-btn-dark {
+    background: #141820;
     color: #ffffff;
-    border-color: rgba(255, 255, 255, 0.32);
-    backdrop-filter: blur(10px);
   }
-  .v2-btn-glass:hover {
-    background: rgba(15, 23, 42, 0.8);
+
+  .mf-btn-dark:hover {
+    background: #232a36;
   }
-  .v2-btn-outline {
+
+  .mf-btn-outline {
     background: transparent;
     color: var(--ink);
-    border-color: var(--line);
-  }
-  .v2-btn-outline:hover {
-    border-color: var(--accent);
-    color: var(--accent);
+    border-color: #cbd2dc;
   }
 
-  .v2-eyebrow {
-    display: inline-block;
-    font-size: 0.74rem;
+  .mf-btn-outline:hover {
+    border-color: var(--ink);
+  }
+
+  .mf-btn-glass {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.28);
+    backdrop-filter: blur(8px);
+  }
+
+  .mf-btn-glass:hover {
+    background: rgba(255, 255, 255, 0.18);
+  }
+
+  /* Typography */
+  .mf-eyebrow {
+    margin: 0 0 0.7rem;
+    font-size: 0.76rem;
     font-weight: 700;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--accent);
-    margin-bottom: 0.7rem;
-  }
-  .v2-eyebrow-light {
-    color: #7cc0ff;
   }
 
-  .v2-section {
-    padding: 5.5rem 0;
-  }
-  .v2-bg-white {
-    background: var(--white);
-  }
-  .v2-bg-gray {
-    background: var(--gray);
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
+  .mf-eyebrow-sm {
+    font-size: 0.7rem;
+    margin-bottom: 0.45rem;
   }
 
-  .v2-head-split {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 1.5rem;
-    flex-wrap: wrap;
-    margin-bottom: 2.5rem;
-  }
-  .v2-head-split h2 {
-    margin: 0 0 0.7rem;
-    font-size: clamp(1.75rem, 3.2vw, 2.6rem);
-    letter-spacing: -0.025em;
-    line-height: 1.14;
-    max-width: 24ch;
-  }
-  .v2-sub {
-    margin: 0;
-    max-width: 62ch;
-    color: var(--ink-soft);
-    font-size: 1.02rem;
-  }
-  .v2-link-arrow {
-    color: var(--accent);
-    font-weight: 600;
-    font-size: 0.94rem;
-    text-decoration: none;
-  }
-
-  /* 1. HERO */
-  .v2-hero {
-    position: relative;
-    min-height: 670px;
-    display: flex;
-    align-items: center;
-    padding: 4.5rem 0;
-    overflow: hidden;
-    background: var(--dark);
+  h1 {
+    margin: 0 0 1.1rem;
+    font-size: clamp(2.4rem, 5vw, 4.1rem);
+    font-weight: 800;
+    line-height: 1.06;
+    letter-spacing: -0.03em;
     color: #ffffff;
   }
-  .v2-hero-media {
+
+  h2 {
+    margin: 0 0 0.85rem;
+    font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+  }
+
+  h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1.22rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+
+  /* SCREEN 1: FULL-BLEED VIDEO HERO */
+  .mf-hero {
+    position: relative;
+    min-height: calc(100vh - 104px);
+    min-height: 680px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    background: #0a0d12;
+    color: #ffffff;
+  }
+
+  .mf-hero-media {
     position: absolute;
     inset: 0;
     z-index: 0;
   }
-  .v2-hero-img {
-    position: absolute;
-    inset: 0;
+
+  .mf-hero-video {
     width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: center;
-    transition: opacity 0.45s ease, filter 0.35s ease;
   }
-  .v2-hero-img-frosted {
-    opacity: 0;
-  }
-  .v2-hero[data-state="frosted"] .v2-hero-img-frosted {
-    opacity: 1;
-  }
-  .v2-hero[data-tone="white"] .v2-hero-img {
-    filter: brightness(1.06) saturate(0.85);
-  }
-  .v2-hero[data-tone="deep-black"] .v2-hero-img {
-    filter: brightness(0.76) contrast(1.12);
-  }
-  .v2-hero-scrim {
+
+  .mf-hero-scrim {
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-      95deg,
-      rgba(6, 10, 18, 0.9) 0%,
-      rgba(6, 10, 18, 0.72) 48%,
-      rgba(6, 10, 18, 0.38) 100%
-    );
+    background:
+      linear-gradient(90deg, rgba(8, 11, 17, 0.86) 0%, rgba(8, 11, 17, 0.58) 52%, rgba(8, 11, 17, 0.22) 100%),
+      linear-gradient(180deg, rgba(8, 11, 17, 0.25) 0%, rgba(8, 11, 17, 0.72) 100%);
   }
-  .v2-hero-grid {
+
+  .mf-hero-content {
     position: relative;
     z-index: 2;
-    display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(290px, 0.75fr);
-    gap: 2.5rem;
+    padding: 5.5rem 0 3.5rem;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    flex: 1;
+  }
+
+  .mf-hero-copy {
+    max-width: 650px;
+  }
+
+  .mf-hero-pill {
+    display: inline-flex;
     align-items: center;
+    gap: 0.6rem;
+    background: rgba(15, 20, 30, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(10px);
+    color: #f1f5f9;
+    font-family: inherit;
+    font-size: 0.83rem;
+    font-weight: 600;
+    padding: 0.42rem 0.9rem 0.42rem 0.45rem;
+    border-radius: 999px;
+    margin-bottom: 1.5rem;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
   }
-  .v2-hero-copy h1 {
-    margin: 0 0 1rem;
-    font-size: clamp(2.2rem, 4.7vw, 3.65rem);
-    line-height: 1.07;
-    letter-spacing: -0.03em;
+
+  .mf-hero-pill:hover {
+    background: rgba(33, 137, 245, 0.26);
+    border-color: var(--accent);
   }
-  .v2-hero-lead {
-    margin: 0 0 1.75rem;
-    color: #cbd5e1;
-    font-size: 1.08rem;
-    max-width: 55ch;
+
+  .mf-hero-pill-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
   }
-  .v2-hero-actions {
+
+  .mf-hero-lead {
+    margin: 0 0 2rem;
+    font-size: 1.1rem;
+    color: #d7dfeb;
+    max-width: 560px;
+  }
+
+  .mf-hero-actions {
     display: flex;
     gap: 0.85rem;
     flex-wrap: wrap;
-    margin-bottom: 1.15rem;
-  }
-  .v2-hero-trust {
-    display: flex;
-    gap: 0.6rem;
-    flex-wrap: wrap;
-    font-size: 0.82rem;
-    color: #94a3b8;
-    margin-bottom: 1.85rem;
-  }
-  .v2-status-strip {
-    display: inline-flex;
-    align-items: center;
-    gap: 1.25rem;
-    padding: 0.85rem 1.3rem;
-    border-radius: 14px;
-    background: rgba(7, 12, 20, 0.74);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    backdrop-filter: blur(12px);
-    flex-wrap: wrap;
-  }
-  .v2-stat strong {
-    display: block;
-    font-size: 0.92rem;
-    letter-spacing: 0.04em;
-  }
-  .v2-stat span {
-    font-size: 0.68rem;
-    letter-spacing: 0.1em;
-    color: #94a3b8;
-  }
-  .v2-stat-sep {
-    width: 1px;
-    height: 28px;
-    background: rgba(255, 255, 255, 0.18);
   }
 
-  /* Rocker Switch Card */
-  .v2-switch-col {
-    display: flex;
-    justify-content: flex-end;
+  .mf-hero-controls {
+    align-self: flex-end;
   }
-  .v2-switch-card {
-    width: 100%;
-    max-width: 310px;
-    background: rgba(255, 255, 255, 0.95);
-    color: var(--ink);
-    border-radius: 22px;
-    padding: 1.4rem;
-    box-shadow: 0 28px 65px rgba(0, 0, 0, 0.48);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1rem;
+
+  .mf-video-ctrl {
+    background: rgba(13, 16, 22, 0.72);
+    color: #dbe3ef;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(8px);
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.45rem 0.85rem;
+    border-radius: 999px;
+    cursor: pointer;
   }
-  .v2-switch-badge {
-    display: flex;
-    align-items: center;
-    gap: 0.45rem;
-    font-size: 0.72rem;
+
+  .mf-video-ctrl:hover {
+    background: rgba(255, 255, 255, 0.16);
+  }
+
+  .mf-hero-strip {
+    position: relative;
+    z-index: 2;
+    background: rgba(9, 12, 18, 0.78);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .mf-hero-strip-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+    padding: 1.25rem 0;
+  }
+
+  .mf-stat-item strong {
+    display: block;
+    font-size: 1.05rem;
     font-weight: 700;
-    letter-spacing: 0.1em;
-    color: #334155;
+    color: #ffffff;
   }
-  .v2-live-dot {
+
+  .mf-stat-item span {
+    font-size: 0.82rem;
+    color: #a9b4c6;
+  }
+
+  /* Sections & Alternating Surfaces */
+  .mf-section {
+    padding: 5.5rem 0;
+  }
+
+  .mf-surface-paper {
+    background: var(--bg-paper);
+    color: var(--ink);
+  }
+
+  .mf-surface-white {
+    background: var(--bg-white);
+    color: var(--ink);
+  }
+
+  .mf-surface-dark {
+    background: var(--bg-dark);
+    color: #ffffff;
+  }
+
+  .mf-section-head {
+    max-width: 680px;
+    margin-bottom: 2.75rem;
+  }
+
+  .mf-head-center {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .mf-head-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+    flex-wrap: wrap;
+  }
+
+  .mf-sub-text {
+    margin: 0;
+    font-size: 1.02rem;
+    color: var(--ink-muted);
+  }
+
+  .mf-sub-dark {
+    color: #9ba6b8;
+    max-width: 620px;
+  }
+
+  .mf-link-btn {
+    background: none;
+    border: none;
+    color: #60b3ff;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0.3rem 0;
+  }
+
+  .mf-link-btn:hover {
+    text-decoration: underline;
+  }
+
+  /* SCREEN 2: 50/50 INTERACTIVE STAGE */
+  .mf-split-stage {
+    display: grid;
+    grid-template-columns: 1.12fr 0.88fr;
+    gap: 3.5rem;
+    align-items: center;
+  }
+
+  .mf-stage-frame {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #10141c;
+    box-shadow: 0 24px 55px rgba(15, 23, 42, 0.14);
+  }
+
+  .mf-stage-panel {
+    position: absolute;
+    inset: 0;
+    display: none;
+  }
+
+  .mf-stage-panel.is-active {
+    display: block;
+  }
+
+  .mf-stage-video,
+  .mf-photo-panel img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .mf-photo-panel {
+    cursor: zoom-in;
+  }
+
+  .mf-stage-pill-bl,
+  .mf-stage-pill-tr {
+    position: absolute;
+    z-index: 4;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.45rem 0.9rem;
+    backdrop-filter: blur(8px);
+  }
+
+  .mf-stage-pill-bl {
+    left: 1rem;
+    bottom: 1rem;
+    background: rgba(13, 16, 22, 0.8);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .mf-stage-pill-tr {
+    right: 1rem;
+    top: 1rem;
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--ink);
+  }
+
+  /* Tap-to-Switch */
+  .mf-tap-panel {
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .mf-tap-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.28s ease;
+  }
+
+  .mf-tap-frosted {
+    opacity: 0;
+  }
+
+  .mf-tap-panel[data-tap-state='frosted'] .mf-tap-frosted {
+    opacity: 1;
+  }
+
+  .mf-tap-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .mf-status-dot {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: var(--accent);
-    box-shadow: 0 0 8px rgba(33, 137, 245, 0.8);
-  }
-  .v2-rocker {
-    width: 152px;
-    height: 196px;
-    border-radius: 16px;
-    border: 2px solid #cbd5e1;
-    background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
-    box-shadow: inset 0 6px 12px rgba(255, 255, 255, 0.95), 0 12px 24px rgba(15, 23, 42, 0.16);
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1.1rem 0.7rem;
-    transition: all 0.2s ease;
-  }
-  .v2-rocker[aria-pressed="true"] {
-    background: linear-gradient(180deg, #cbd5e1 0%, #ffffff 100%);
-    border-color: var(--accent);
-    box-shadow: inset 0 -6px 12px rgba(255, 255, 255, 0.95), 0 10px 22px rgba(33, 137, 245, 0.25);
-  }
-  .v2-rocker-label {
-    font-size: 0.7rem;
-    font-weight: 800;
-    letter-spacing: 0.1em;
-    color: #64748b;
-  }
-  .v2-rocker[aria-pressed="false"] .v2-rocker-top,
-  .v2-rocker[aria-pressed="true"] .v2-rocker-bot {
-    color: var(--accent);
-  }
-  .v2-rocker-mid {
-    font-size: 0.78rem;
-    font-weight: 800;
-    letter-spacing: 0.16em;
-    padding: 0.35rem 0.65rem;
-    border-top: 1px solid rgba(15, 23, 42, 0.12);
-    border-bottom: 1px solid rgba(15, 23, 42, 0.12);
-  }
-  .v2-tone-bar {
-    display: flex;
-    gap: 0.35rem;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-  .v2-tone-btn {
-    border: 1px solid #cbd5e1;
-    background: #f1f5f9;
-    color: #334155;
-    padding: 0.3rem 0.65rem;
-    border-radius: 999px;
-    font-size: 0.75rem;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .v2-tone-btn.is-active {
-    background: var(--ink);
-    color: #ffffff;
-    border-color: var(--ink);
-  }
-  .v2-switch-note {
-    margin: 0;
-    font-size: 0.72rem;
-    color: #64748b;
-    text-align: center;
-    line-height: 1.4;
+    background: #22c55e;
   }
 
-  /* 2. PRODUCTS */
-  .v2-product-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-    gap: 1.5rem;
-  }
-  .v2-product-card {
-    background: var(--white);
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    overflow: hidden;
-    box-shadow: 0 14px 36px rgba(15, 23, 42, 0.06);
-    display: flex;
-    flex-direction: column;
-    transition: transform 0.18s ease, box-shadow 0.18s ease;
-  }
-  .v2-product-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 22px 48px rgba(15, 23, 42, 0.1);
-  }
-  .v2-product-img-wrap {
-    position: relative;
-    background: #ffffff;
-    padding: 2.2rem 1.25rem 1.25rem;
-    border-bottom: 1px solid var(--line);
-    height: 270px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .v2-product-img-wrap img {
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain;
-  }
-  .v2-product-badge {
-    position: absolute;
-    top: 0.9rem;
-    left: 1rem;
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    padding: 0.25rem 0.65rem;
-    border-radius: 999px;
-    background: rgba(33, 137, 245, 0.1);
-    color: var(--accent-dark);
-  }
-  .v2-product-body {
-    padding: 1.5rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.7rem;
-    flex: 1;
-  }
-  .v2-product-body h3 {
-    margin: 0;
-    font-size: 1.24rem;
-    line-height: 1.25;
-  }
-  .v2-product-sub {
-    margin: 0;
-    font-size: 0.9rem;
-    color: var(--ink-soft);
-  }
-  .v2-check-list {
-    margin: 0.35rem 0;
-    padding-left: 1.15rem;
-    font-size: 0.88rem;
-    color: #334155;
-    display: flex;
-    flex-direction: column;
-    gap: 0.3rem;
-  }
-  .v2-product-audience {
-    margin: 0.25rem 0 0;
-    padding-top: 0.75rem;
-    border-top: 1px solid var(--line);
-    font-size: 0.82rem;
-    color: var(--ink-soft);
-  }
-  .v2-product-foot {
-    margin-top: auto;
-    padding-top: 0.75rem;
+  .mf-tap-panel[data-tap-state='frosted'] .mf-status-dot {
+    background: #94a3b8;
   }
 
-  /* 3. SPLIT SLIDER & REAL PROOF GALLERY */
-  .v2-split-box {
-    position: relative;
-    height: 430px;
-    border-radius: 20px;
-    overflow: hidden;
-    border: 1px solid var(--line);
-    box-shadow: 0 22px 50px rgba(15, 23, 42, 0.12);
-    margin-bottom: 2rem;
-    user-select: none;
-  }
-  .v2-split-pane {
+  /* Drag Split */
+  .mf-drag-pane {
     position: absolute;
     inset: 0;
   }
-  .v2-split-pane img {
+
+  .mf-drag-pane img {
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
-  .v2-split-clip {
-    clip-path: inset(0 0 0 var(--pos));
+
+  .mf-drag-clip {
+    clip-path: inset(0 0 0 var(--pos, 50%));
   }
-  .v2-split-tag {
+
+  .mf-drag-tag {
     position: absolute;
-    top: 1.2rem;
-    font-size: 0.74rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    padding: 0.4rem 0.85rem;
+    top: 1rem;
+    padding: 0.3rem 0.7rem;
     border-radius: 999px;
-    background: rgba(7, 12, 20, 0.82);
+    background: rgba(13, 16, 22, 0.78);
     color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.22);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
   }
-  .v2-split-tag-l { left: 1.2rem; }
-  .v2-split-tag-r { right: 1.2rem; }
-  .v2-split-bar {
+
+  .mf-drag-l {
+    left: 1rem;
+  }
+
+  .mf-drag-r {
+    right: 1rem;
+  }
+
+  .mf-drag-divider {
     position: absolute;
     top: 0;
     bottom: 0;
-    left: var(--pos);
+    left: var(--pos, 50%);
     transform: translateX(-50%);
-    pointer-events: none;
-    display: flex;
-    align-items: center;
-    justify-content: center;
     z-index: 3;
+    pointer-events: none;
   }
-  .v2-split-line {
-    position: absolute;
-    top: 0;
-    bottom: 0;
+
+  .mf-drag-line {
     width: 2px;
+    height: 100%;
     background: #ffffff;
-    box-shadow: 0 0 12px rgba(0, 0, 0, 0.55);
+    margin: 0 auto;
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.45);
   }
-  .v2-split-knob {
-    width: 46px;
-    height: 46px;
+
+  .mf-drag-knob {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 42px;
+    height: 42px;
     border-radius: 50%;
     background: #ffffff;
     color: var(--ink);
-    font-weight: 800;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    font-size: 0.85rem;
+    font-weight: 800;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
   }
-  .v2-split-input {
+
+  .mf-drag-range {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     opacity: 0;
     cursor: ew-resize;
-    z-index: 4;
+    z-index: 5;
     margin: 0;
   }
 
-  .v2-proof-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 1.25rem;
-  }
-  .v2-proof-card {
-    margin: 0;
-    background: var(--white);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    overflow: hidden;
+  .mf-stage-tabs {
     display: flex;
-    flex-direction: column;
-  }
-  .v2-proof-thumb {
-    position: relative;
-    border: none;
-    padding: 0;
-    height: 205px;
-    width: 100%;
-    overflow: hidden;
-    cursor: zoom-in;
-    background: #0b1220;
-  }
-  .v2-proof-thumb img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.25s ease;
-  }
-  .v2-proof-thumb:hover img {
-    transform: scale(1.04);
-  }
-  .v2-zoom-chip {
-    position: absolute;
-    bottom: 0.7rem;
-    right: 0.7rem;
-    font-size: 0.72rem;
-    font-weight: 700;
-    background: rgba(7, 12, 20, 0.78);
-    color: #ffffff;
-    padding: 0.24rem 0.6rem;
-    border-radius: 999px;
-  }
-  .v2-proof-card figcaption {
-    padding: 1.15rem;
-  }
-  .v2-proof-tag {
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    color: var(--accent);
-  }
-  .v2-proof-card h3 {
-    margin: 0.25rem 0 0.35rem;
-    font-size: 1.02rem;
-  }
-  .v2-proof-card p {
-    margin: 0;
-    font-size: 0.85rem;
-    color: var(--ink-soft);
-  }
-
-  /* 4. APPLICATIONS */
-  .v2-app-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 1.25rem;
-  }
-  .v2-app-card {
-    position: relative;
-    min-height: 280px;
-    border-radius: 18px;
-    border: 1px solid var(--line);
-    overflow: hidden;
-    padding: 1.35rem;
-    text-align: left;
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    color: #ffffff;
-    background: #0b1220;
-  }
-  .v2-app-img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.3s ease;
-  }
-  .v2-app-card:hover .v2-app-img {
-    transform: scale(1.04);
-  }
-  .v2-app-frost {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(7, 12, 20, 0.45) 0%, rgba(7, 12, 20, 0.85) 100%);
-    transition: all 0.32s ease;
-  }
-  .v2-app-card[data-state="frosted"] .v2-app-frost {
-    background: linear-gradient(180deg, rgba(148, 163, 184, 0.32) 0%, rgba(15, 23, 42, 0.9) 100%);
-    backdrop-filter: blur(10px);
-  }
-  .v2-app-top,
-  .v2-app-bottom {
-    position: relative;
-    z-index: 2;
-  }
-  .v2-app-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    flex-wrap: wrap;
     gap: 0.5rem;
-  }
-  .v2-app-badge {
-    font-size: 0.66rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    color: #e2e8f0;
-  }
-  .v2-app-pill {
-    font-size: 0.68rem;
-    font-weight: 800;
-    letter-spacing: 0.1em;
-    padding: 0.25rem 0.65rem;
-    border-radius: 999px;
-    background: rgba(7, 12, 20, 0.82);
-    border: 1px solid rgba(255, 255, 255, 0.28);
-  }
-  .v2-app-card[data-state="frosted"] .v2-app-pill {
-    background: var(--accent);
-    border-color: var(--accent);
-  }
-  .v2-app-bottom h3 {
-    margin: 0 0 0.35rem;
-    font-size: 1.18rem;
-  }
-  .v2-app-bottom p {
-    margin: 0 0 0.55rem;
-    font-size: 0.86rem;
-    color: #e2e8f0;
-  }
-  .v2-app-hint {
-    font-size: 0.78rem;
-    font-weight: 600;
-    color: #7cc0ff;
+    margin-top: 1rem;
   }
 
-  /* 5. TECH & HARDWARE */
-  .v2-tech-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-    gap: 2rem;
-    align-items: start;
-    margin-bottom: 2rem;
-  }
-  .v2-layer-list {
-    display: flex;
-    flex-direction: column;
-    gap: 0.7rem;
-  }
-  .v2-layer-btn {
-    text-align: left;
-    display: flex;
-    gap: 1rem;
-    padding: 1rem 1.15rem;
-    border-radius: 14px;
-    background: var(--white);
-    border: 1px solid var(--line);
-    cursor: pointer;
+  .mf-tab-chip {
+    background: #ffffff;
     color: var(--ink);
-  }
-  .v2-layer-btn.is-active,
-  .v2-layer-btn:hover {
-    border-color: var(--accent);
-    box-shadow: 0 8px 20px rgba(33, 137, 245, 0.1);
-  }
-  .v2-layer-num {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-weight: 800;
-    color: var(--accent);
-  }
-  .v2-layer-btn strong {
-    display: block;
-    font-size: 0.96rem;
-    margin-bottom: 0.15rem;
-  }
-  .v2-layer-btn p {
-    margin: 0;
-    font-size: 0.85rem;
-    color: var(--ink-soft);
-  }
-
-  .v2-tech-visuals {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-  }
-  .v2-iso-card {
-    background: var(--white);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 1.5rem;
-  }
-  .v2-iso-stack {
-    display: flex;
-    flex-direction: column;
-    gap: 0.55rem;
-  }
-  .v2-iso-plate {
-    padding: 0.65rem 0.95rem;
-    border-radius: 10px;
-    border: 1px solid var(--line);
-    background: var(--gray);
-    color: var(--ink-soft);
-    font-size: 0.8rem;
+    border: 1px solid #d9dce2;
+    font-family: inherit;
+    font-size: 0.84rem;
     font-weight: 600;
-    transform: perspective(600px) rotateX(14deg);
-    transition: all 0.2s ease;
+    padding: 0.5rem 0.95rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
   }
-  .v2-iso-plate.is-active {
-    background: var(--accent);
-    border-color: var(--accent);
+
+  .mf-tab-chip:hover {
+    border-color: var(--ink);
+  }
+
+  .mf-tab-chip.is-active {
+    background: #141820;
     color: #ffffff;
-    transform: perspective(600px) rotateX(14deg) translateX(8px);
-  }
-  .v2-hardware-card {
-    background: var(--white);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    overflow: hidden;
-  }
-  .v2-hardware-card img {
-    width: 100%;
-    height: 220px;
-    object-fit: cover;
-    display: block;
-  }
-  .v2-hardware-meta {
-    padding: 0.9rem 1.15rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.15rem;
-  }
-  .v2-hardware-meta span {
-    font-size: 0.82rem;
-    color: var(--ink-soft);
+    border-color: #141820;
   }
 
-  .v2-callout-grid {
+  .mf-lead-text {
+    font-size: 1.04rem;
+    color: var(--ink-muted);
+    margin: 0 0 1.5rem;
+  }
+
+  .mf-check-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 2rem;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 1.25rem;
-  }
-  .v2-callout {
-    background: var(--white);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 1.35rem;
-  }
-  .v2-callout-num {
-    font-size: 0.7rem;
-    font-weight: 800;
-    letter-spacing: 0.12em;
-    color: var(--accent);
-  }
-  .v2-callout h3 {
-    margin: 0.3rem 0 0.45rem;
-    font-size: 1.05rem;
-  }
-  .v2-callout p {
-    margin: 0;
-    font-size: 0.88rem;
-    color: var(--ink-soft);
-  }
-  .v2-callout-media {
-    display: grid;
-    grid-template-columns: 1fr 96px;
     gap: 0.85rem;
-    align-items: center;
-  }
-  .v2-callout-media img {
-    width: 96px;
-    height: 96px;
-    object-fit: cover;
-    border-radius: 10px;
-    border: 1px solid var(--line);
   }
 
-  /* 6. CONFIGURATOR */
-  .v2-cfg-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.75fr);
-    gap: 2rem;
-    align-items: start;
-  }
-  .v2-cfg-left {
+  .mf-check-list li {
     display: flex;
-    flex-direction: column;
-    gap: 1.4rem;
+    align-items: flex-start;
+    gap: 0.7rem;
+    font-size: 0.95rem;
+    color: #2b3340;
   }
-  .v2-cfg-label {
-    display: block;
+
+  .mf-check-dark li {
+    color: #cfd7e3;
+  }
+
+  .mf-check-icon {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: rgba(22, 163, 74, 0.14);
+    color: var(--green);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
     font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-    margin-bottom: 0.6rem;
+    margin-top: 2px;
   }
-  .v2-cfg-pills {
+
+  .mf-copy-actions {
     display: flex;
-    gap: 0.5rem;
+    gap: 0.75rem;
     flex-wrap: wrap;
   }
-  .v2-cfg-pill {
-    padding: 0.58rem 1rem;
-    border-radius: 10px;
+
+  /* SCREEN 3: 3-COLUMN PRODUCT KIT CARDS */
+  .mf-kit-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .mf-kit-card {
     border: 1px solid var(--line);
-    background: var(--white);
-    color: var(--ink);
-    font-weight: 600;
-    font-size: 0.86rem;
-    cursor: pointer;
-  }
-  .v2-cfg-pill.is-active {
-    background: var(--accent);
-    color: #ffffff;
-    border-color: var(--accent);
-  }
-  .v2-cfg-summary {
-    background: var(--gray);
-    border: 1px solid rgba(33, 137, 245, 0.35);
-    border-radius: 18px;
-    padding: 1.75rem;
-  }
-  .v2-cfg-summary h3 {
-    margin: 0 0 0.45rem;
-    font-size: 1.28rem;
-  }
-  .v2-cfg-note {
-    margin: 0 0 1.25rem;
-    font-size: 0.85rem;
-    color: var(--ink-soft);
-  }
-  .v2-cfg-dl {
-    margin: 0 0 1.5rem;
+    border-radius: var(--radius);
+    background: #ffffff;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
-    gap: 0.65rem;
+    transition: box-shadow 0.2s, transform 0.2s;
   }
-  .v2-cfg-dl > div {
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    padding-bottom: 0.55rem;
-    border-bottom: 1px solid var(--line);
-    font-size: 0.88rem;
-  }
-  .v2-cfg-dl dt { color: var(--ink-soft); }
-  .v2-cfg-dl dd { margin: 0; font-weight: 600; text-align: right; }
 
-  /* 7. STEPS & FAQ */
-  .v2-steps-grid {
+  .mf-kit-card:hover {
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+    transform: translateY(-2px);
+  }
+
+  .mf-kit-media {
+    position: relative;
+    background: #f8f9fb;
+    border-bottom: 1px solid var(--line);
+    padding: 1rem 1rem 3.2rem;
+    aspect-ratio: 4 / 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mf-kit-media img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    cursor: zoom-in;
+    border-radius: 8px;
+  }
+
+  .mf-tone-bar {
+    position: absolute;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.65rem;
+    display: flex;
+    justify-content: center;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+  }
+
+  .mf-tone-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: #ffffff;
+    border: 1px solid #d8dde6;
+    border-radius: 999px;
+    padding: 0.24rem 0.6rem;
+    font-family: inherit;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #364152;
+    cursor: pointer;
+  }
+
+  .mf-tone-btn.is-active {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: #ffffff;
+  }
+
+  .mf-tone-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+  }
+
+  .mf-kit-body {
+    padding: 1.45rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .mf-kit-desc {
+    margin: 0 0 1.1rem;
+    color: var(--ink-muted);
+    font-size: 0.92rem;
+    flex: 1;
+  }
+
+  .mf-kit-callout {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--ink);
+    padding: 0.65rem 0;
+    border-top: 1px solid var(--line);
+    margin-bottom: 1rem;
+  }
+
+  /* SCREEN 4: DARK PORTRAIT VIDEO REEL */
+  .mf-reel-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-template-columns: repeat(4, 1fr);
     gap: 1.25rem;
   }
-  .v2-step {
-    background: var(--white);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 1.5rem;
-  }
-  .v2-step span {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-weight: 800;
-    color: var(--accent);
-  }
-  .v2-step h3 {
-    margin: 0.45rem 0 0.4rem;
-    font-size: 1.08rem;
-  }
-  .v2-step p {
-    margin: 0;
-    font-size: 0.9rem;
-    color: var(--ink-soft);
-  }
 
-  .v2-faq-block {
-    margin-top: 3.5rem;
-    max-width: 840px;
-  }
-  .v2-faq-block h2 {
-    margin: 0 0 1.25rem;
-    font-size: clamp(1.6rem, 2.8vw, 2.15rem);
-  }
-  .v2-faq-list {
+  .mf-reel-card {
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
   }
-  .v2-faq-item {
-    background: var(--white);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 1rem 1.25rem;
-  }
-  .v2-faq-item summary {
-    list-style: none;
+
+  .mf-reel-media {
+    position: relative;
+    aspect-ratio: 9 / 14;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #171c26;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 0;
     cursor: pointer;
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    font-weight: 600;
-  }
-  .v2-faq-item summary::-webkit-details-marker { display: none; }
-  .v2-faq-plus { color: var(--accent); font-weight: 800; font-size: 1.2rem; }
-  .v2-faq-item p {
-    margin: 0.75rem 0 0;
-    font-size: 0.92rem;
-    color: var(--ink-soft);
+    display: block;
+    width: 100%;
   }
 
-  /* 8. FULL-BLEED PHOTO INQUIRY */
-  .v2-inquiry-wrap {
-    position: relative;
-    padding: 5.5rem 0;
-    overflow: hidden;
-    background: var(--dark);
-  }
-  .v2-inquiry-bg {
-    position: absolute;
-    inset: 0;
-  }
-  .v2-inquiry-bg img {
+  .mf-reel-media video {
     width: 100%;
     height: 100%;
     object-fit: cover;
-  }
-  .v2-inquiry-scrim {
-    position: absolute;
-    inset: 0;
-    background: rgba(6, 10, 18, 0.72);
-  }
-  .v2-inquiry-inner {
-    position: relative;
-    z-index: 2;
-  }
-  .v2-inquiry-card {
-    max-width: 720px;
-    margin: 0 auto;
-    background: rgba(255, 255, 255, 0.96);
-    border-radius: 22px;
-    padding: 2.35rem;
-    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
-  }
-  .v2-inquiry-card h2 {
-    margin: 0 0 0.5rem;
-    font-size: 1.85rem;
-  }
-  .v2-inquiry-sub {
-    margin: 0 0 1.5rem;
-    font-size: 0.94rem;
-    color: var(--ink-soft);
-  }
-  .v2-form {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-  }
-  .v2-form-2 {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1rem;
-  }
-  .v2-field {
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
-  }
-  .v2-field label {
-    font-size: 0.84rem;
-    font-weight: 600;
-  }
-  .v2-field input,
-  .v2-field textarea {
-    padding: 0.72rem 0.85rem;
-    border-radius: 10px;
-    border: 1px solid rgba(15, 23, 42, 0.2);
-    background: #f8fafc;
-    font: inherit;
-    color: var(--ink);
-  }
-  .v2-form-status {
-    font-size: 0.88rem;
-    color: var(--accent-dark);
-    min-height: 1.25rem;
+    display: block;
+    transition: transform 0.35s ease;
   }
 
-  /* FOOTER */
-  .v2-footer {
-    background: #060a12;
-    color: #94a3b8;
-    padding: 3.25rem 0 2rem;
-    font-size: 0.88rem;
+  .mf-reel-media:hover video {
+    transform: scale(1.03);
   }
-  .v2-footer-grid {
+
+  .mf-reel-badge {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    background: rgba(13, 16, 22, 0.76);
+    color: #ffffff;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    backdrop-filter: blur(6px);
+  }
+
+  .mf-reel-play {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(33, 137, 245, 0.92);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  }
+
+  .mf-reel-meta h3 {
+    color: #ffffff;
+    font-size: 1rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .mf-reel-meta p {
+    margin: 0;
+    color: #9ba6b8;
+    font-size: 0.84rem;
+  }
+
+  /* SCREEN 5: 4x2 FULL-BLEED PHOTO GRID */
+  .mf-photo-grid {
     display: grid;
-    grid-template-columns: 1.4fr 1fr 1fr;
-    gap: 2rem;
-    padding-bottom: 2rem;
-    border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
   }
-  .v2-footer-brand {
-    color: #ffffff;
-    font-weight: 800;
-    letter-spacing: 0.1em;
-    margin-bottom: 0.6rem;
-  }
-  .v2-footer-desc {
-    margin: 0;
-    max-width: 38ch;
-  }
-  .v2-footer h4 {
-    margin: 0 0 0.75rem;
-    color: #ffffff;
-    font-size: 0.92rem;
-  }
-  .v2-footer ul {
-    list-style: none;
-    margin: 0;
+
+  .mf-photo-tile {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    border-radius: 14px;
+    overflow: hidden;
+    border: none;
     padding: 0;
+    background: #11151d;
+    cursor: zoom-in;
+    text-align: left;
+  }
+
+  .mf-photo-tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+  }
+
+  .mf-photo-tile:hover img {
+    transform: scale(1.05);
+  }
+
+  .mf-photo-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.05) 35%, rgba(7, 10, 16, 0.84) 100%);
+  }
+
+  .mf-photo-tag {
+    position: absolute;
+    top: 0.7rem;
+    left: 0.7rem;
+    background: rgba(13, 16, 22, 0.68);
+    color: #e2e8f0;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 0.22rem 0.55rem;
+    border-radius: 999px;
+    backdrop-filter: blur(6px);
+  }
+
+  .mf-photo-footer {
+    position: absolute;
+    left: 0.85rem;
+    right: 0.85rem;
+    bottom: 0.8rem;
     display: flex;
-    flex-direction: column;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.5rem;
+    color: #ffffff;
+  }
+
+  .mf-photo-footer h3 {
+    margin: 0;
+    font-size: 0.96rem;
+    line-height: 1.25;
+    color: #ffffff;
+  }
+
+  .mf-photo-arrow {
+    font-size: 1rem;
+    opacity: 0.85;
+    flex-shrink: 0;
+  }
+
+  .mf-niche-wrap {
+    margin-top: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+  }
+
+  .mf-niche-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  .mf-niche-pills {
+    display: flex;
+    flex-wrap: wrap;
     gap: 0.45rem;
   }
-  .v2-footer a {
-    color: #94a3b8;
+
+  .mf-niche-pill {
     text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--ink);
+    background: #ffffff;
+    border: 1px solid #d9dce2;
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    transition: border-color 0.15s, background 0.15s;
   }
-  .v2-footer a:hover {
+
+  .mf-niche-pill:hover {
+    border-color: var(--accent);
+    background: #f0f7ff;
+  }
+
+  /* SCREEN 6: 3-STEP PROCESS + REF CARDS */
+  .mf-steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-bottom: 3rem;
+  }
+
+  .mf-step-rule {
+    height: 1px;
+    background: #d3d6dc;
+    margin-bottom: 1.25rem;
+  }
+
+  .mf-step-num {
+    display: inline-block;
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    margin-bottom: 0.55rem;
+  }
+
+  .mf-step-item p {
+    margin: 0;
+    color: var(--ink-muted);
+    font-size: 0.94rem;
+  }
+
+  .mf-ref-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+
+  .mf-ref-card {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 1.2rem;
+    align-items: center;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1rem;
+    text-align: left;
+    cursor: zoom-in;
+    font-family: inherit;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+
+  .mf-ref-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
+  }
+
+  .mf-ref-card img {
+    width: 150px;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+  }
+
+  .mf-ref-card h3 {
+    font-size: 1.02rem;
+    margin-bottom: 0.35rem;
+    color: var(--ink);
+  }
+
+  .mf-ref-card p {
+    margin: 0;
+    font-size: 0.86rem;
+    color: var(--ink-muted);
+  }
+
+  /* SCREEN 7: CONFIGURATOR */
+  .mf-config-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .mf-config-group {
+    margin-top: 1.5rem;
+  }
+
+  .mf-config-label {
+    display: block;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.65rem;
+  }
+
+  .mf-chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+
+  .mf-choice {
+    background: #f6f7f9;
+    border: 1px solid #d8dde6;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    padding: 0.58rem 1rem;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+
+  .mf-choice.is-active {
+    background: #141820;
+    border-color: #141820;
     color: #ffffff;
   }
-  .v2-footer-bottom {
-    padding-top: 1.25rem;
+
+  .mf-config-summary {
+    background: var(--bg-paper);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 1.75rem;
+  }
+
+  .mf-sum-list {
+    margin: 1.2rem 0 1.5rem;
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .mf-sum-list div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid #e1e3e8;
+    font-size: 0.88rem;
+  }
+
+  .mf-sum-list dt {
+    color: var(--ink-muted);
+  }
+
+  .mf-sum-list dd {
+    margin: 0;
+    font-weight: 600;
+    text-align: right;
+  }
+
+  /* SCREEN 8: 40/60 FAQ */
+  .mf-faq-grid {
+    display: grid;
+    grid-template-columns: 0.82fr 1.18fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .mf-faq-list {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .mf-faq-item {
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 1.1rem 1.3rem;
+  }
+
+  .mf-faq-item summary {
+    font-weight: 700;
+    font-size: 0.98rem;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .mf-faq-item summary::after {
+    content: '+';
+    font-size: 1.25rem;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .mf-faq-item[open] summary::after {
+    content: '−';
+  }
+
+  .mf-faq-item p {
+    margin: 0.85rem 0 0;
+    color: var(--ink-muted);
+    font-size: 0.93rem;
+  }
+
+  /* SCREEN 9: DARK SPLIT INQUIRY */
+  .mf-inquiry-grid {
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .mf-inquiry-video-box {
+    margin: 1.5rem 0;
+    border-radius: 14px;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    border: 1px solid var(--line-dark);
+  }
+
+  .mf-inquiry-video-box video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .mf-inquiry-card {
+    background: #ffffff;
+    color: var(--ink);
+    border-radius: 18px;
+    padding: 2rem;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  }
+
+  .mf-inquiry-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .mf-form {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .mf-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.9rem;
+  }
+
+  .mf-field {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .mf-field label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #364152;
+  }
+
+  .mf-field input,
+  .mf-field textarea {
+    font-family: inherit;
+    font-size: 0.92rem;
+    padding: 0.72rem 0.85rem;
+    border: 1px solid #d5dbe4;
+    border-radius: 9px;
+    color: var(--ink);
+    background: #fbfcfd;
+  }
+
+  .mf-field input:focus,
+  .mf-field textarea:focus {
+    outline: 2px solid rgba(33, 137, 245, 0.3);
+    border-color: var(--accent);
+  }
+
+  .mf-form-status {
+    min-height: 1.2rem;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--green);
+  }
+
+  /* Footer */
+  .mf-footer {
+    background: #080a0f;
+    color: #9ba6b8;
+    border-top: 1px solid var(--line-dark);
+    padding: 3rem 0 2rem;
+  }
+
+  .mf-footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--line-dark);
+  }
+
+  .mf-footer-brand {
+    color: #ffffff;
+    font-size: 1.05rem;
+    letter-spacing: 0.04em;
+  }
+
+  .mf-footer-copy {
+    margin: 0.35rem 0 0;
+    font-size: 0.86rem;
+  }
+
+  .mf-footer-links {
+    display: flex;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+  }
+
+  .mf-footer-links a {
+    color: #cfd7e3;
+    text-decoration: none;
+    font-size: 0.88rem;
+  }
+
+  .mf-footer-links a:hover {
+    color: #ffffff;
+  }
+
+  .mf-footer-bottom {
     display: flex;
     justify-content: space-between;
     gap: 1rem;
     flex-wrap: wrap;
-    font-size: 0.8rem;
+    padding-top: 1.25rem;
+    font-size: 0.78rem;
   }
 
-  /* LIGHTBOX */
-  .v2-lightbox {
+  /* Modals */
+  .mf-modal[hidden] {
+    display: none;
+  }
+
+  .mf-modal {
     position: fixed;
     inset: 0;
-    z-index: 90;
+    z-index: 100;
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 1.5rem;
   }
-  .v2-lightbox[hidden] {
-    display: none;
-  }
-  .v2-lightbox-backdrop {
+
+  .mf-modal-backdrop {
     position: absolute;
     inset: 0;
-    background: rgba(6, 10, 18, 0.86);
+    background: rgba(6, 9, 15, 0.86);
     backdrop-filter: blur(6px);
   }
-  .v2-lightbox-dialog {
+
+  .mf-modal-dialog {
     position: relative;
     z-index: 2;
-    max-width: 920px;
-    width: 100%;
-    background: #0f172a;
+    max-width: min(980px, 94vw);
+    max-height: 90vh;
+    background: #11151d;
+    border: 1px solid rgba(255, 255, 255, 0.16);
     border-radius: 16px;
     padding: 1rem;
     color: #ffffff;
-    text-align: center;
-  }
-  .v2-lightbox-dialog img {
-    max-width: 100%;
-    max-height: 76vh;
-    object-fit: contain;
-    border-radius: 10px;
-  }
-  .v2-lightbox-dialog p {
-    margin: 0.75rem 0 0.25rem;
-    font-size: 0.92rem;
-    color: #cbd5e1;
-  }
-  .v2-lightbox-close {
-    position: absolute;
-    top: 0.7rem;
-    right: 0.7rem;
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    background: rgba(15, 23, 42, 0.85);
-    color: #ffffff;
-    cursor: pointer;
-    font-size: 0.95rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
   }
 
-  @media (max-width: 920px) {
-    .v2-hero-grid,
-    .v2-tech-grid,
-    .v2-cfg-grid,
-    .v2-footer-grid {
+  .mf-modal-dialog img,
+  .mf-modal-dialog video {
+    max-height: 74vh;
+    max-width: 100%;
+    border-radius: 10px;
+    background: #000000;
+    object-fit: contain;
+  }
+
+  .mf-modal-close {
+    position: absolute;
+    top: 0.8rem;
+    right: 0.8rem;
+    z-index: 3;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(13, 16, 22, 0.85);
+    color: #ffffff;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+
+  .mf-modal-meta h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    color: #ffffff;
+  }
+
+  .mf-modal-meta p {
+    margin: 0.25rem 0 0;
+    font-size: 0.86rem;
+    color: #b4bfcf;
+  }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .mf-nav,
+    .mf-brand-badge {
+      display: none;
+    }
+
+    .mf-hero-strip-grid,
+    .mf-kit-grid,
+    .mf-reel-grid,
+    .mf-photo-grid,
+    .mf-steps-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .mf-split-stage,
+    .mf-config-grid,
+    .mf-faq-grid,
+    .mf-inquiry-grid,
+    .mf-ref-grid {
       grid-template-columns: 1fr;
     }
-    .v2-switch-col {
-      justify-content: flex-start;
+  }
+
+  @media (max-width: 640px) {
+    .mf-container {
+      width: min(1240px, 100% - 1.5rem);
     }
-    .v2-form-2 {
+
+    .mf-hero-content {
+      padding: 3.5rem 0 2rem;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .mf-hero-strip-grid,
+    .mf-kit-grid,
+    .mf-photo-grid,
+    .mf-steps-grid,
+    .mf-form-row {
       grid-template-columns: 1fr;
     }
-    .v2-split-box {
-      height: 310px;
+
+    .mf-reel-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .mf-ref-card {
+      grid-template-columns: 1fr;
+    }
+
+    .mf-ref-card img {
+      width: 100%;
+      height: 160px;
     }
   }
 </style>
 
 <script>
-  const root = document.querySelector('[data-v2-root]');
+  const root = document.querySelector('[data-mf-root]');
   if (root) {
-    // 1. Hero Rocker Switch + Tone
-    const hero = root.querySelector('[data-hero-root]');
-    const toggle = root.querySelector('[data-hero-toggle]');
-    const toneBtns = root.querySelectorAll('[data-set-tone]');
-    const outState = root.querySelector('[data-hero-state]');
-    const outTone = root.querySelector('[data-hero-tone]');
-    const outPrivacy = root.querySelector('[data-hero-privacy]');
+    // 1. Hero Background Video Pause/Play
+    const heroVideo = root.querySelector('[data-hero-video]') as HTMLVideoElement | null;
+    const heroToggle = root.querySelector('[data-hero-toggle]') as HTMLButtonElement | null;
+    if (heroVideo && heroToggle) {
+      heroToggle.addEventListener('click', () => {
+        if (heroVideo.paused) {
+          heroVideo.play().catch(() => {});
+          heroToggle.textContent = '❚❚ Pause background video';
+          heroToggle.setAttribute('aria-pressed', 'false');
+        } else {
+          heroVideo.pause();
+          heroToggle.textContent = '▷ Play background video';
+          heroToggle.setAttribute('aria-pressed', 'true');
+        }
+      });
+    }
 
-    const syncHero = () => {
-      if (!hero) return;
-      const isFrosted = hero.getAttribute('data-state') === 'frosted';
-      const tone = hero.getAttribute('data-tone') || 'light-black';
-      toggle?.setAttribute('aria-pressed', String(isFrosted));
-      if (outState) outState.textContent = isFrosted ? 'POWER OFF · FROSTED' : 'POWER ON · CLEAR';
-      if (outTone) outTone.textContent = tone.replace('-', ' ').toUpperCase();
-      if (outPrivacy) outPrivacy.textContent = isFrosted ? 'PRIVATE' : 'OPEN VIEW';
-    };
-
-    toggle?.addEventListener('click', () => {
-      if (!hero) return;
-      hero.setAttribute('data-state', hero.getAttribute('data-state') === 'frosted' ? 'clear' : 'frosted');
-      syncHero();
-    });
-
-    toneBtns.forEach((btn) => {
+    // 2. Interactive Stage Tabs (Screen 2)
+    const stageRoot = root.querySelector('[data-stage-root]');
+    const stageTabs = root.querySelectorAll('[data-stage-tab]');
+    const stagePanels = root.querySelectorAll('[data-stage-panel]');
+    stageTabs.forEach((btn) => {
       btn.addEventListener('click', () => {
-        hero?.setAttribute('data-tone', btn.getAttribute('data-set-tone') || 'light-black');
-        toneBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
-        syncHero();
-      });
-    });
-    syncHero();
-
-    // 2. Photo Drag Split Comparison
-    const splitBox = root.querySelector('[data-split-box]') as HTMLElement | null;
-    const splitInput = root.querySelector('[data-split-input]') as HTMLInputElement | null;
-    splitInput?.addEventListener('input', () => {
-      if (splitBox && splitInput) {
-        splitBox.style.setProperty('--pos', `${splitInput.value}%`);
-      }
-    });
-
-    // 3. Application Cards Per-Card Toggle
-    root.querySelectorAll('[data-app-toggle]').forEach((card) => {
-      card.addEventListener('click', () => {
-        const next = card.getAttribute('data-state') === 'frosted' ? 'clear' : 'frosted';
-        card.setAttribute('data-state', next);
-        card.setAttribute('aria-pressed', String(next === 'frosted'));
-        const lbl = card.querySelector('[data-app-label]');
-        if (lbl) lbl.textContent = next === 'frosted' ? 'PRIVATE' : 'CLEAR';
+        const target = btn.getAttribute('data-stage-tab');
+        if (!target || !stageRoot) return;
+        stageTabs.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        stagePanels.forEach((p) => {
+          p.classList.toggle('is-active', p.getAttribute('data-stage-panel') === target);
+        });
       });
     });
 
-    // 4. Five Layers Interactive Stack
-    const layerBtns = root.querySelectorAll('[data-layer-idx]');
-    const plates = root.querySelectorAll('[data-plate-idx]');
-    const setLayer = (idx: string) => {
-      layerBtns.forEach((b) => b.classList.toggle('is-active', b.getAttribute('data-layer-idx') === idx));
-      plates.forEach((p) => p.classList.toggle('is-active', p.getAttribute('data-plate-idx') === idx));
-    };
-    layerBtns.forEach((btn) => {
-      const idx = btn.getAttribute('data-layer-idx') || '2';
-      btn.addEventListener('click', () => setLayer(idx));
-      btn.addEventListener('mouseenter', () => setLayer(idx));
+    // Tap-to-Switch Glass
+    const tapPanel = root.querySelector('[data-tap-state]');
+    const tapLabel = root.querySelector('[data-tap-label]');
+    if (tapPanel && tapLabel) {
+      const toggleTap = () => {
+        const next = tapPanel.getAttribute('data-tap-state') === 'clear' ? 'frosted' : 'clear';
+        tapPanel.setAttribute('data-tap-state', next);
+        tapLabel.innerHTML =
+          next === 'clear'
+            ? '<span class="mf-status-dot"></span> Power ON · Clear View'
+            : '<span class="mf-status-dot"></span> Power OFF · Frosted Privacy';
+      };
+      tapPanel.addEventListener('click', toggleTap);
+      tapPanel.addEventListener('keydown', (e) => {
+        if ((e as KeyboardEvent).key === 'Enter' || (e as KeyboardEvent).key === ' ') {
+          e.preventDefault();
+          toggleTap();
+        }
+      });
+    }
+
+    // Drag Split Slider
+    const dragPanel = root.querySelector('.mf-drag-panel') as HTMLElement | null;
+    const dragRange = root.querySelector('[data-drag-range]') as HTMLInputElement | null;
+    if (dragPanel && dragRange) {
+      dragRange.addEventListener('input', () => {
+        dragPanel.style.setProperty('--pos', `${dragRange.value}%`);
+      });
+    }
+
+    // 3. Kit Card Tone Switcher (Screen 3)
+    root.querySelectorAll('[data-kit-card]').forEach((card) => {
+      const img = card.querySelector('[data-kit-img]') as HTMLImageElement | null;
+      const buttons = card.querySelectorAll('[data-tone-img]');
+      if (!img) return;
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const src = btn.getAttribute('data-tone-img') || '';
+          const label = btn.getAttribute('data-tone-label') || '';
+          const title = btn.getAttribute('data-prod-title') || '';
+          img.src = src;
+          img.alt = `${title} — ${label}`;
+          img.setAttribute('data-src', src);
+          img.setAttribute('data-title', `${title} (${label})`);
+          buttons.forEach((b) => b.classList.toggle('is-active', b === btn));
+        });
+      });
     });
 
-    // 5. Configurator + Product Card Quick Select
-    const cfg: Record<string, string> = {
+    // 4. Configurator & Inquiry Sync
+    const state = {
       kit: 'Independent Control Kit (MODEL-D)',
-      size: '4-Door Set (4 × 50×100 cm)',
-      tone: 'Light Black (Grey)',
-      channel: 'Window Tint / Detailing Shop',
+      tone: 'Light Black',
+      zone: 'Panoramic Roof / Sunroof',
+    };
+    const sumKit = root.querySelector('[data-sum-kit]');
+    const sumTone = root.querySelector('[data-sum-tone]');
+    const sumZone = root.querySelector('[data-sum-zone]');
+    const notesEl = root.querySelector('[data-mf-notes]') as HTMLTextAreaElement | null;
+
+    const renderSummary = () => {
+      if (sumKit) sumKit.textContent = state.kit;
+      if (sumTone) sumTone.textContent = state.tone;
+      if (sumZone) sumZone.textContent = state.zone;
     };
 
-    const syncCfg = () => {
-      for (const [k, v] of Object.entries(cfg)) {
-        const el = root.querySelector(`[data-out="${k}"]`);
-        if (el) el.textContent = v;
-      }
-    };
-
-    root.querySelectorAll('[data-cfg-key]').forEach((group) => {
-      const key = group.getAttribute('data-cfg-key') || '';
-      const btns = group.querySelectorAll('.v2-cfg-pill');
+    root.querySelectorAll('[data-config-group]').forEach((group) => {
+      const key = group.getAttribute('data-config-group') as keyof typeof state;
+      const btns = group.querySelectorAll('[data-val]');
       btns.forEach((btn) => {
         btn.addEventListener('click', () => {
-          cfg[key] = btn.getAttribute('data-val') || '';
+          state[key] = btn.getAttribute('data-val') || state[key];
           btns.forEach((b) => b.classList.toggle('is-active', b === btn));
-          syncCfg();
+          renderSummary();
         });
       });
     });
 
-    root.querySelectorAll('[data-pick-kit]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const kitVal = btn.getAttribute('data-pick-kit') || '';
-        cfg.kit = kitVal;
-        const kitGroup = root.querySelector('[data-cfg-key="kit"]');
-        kitGroup?.querySelectorAll('.v2-cfg-pill').forEach((p) => {
-          p.classList.toggle('is-active', p.getAttribute('data-val') === kitVal);
+    root.querySelectorAll('[data-preset-kit]').forEach((link) => {
+      link.addEventListener('click', () => {
+        const preset = link.getAttribute('data-preset-kit');
+        if (!preset) return;
+        state.kit = preset;
+        const kitGroup = root.querySelector('[data-config-group="kit"]');
+        kitGroup?.querySelectorAll('[data-val]').forEach((b) => {
+          b.classList.toggle('is-active', b.getAttribute('data-val') === preset);
         });
-        syncCfg();
-        document.getElementById('configurator')?.scrollIntoView({ behavior: 'smooth' });
+        renderSummary();
       });
     });
 
-    const notes = root.querySelector('[data-v2-notes]') as HTMLTextAreaElement | null;
-    root.querySelector('[data-apply-cfg]')?.addEventListener('click', () => {
-      if (notes) {
-        notes.value = `Kit: ${cfg.kit}\nCoverage: ${cfg.size}\nCandidate Tone: ${cfg.tone}\nChannel: ${cfg.channel}`;
+    const applyConfigBtn = root.querySelector('[data-apply-config]');
+    applyConfigBtn?.addEventListener('click', () => {
+      if (notesEl) {
+        notesEl.value = `Kit: ${state.kit} | Tone: ${state.tone} | Application: ${state.zone}`;
       }
-      document.getElementById('inquiry')?.scrollIntoView({ behavior: 'smooth' });
     });
 
-    // 6. Local Demo Form
-    const form = root.querySelector('[data-v2-form]');
-    const status = root.querySelector('[data-v2-status]');
+    root.querySelectorAll('[data-niche-pill]').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        const label = pill.getAttribute('data-niche-pill');
+        if (notesEl && label) {
+          notesEl.value = `Interested in: ${label} | Kit: ${state.kit} | Tone: ${state.tone}`;
+        }
+      });
+    });
+
+    // 5. Local Preview Inquiry Form
+    const form = root.querySelector('[data-mf-form]') as HTMLFormElement | null;
+    const statusEl = root.querySelector('[data-mf-status]');
     form?.addEventListener('submit', (e) => {
       e.preventDefault();
-      if (status) {
-        status.textContent =
-          'Local design preview intercepted: no external request was sent. Real Cloudflare Worker + Turnstile submission will be wired in Batch 3.';
+      if (statusEl) {
+        statusEl.textContent =
+          'Preview intercepted locally — no external request sent. Your spec summary is ready for Phase 2 Worker integration.';
       }
     });
 
-    // 7. Lightbox for Real Proof Photos
-    const lb = root.querySelector('[data-lightbox]') as HTMLElement | null;
-    const lbImg = root.querySelector('[data-lightbox-img]') as HTMLImageElement | null;
-    const lbCap = root.querySelector('[data-lightbox-caption]');
+    // 6. Image Lightbox Modal
+    const lbModal = root.querySelector('[data-lightbox-modal]') as HTMLElement | null;
+    const lbImg = root.querySelector('[data-lb-img]') as HTMLImageElement | null;
+    const lbTitle = root.querySelector('[data-lb-title]');
+    const lbCaption = root.querySelector('[data-lb-caption]');
 
-    root.querySelectorAll('[data-lightbox-src]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        if (!lb || !lbImg) return;
-        lbImg.src = btn.getAttribute('data-lightbox-src') || '';
-        lbImg.alt = btn.getAttribute('data-lightbox-title') || '';
-        if (lbCap) lbCap.textContent = btn.getAttribute('data-lightbox-title') || '';
-        lb.hidden = false;
+    root.querySelectorAll('[data-lightbox-trigger]').forEach((el) => {
+      el.addEventListener('click', () => {
+        if (!lbModal || !lbImg) return;
+        lbImg.src = el.getAttribute('data-src') || '';
+        lbImg.alt = el.getAttribute('data-title') || '';
+        if (lbTitle) lbTitle.textContent = el.getAttribute('data-title') || '';
+        if (lbCaption) lbCaption.textContent = el.getAttribute('data-caption') || '';
+        lbModal.hidden = false;
       });
     });
 
-    root.querySelectorAll('[data-lightbox-close]').forEach((el) => {
+    // 7. Video Player Modal
+    const vModal = root.querySelector('[data-video-modal]') as HTMLElement | null;
+    const vPlayer = root.querySelector('[data-modal-video]') as HTMLVideoElement | null;
+    const vTitle = root.querySelector('[data-modal-video-title]');
+
+    root.querySelectorAll('[data-video-trigger]').forEach((el) => {
       el.addEventListener('click', () => {
-        if (lb) lb.hidden = true;
+        if (!vModal || !vPlayer) return;
+        const src = el.getAttribute('data-video-src') || '';
+        vPlayer.src = src;
+        if (vTitle) vTitle.textContent = el.getAttribute('data-video-title') || '';
+        vModal.hidden = false;
+        vPlayer.play().catch(() => {});
       });
+    });
+
+    const closeModals = () => {
+      if (lbModal) lbModal.hidden = true;
+      if (vModal && vPlayer) {
+        vPlayer.pause();
+        vPlayer.removeAttribute('src');
+        vPlayer.load();
+        vModal.hidden = true;
+      }
+    };
+
+    root.querySelectorAll('[data-modal-close]').forEach((el) => {
+      el.addEventListener('click', closeModals);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModals();
     });
   }
 </script>

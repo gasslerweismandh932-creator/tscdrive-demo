@@ -14,6 +14,9 @@ src/content/blog/_benchmark/
 .env
 .env.*
 !.env.example
+seo-pipeline-*.json
+*service-account*.json
+*credentials*.json
 
 # OS & editor files
 .DS_Store
@@ -24,6 +27,7 @@ Thumbs.db
 
 # Local raw media assets (preserve locally, exclude from Git)
 防窥膜/
+视频/
 product-assets/
 
 # Local planning spreadsheets, Office lock files & scratch notes
